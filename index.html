@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<title>New Khata Karigar + Digi Offline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Segoe UI',Arial,sans-serif;background:#f0f9ff;color:#0f172a}
+.hdr{background:linear-gradient(120deg,#172554,#1e3a8a 55%,#db2777);border:6px solid #16a34a;border-radius:0 0 16px 16px;color:#fff;padding:14px 10px;text-align:center}
+.hdr h1{margin:0;font-size:20px;font-family:'Segoe UI',Arial,sans-serif}
+.hdr small{display:inline-block;margin-top:6px;background:#16a34a;border-radius:8px;padding:2px 10px;font-size:13px}
+.wrap{max-width:480px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid #cfe8f7;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:#475569;margin:8px 0 4px}
+input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-family:'Segoe UI',Arial,sans-serif}
+.btn{border:0;border-radius:20px;padding:13px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1e40af,#3b82f6);width:100%;cursor:pointer;font-family:'Segoe UI',Arial,sans-serif;margin-top:14px}
+.big{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #dc2626;background:#fef9c3;border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;text-align:right;font-family:inherit}
+.big .ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;flex:none}
+.big b{font-size:20px;color:#7f1d1d;display:block;font-family:'Segoe UI',Arial,sans-serif}.big span{font-size:14px;color:#1e3a8a}
+#msg{display:none;background:#fee2e2;color:#b91c1c;border:2px solid #dc2626;border-radius:12px;padding:10px;text-align:center;font-weight:700;margin-bottom:10px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#dc2626;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90%;text-align:center}
+.screen{display:none}.screen.on{display:block}
+.info{font-size:13px;color:#64748b;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>New Khata Karigar + Digi Offline</h1><div><small id="days" style="display:none"></small></div></div>
+<div class="wrap">
+ <section class="screen" id="s-lock">
+  <div id="msg"></div>
+  <div class="card">
+   <label>موبائل نمبر</label><input id="ph" inputmode="tel" dir="ltr" placeholder="03xx xxxxxxx">
+   <label>لائسنس کی (Key)</label><input id="key" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
+   <button class="btn" id="act">Activate</button>
+   <div class="info">کی لگاتے وقت صرف ایک دفعہ انٹرنیٹ چاہیے، پھر ایپ بغیر انٹرنیٹ کے چلے گی اور سارا ڈیٹا اسی موبائل میں رہے گا</div>
+  </div>
+ </section>
+ <section class="screen" id="s-home">
+  <button class="big" onclick="location.href='digi.html'"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span>ادھار دیے / لیے کا کھاتہ</span></div></button>
+  <button class="big" onclick="location.href='digi.html#sheet'"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span>روز کا خرچہ</span></div></button>
+  <button class="big" onclick="location.href='karigar.html'"><div class="ic" style="background:linear-gradient(135deg,#1e3a8a,#db2777)">💍</div><div><b>Karigar Khata</b><span>کاریگر کا حساب</span></div></button>
+  <div class="info" id="who"></div>
+ </section>
+</div>
+<div id="toast"></div>
+<script>
+const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
+const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
+const LIC_SECRET = 'AWAIS786', LIC_APP = 'KHATA3OFF', DAY = 86400000;
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3200); }
+const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('net')); document.head.appendChild(s); }); }
+function licHash(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; h = Math.imul(h, 3266489917) >>> 0; h ^= h >>> 16;
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+}
+function parseKey(phone, key) {
+  const k = String(key || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+  if (k.length !== 16) return null;
+  const serial = k.slice(0, 4), days = parseInt(k.slice(4, 8), 16), hash = k.slice(8);
+  if (!days || hash !== licHash(LIC_SECRET + '|' + LIC_APP + '|' + phone + '|' + days + '|' + serial)) return null;
+  return {serial, days, key: k.match(/.{4}/g).join('-')};
+}
+function deviceId() { let d = null; try { d = localStorage.getItem('k3_device'); } catch (e) {} if (!d) { d = 'D' + uid() + uid(); try { localStorage.setItem('k3_device', d); } catch (e) {} } return d; }
+function nowSafe() { const seen = Number(lsGet('k3_seen')) || 0, n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
+function licInfo() {
+  const L = lsGet('k3_license'); if (!L) return null;
+  const p = parseKey(L.phone, L.key); if (!p || L.device !== deviceId()) return null;
+  const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
+  return {...L, days: p.days, exp, left};
+}
+function show() {
+  const L = lsGet('k3_license'), i = licInfo(), ok = i && i.left > 0;
+  $('s-lock').classList.toggle('on', !ok); $('s-home').classList.toggle('on', !!ok);
+  $('days').style.display = ok ? '' : 'none';
+  if (ok) { $('days').textContent = 'باقی ' + i.left + ' دن'; $('who').innerHTML = '📱 <span dir="ltr">0' + i.phone + '</span> • Key: <span dir="ltr">' + i.key + '</span>'; }
+  else { if (L) { $('msg').style.display = ''; $('msg').textContent = 'آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں'; $('ph').value = '0' + L.phone; } }
+}
+$('act').onclick = async () => {
+  const ph = normPhone($('ph').value);
+  if (ph.length < 7) { toast('موبائل نمبر لکھیں'); return; }
+  const p = parseKey(ph, $('key').value);
+  if (!p) { toast('غلط کی، یا یہ کی اس نمبر کی نہیں'); return; }
+  if (!navigator.onLine) { toast('کی لگانے کے لیے انٹرنیٹ آن کریں'); return; }
+  $('act').disabled = true; $('act').textContent = '...';
+  try {
+    await loadScript('lib/supabase.min.js');
+    const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY), dev = deviceId(), id = 'k3lic:' + ph + ':' + p.serial;
+    const {data, error} = await sb.from('khata2').select('data').eq('id', id).maybeSingle(); if (error) throw error;
+    let activated;
+    if (data) { if (data.data.device !== dev) { toast('یہ کی کسی اور موبائل پر لگ چکی ہے'); return; } activated = data.data.activated; }
+    else { activated = nowSafe(); const {error: e2} = await sb.from('khata2').insert({id, account: ph, kind: 'k3lic', data: {device: dev, phone: ph, days: p.days, activated, app: LIC_APP, ua: navigator.userAgent.slice(0, 120)}}); if (e2) throw e2; }
+    lsSet('k3_license', {phone: ph, key: p.key, device: dev, activated});
+    const i = licInfo(); if (!i || i.left <= 0) { toast('اس کی کا وقت ختم ہو چکا ہے'); show(); return; }
+    $('msg').style.display = 'none'; show();
+  } catch (e) { toast('انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں'); console.warn(e); }
+  finally { $('act').disabled = false; $('act').textContent = 'Activate'; }
+};
+show();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body>
+</html>

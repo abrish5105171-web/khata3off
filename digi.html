@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<title>Digi Khata 5.0</title>
+<style>
+:root{--b1:#0369a1;--b2:#0ea5e9;--bg:#f0f9ff;--card:#fff;--ink:#1f1a14;--mute:#7a6f60;--line:#cfe8f7;--o1:#e65100;--o2:#ffa000;--gold:#ffb300;--dark:#1d1a16;--red:#c62828;--redbg:#fdecea;--grn:#2e7d32;--grnbg:#e8f5e9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{touch-action:manipulation;font-family:Segoe UI,Roboto,'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+.screen{display:none;min-height:100vh}.screen.on{display:block}
+.hdr{background:linear-gradient(120deg,#172554,#1e3a8a 55%,#1d4ed8);border:6px solid #16a34a;border-radius:0 0 16px 16px;color:#fff;padding:12px 14px 14px;position:sticky;top:0;z-index:5}
+.hdr .row1{display:flex;align-items:center;gap:10px}
+.hdr h1{color:#fff;font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .sub{font-size:12px;opacity:.95;margin-top:2px}
+.ib{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;min-width:38px;height:38px;font-size:18px;cursor:pointer;padding:0 10px}
+.pill{background:#facc15;color:#831843;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.wrap{max-width:640px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,80,0,.05)}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{background:none;border:0;color:#c7d6ff;font-size:15px;padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:#fff;font-weight:700;border-bottom-color:#facc15}
+.tot{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:-6px}
+.tot div+div{border-inline-start:1px solid var(--line)}
+.tot{border-top:3px solid #0ea5e9}
+.tot b{font-size:17px;display:block;white-space:nowrap}
+.tot span{color:var(--mute);font-size:13px}
+.g{color:var(--grn)}.r{color:var(--red)}
+input,select{font-size:16px;padding:11px 12px;border:1px solid #e3d3b5;border-radius:12px;background:#fff;color:var(--ink);width:100%;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+label.l{display:block;font-size:13px;color:var(--b1);margin:12px 0 4px}
+.btn{background:linear-gradient(90deg,var(--o1),var(--o2));color:#fff;border:0;border-radius:24px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.light{background:#f4ead8;color:var(--ink)}
+.btn.red{background:linear-gradient(90deg,#a31515,#d32f2f)}
+.btn.grn{background:linear-gradient(90deg,#1b6b20,#43a047)}
+.btn.block{width:100%}
+.btn.sm{padding:8px 14px;font-size:14px}
+.list .it{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.av{width:36px;height:36px;font-size:14px!important;border-radius:50%;background:linear-gradient(135deg,#dbe6ff,#fff3c4);color:var(--b1);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:16px}
+.it .nm{flex:1;min-width:0}
+.it .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.it .nm small{color:var(--mute);font-size:12px}
+.it .amt{text-align:end;font-weight:700;font-size:14px;white-space:nowrap;flex:none}
+.it .amt small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.it:active,.acts button:active,.btn:active,.calc button:active,.ent:active{filter:brightness(.92);transform:scale(.985)}
+.ib.back{font-size:15px;font-weight:700;padding:0 12px}
+.dots{background:none;border:0;font-size:22px;color:var(--mute);cursor:pointer;padding:4px 8px}
+.empty{color:var(--mute);text-align:center;padding:26px 8px}
+.fabw{position:fixed;bottom:18px;inset-inline-end:16px;z-index:6}
+.searchrow{display:flex;gap:8px;margin-bottom:10px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.acts button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:12px;cursor:pointer;color:var(--ink)}
+.acts button i{display:block;font-style:normal;font-size:16px}
+.balcard{background:#fff;border-radius:14px;padding:10px 14px;margin:-4px 0 10px;border:1px solid var(--line);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.balcard b{font-size:19px;white-space:nowrap}
+.ent{display:grid;grid-template-columns:1fr 80px 80px;border-bottom:1px solid var(--line);cursor:pointer}
+.ent>div{padding:7px 6px}
+.ent .gc{background:#fff5f5;text-align:end;font-weight:700;font-size:14px;white-space:nowrap}
+.ent .tc{text-align:end;font-weight:700;font-size:14px;white-space:nowrap}
+.ent.head{cursor:default;color:var(--mute);font-size:13px;font-weight:600}
+.ent.head .gc,.ent.head .tc{font-size:13px;color:var(--mute)}
+.ent small{display:block;color:var(--mute);font-size:12px}
+.balb{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:5px;font-size:12px;white-space:nowrap;background:#f4f4f4}
+.balb.get{background:var(--redbg)}
+.ent .det{font-size:13px;margin-top:2px;word-break:break-word}
+.vn{background:#fff1d6;border:0;border-radius:14px;padding:3px 9px;font-size:12px;cursor:pointer;margin-top:4px}
+.bottom2{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px 14px;background:var(--bg)}
+.bottom2 .btn{padding:13px;font-size:15px}
+.due{background:#fff3cd;color:#8a6100;border-radius:6px;padding:1px 6px;font-size:11px;margin-inline-start:4px}
+.due.late{background:var(--redbg);color:var(--red)}
+.warn{background:#fff3cd;border:1px solid #f5d77a;border-radius:12px;padding:10px;font-size:13px;margin-bottom:12px}
+/* entry page */
+#s-entry{background:#fff}
+#s-entry.gave .hdr{background:linear-gradient(90deg,#8e0000,#d32f2f)}
+#s-entry.got .hdr{background:linear-gradient(90deg,#1b5e20,#43a047)}
+#s-entry.gave #enSave{background:linear-gradient(90deg,#a31515,#d32f2f)}
+#s-entry.got #enSave{background:linear-gradient(90deg,#1b6b20,#43a047)}
+.amtbox{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:4px 10px;min-height:48px}
+.amtbox .rs{color:var(--mute);margin-inline-end:10px;font-size:18px}
+.amtbox .ex{flex:1;font-size:22px;font-weight:700;direction:ltr;text-align:start;word-break:break-all}
+.amtbox .pv{font-size:13px;color:var(--mute);direction:ltr}
+.mem{font-size:11px;background:#fff1d6;border-radius:6px;padding:1px 6px;margin-inline-end:6px;cursor:pointer}
+.frow{display:flex;gap:6px;margin-top:6px;align-items:center}
+#s-entry input,#s-entry textarea{padding:8px 10px;font-size:15px}
+#s-entry .hdr{padding:8px 12px}
+#s-entry .hdr h1{font-size:16px}
+#s-entry .wrap{padding:8px 12px}
+#enSave,#enDel{padding:10px 14px;font-size:15px}
+textarea#enDet{resize:none;overflow:hidden;min-height:40px;line-height:1.35;font-family:inherit;border:1px solid #e3d3b5;border-radius:12px;width:100%;color:var(--ink);background:#fff}
+textarea#enDet:focus{outline:2px solid var(--gold)}
+.frow>*{flex:1}
+.micb{flex:none!important;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.micb.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.vrow{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:3px 4px 3px 10px;margin-top:6px;min-height:44px}
+.vrow span{flex:1;color:var(--b2);font-weight:600}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;direction:ltr}
+.calc button{height:min(42px,6.2vh);border-radius:10px;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);font-size:18px;cursor:pointer;color:var(--ink)}
+.calc button.op{background:#f1e7d6}
+.calc button.enter{grid-row:span 2;height:auto;background:#f1e7d6}
+.calc button.zero{grid-column:span 2}
+.calcwrap{background:#f7f3ec;border-radius:14px;padding:6px;margin-top:8px;position:sticky;bottom:0}
+.modal{position:fixed;inset:0;background:rgba(20,12,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 button{padding:10px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.seg3 button.on{border-color:var(--o1);background:#fff1d6;font-weight:700}
+.binrow{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.binrow .nm{flex:1;min-width:0}
+.binrow small{color:var(--mute);font-size:12px;display:block}
+.vtog{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.vtog button{border:0;border-radius:12px;padding:9px;font-size:14px;font-weight:700;cursor:pointer;opacity:.55;color:#fff}
+.vtog button.dg{background:linear-gradient(90deg,#eab308,#facc15);color:#3b2f00}
+.vtog button.sh{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.vtog button.on{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px #0ea5e9}
+.tots2{display:flex;gap:6px;margin-bottom:8px;font-size:13px}
+.tots2 div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;white-space:nowrap}
+.sheetbox{background:#fff;border:2px solid #0ea5e9;border-radius:12px;overflow:auto;max-height:calc(100vh - 360px);min-height:200px}
+table.sheet{width:100%;border-collapse:collapse;font-size:13px}
+table.sheet th{position:sticky;top:0;background:#0ea5e9;color:#fff;padding:8px 5px;text-align:start;z-index:2;border:2px solid #0284c7;white-space:nowrap}
+table.sheet td{border:2px solid #bae6fd;padding:0;height:40px;vertical-align:middle}
+table.sheet td>.cv{padding:7px 5px;min-height:38px;display:flex;align-items:center;cursor:text}
+table.sheet td.n>.cv{justify-content:flex-end}
+table.sheet td.dt>.cv{white-space:nowrap;font-size:11.5px}
+table.sheet tr:nth-child(even) td{background:#f8fdff}
+table.sheet td.edit{outline:3px solid #facc15;outline-offset:-3px;background:#fefce8!important}
+table.sheet td input{width:100%;border:0;outline:0;padding:7px 5px;font-size:14px;background:transparent;height:38px;border-radius:0}
+table.sheet td.n input{text-align:end}
+table.sheet tr.draft td{background:#fffbeb}
+table.sheet tr.draft .cv{color:#94a3b8;font-style:italic}
+table.sheet tfoot td{position:sticky;bottom:0;background:#ecfdf5;font-weight:800;border-top:3px solid #16a34a;z-index:2}
+.sbar{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 12px 14px;background:var(--bg);z-index:6}
+.sbar .btn{padding:13px;font-size:15px}
+.btn.ylw{background:linear-gradient(90deg,#eab308,#facc15);color:#3b2f00}
+#sMic{width:50px;height:50px;border-radius:50%;border:0;background:#0ea5e9;color:#fff;font-size:22px;cursor:pointer}
+#sMic.on{background:#dc2626;animation:pulse 1s infinite}
+#bizList{background:none;border:0;box-shadow:none;padding:0!important}
+#bizList .it{background:#fef08a;border:3px solid #dc2626;border-radius:14px;margin:10px 0;padding:0 6px 0 0;overflow:hidden;gap:12px}
+html[dir=rtl] #bizList .it{padding:0 0 0 6px}
+#bizList .bizicon{background:#1d4ed8;border-radius:0;width:56px;height:60px;font-size:24px}
+#bizList .it .nm b{color:#7f1d1d;font-size:16px}
+#bizList .it .nm small{color:#1e3a8a}
+.box3{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;margin:-4px 0 8px}
+.box3 div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center}
+.box3 span{display:block;font-size:11px;color:var(--mute);white-space:nowrap}
+.box3 b{font-size:15px;white-space:nowrap}
+.box3 .mid{border-color:#1d4ed8}
+.box3 .mid b{font-size:17px}
+.sumstrip{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px;background:#ecfdf5;border:2px solid #16a34a;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.dtbtn{width:100%;text-align:start;border:1px solid #e3d3b5;border-radius:12px;padding:9px 10px;background:#fff;font-size:15px;cursor:pointer;color:var(--ink)}
+.tp{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0;direction:ltr}
+.tp select{width:auto;font-size:22px;padding:8px 10px;font-weight:700}
+.tp .ap{display:flex;flex-direction:column;gap:4px}
+.tp .ap button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+.tp .ap button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.ks-hdr{background:linear-gradient(120deg,#be185d,#ec4899 55%,#f9a8d4)!important;color:#111!important}
+.ks-hdr h1,.ks-hdr .sub{color:#111!important;font-weight:800}
+.hdr{padding:6px 10px 6px!important}
+.hdr h1{font-size:17px!important}
+.hdr .ib{height:32px;min-width:32px;font-size:13px}
+.hdr .sub{font-size:11px;margin-top:1px}
+.tabs{margin-top:4px}
+.tabs button{padding:5px 10px;font-size:14px}
+#s-ksheet .ks-hdr{padding:3px 8px 4px!important}
+#s-ksheet .ks-hdr h1{font-size:15px!important}
+#s-ksheet .ks-hdr .ib{height:28px;min-width:28px;font-size:12px;padding:0 8px}
+#s-ksheet .ks-hdr .sub{font-size:10px!important;margin-top:0}
+#s-ksheet .wrap{padding-top:5px!important}
+#s-ksheet .ks3{gap:4px;margin-bottom:5px}
+#s-ksheet .ks3 div{padding:3px 2px!important;border-radius:9px}
+#s-ksheet .ks3 span{font-size:9.5px}
+#s-ksheet .ks3 b{font-size:13px}
+#s-ksheet .ks3 .ko b{font-size:15px}
+.ksbox{max-height:calc(100vh - 175px)!important}
+#s-ksheet .ks-hdr h1{font-size:17px}
+#s-ksheet .ks-hdr .ib{height:32px;min-width:32px;font-size:13px}
+#s-ksheet .ks-hdr .sub{font-size:11px;margin-top:1px}
+#s-ksheet .ks3 div{padding:5px 4px}
+.ks-hdr .ib{background:rgba(255,255,255,.4);color:#111}
+.ks3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;margin-bottom:8px}
+.ks3 div{border-radius:12px;padding:7px 4px;text-align:center;color:#fff}
+.ks3 span{display:block;font-size:11px;opacity:.95;white-space:nowrap}
+.ks3 b{font-size:15px;white-space:nowrap}
+.ks3 .kb{background:linear-gradient(135deg,#1e40af,#3b82f6)}
+.ks3 .ko{background:linear-gradient(135deg,#ea580c,#fb923c)}
+.ks3 .ko b{font-size:18px}
+.ksbox{direction:ltr;background:#fff;border:3px solid #16a34a;border-radius:12px;overflow:auto;max-height:calc(100vh - 290px);min-height:240px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+table.ks{border-collapse:separate;border-spacing:0;font-size:13px}
+table.ks th{position:sticky;top:0;background:#4ade80;color:#111;font-weight:800;padding:8px 6px;border-right:2px solid #16a34a;border-bottom:3px solid #16a34a;min-width:88px;max-width:120px;white-space:normal;line-height:1.15;z-index:2;cursor:pointer;font-size:12.5px}
+table.ks td{border-right:2px solid #bbf7d0;border-bottom:2px solid #bbf7d0;min-width:88px;height:46px;padding:0;text-align:right;vertical-align:middle;background:#fff}
+table.ks tr:nth-child(even) td{background:#f7fef9}
+table.ks .dc{position:sticky;left:0;z-index:1;background:#dbeafe!important;min-width:70px;max-width:70px;text-align:center;font-weight:700;font-size:12px;border-right:3px solid #1d4ed8;cursor:pointer}
+table.ks th.dc{z-index:4;background:#22c55e!important;border-right:3px solid #15803d}
+table.ks td .cv{padding:4px 6px;cursor:text;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+table.ks td .cv b{font-size:14px}
+table.ks td[data-cell]{position:relative}
+table.ks td .ln{position:absolute;top:2px;left:4px;font-size:11px;line-height:1;color:#000;font-weight:800;pointer-events:none}
+table.ks td .cv b{padding-top:6px}
+table.ks td.rt,table.ks th.rt{background:#ffedd5!important;font-weight:800;color:#c2410c;padding:0 6px}
+table.ks th.rt{color:#111}
+table.ks tr.dr td{background:#fffbeb}
+table.ks tfoot td{position:sticky;bottom:0;background:#dcfce7!important;font-weight:800;color:#14532d;border-top:3px solid #16a34a;z-index:2;padding:0 6px;height:42px}
+table.ks tfoot td.dc{z-index:4;background:#16a34a!important;color:#fff}
+table.ks td.edit{outline:3px solid #f97316;outline-offset:-3px}
+table.ks td input{width:100%;border:0;outline:0;text-align:right;font-size:16px;padding:8px 6px;height:44px;background:#fff7ed;min-width:80px}
+.ksbar{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;padding:6px 10px 8px;background:var(--bg);z-index:6}
+.ksbar .btn{padding:8px 4px;font-size:12.5px;border-radius:18px}
+@media (min-width:800px){#s-ksheet .wrap{max-width:none;padding:12px 20px}.ksbox{max-height:calc(100vh - 270px)}.ksbar{max-width:900px}.ks3{max-width:900px;margin-left:auto;margin-right:auto}}
+.btn.kbl{background:linear-gradient(90deg,#1e40af,#3b82f6)}
+.btn.kor{background:linear-gradient(90deg,#ea580c,#fb923c)}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1d1a16;color:#fff;padding:11px 16px;border-radius:12px;display:none;z-index:40;max-width:90%;text-align:center}
+#toast.err{background:var(--red)}
+.login{max-width:420px;margin:auto;padding:30px 18px}
+.logo{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--b1),var(--b2) 50%,var(--gold));display:flex;align-items:center;justify-content:center;font-size:38px;margin:10px auto 8px}
+pre.sql{background:#1d1a16;color:#ffd77a;padding:10px;border-radius:10px;overflow:auto;font-size:11.5px;direction:ltr;text-align:left}
+.small{font-size:13px;color:var(--mute)}
+.bizicon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--b2),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.check{color:var(--b2);font-size:22px;font-weight:700}
+#pdfArea{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#000;padding:36px;font-family:Arial,'Noto Nastaliq Urdu',sans-serif}
+#pdfArea table{width:100%;border-collapse:collapse;font-size:13px}
+#pdfArea th,#pdfArea td{border:1px solid #ddd;padding:6px}
+#pdfArea th{background:#fff1d6}
+@media print{body *{visibility:hidden}#pdfArea,#pdfArea *{visibility:visible}#pdfArea{position:absolute;left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="screen" id="s-login">
+ <div class="login">
+  <div class="logo" style="background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;font-weight:900;font-size:32px;font-family:Arial,sans-serif;letter-spacing:1px">DK</div>
+  <h2 style="text-align:center;margin:4px 0 2px">Digi Khata <span style="font-size:13px;color:#dc2626">5.0</span></h2>
+  <div id="lgMsg" style="display:none;background:#fee2e2;color:#b91c1c;border:2px solid #dc2626;border-radius:12px;padding:10px;text-align:center;font-weight:700;margin-top:10px"></div>
+  <div class="card" style="margin-top:18px">
+   <label class="l" data-t="mobile"></label><input id="lgPhone" inputmode="tel" placeholder="03xx xxxxxxx" dir="ltr">
+   <label class="l">Key / کی</label><input id="lgPin" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
+   <button class="btn block" id="lgBtn" style="margin-top:16px" data-t="login"></button>
+   <div class="small" id="lgMode" style="margin-top:10px;text-align:center"></div>
+  </div>
+  <div class="row" style="display:flex;gap:8px;justify-content:center">
+   <button class="btn light sm" id="lgLang">اردو / English</button>
+   
+  </div>
+ </div>
+</section>
+
+<!-- BUSINESSES -->
+<section class="screen" id="s-biz">
+ <div class="hdr"><div class="row1"><h1><span data-t="selectBiz"></span> <small id="daysLeft" style="font-size:12px;background:#16a34a;color:#fff;border-radius:8px;padding:2px 7px"></small></h1><button class="ib" onclick="location.href='index.html'" title="Home">🏠</button><button class="ib" id="bizBin">🗑</button><button class="ib" id="bizSettings">⚙</button></div><div class="sub clock"></div></div>
+ <div class="wrap">
+  <div class="card list" id="bizList" style="padding:4px 14px"></div>
+ </div>
+ <div class="wrap" style="position:sticky;bottom:0"><button class="btn block" id="bizAdd">＋ <span data-t="addBiz"></span></button></div>
+</section>
+
+<!-- PARTY -->
+<section class="screen" id="s-party">
+ <div class="hdr">
+  <div class="row1"><button class="ib back" id="partyBack"></button><h1 id="partyTitle"></h1><span class="pill" id="cloudPill" style="display:none">☁</span><button class="ib" id="partySettings">⚙</button></div>
+  <div class="sub clock"></div>
+  <div class="tabs" id="tabs">
+   <button data-tab="customer" class="on" data-t="customers"></button><button data-tab="supplier" data-t="suppliers"></button><button data-tab="bank" data-t="banks"></button><button data-tab="all" data-t="all"></button><button data-tab="sheets" data-t="sheetsTab"></button>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="card tot" id="totCard"><div><b id="tGive" style="color:#111">0</b><span data-t="willGive"></span></div><div><b class="r" id="tGet">0</b><span data-t="willGet"></span></div></div>
+  <div id="dueBox"></div>
+  <div class="searchrow"><input id="pSearch"></div>
+  <div class="card list" id="partyList" style="padding:4px 14px"></div>
+  <div style="height:70px"></div>
+ </div>
+ <div class="fabw"><button class="btn" id="addParty"></button></div>
+</section>
+
+<!-- CONTACT -->
+<section class="screen" id="s-contact">
+ <div class="hdr" style="padding-bottom:30px">
+  <div class="row1"><button class="ib back" id="cBack"></button>
+   <div style="flex:1;min-width:0;cursor:pointer" id="cHead"><h1 id="cName" style="display:inline"></h1> <span class="pill" id="cType"></span><div class="sub" data-t="viewSettings"></div></div>
+  </div>
+ </div>
+ <div class="wrap" style="padding-top:0">
+  <div class="box3"><div><span data-t="colGave"></span><b class="r" id="tDiye">0</b></div><div class="mid"><span data-t="balance2"></span><b id="cBal">0</b></div><div><span data-t="colGot"></span><b class="g" id="tLiye">0</b></div></div><div class="small" id="cDue" style="margin:-2px 2px 6px"></div><span id="cBalLbl" style="display:none"></span>
+  <div class="acts">
+   <button id="aPdf"><i>📄</i><span data-t="report"></span></button>
+   <button id="aDate"><i>📅</i><span data-t="setDate"></span></button>
+   <button id="aWa"><i>💬</i><span data-t="reminder"></span></button>
+   <button id="aCall"><i>📞</i><span data-t="call"></span></button>
+  </div>
+  <div class="vtog"><button class="dg" id="vDigi">📒 DigiKhata View</button><button class="sh" id="vSheet">📊 Sheet View</button></div>
+  <div id="digiBox">
+  <input id="eSearch" style="margin-bottom:10px">
+  <div class="card" style="padding:0;overflow:hidden">
+   <div class="ent head"><div data-t="entries"></div><div class="gc" data-t="shGave"></div><div class="tc" data-t="shGot"></div></div>
+   <div id="entList"></div>
+  </div>
+  </div>
+  <div id="sheetBox" style="display:none">
+   <div class="sheetbox" id="sheetScroll"><table class="sheet">
+    <thead><tr><th style="width:68px" data-t="shDate"></th><th data-t="shItem"></th><th style="width:72px;text-align:end" data-t="shGave"></th><th style="width:68px;text-align:end" data-t="shGot"></th><th style="width:78px;text-align:end" data-t="bal"></th></tr></thead>
+    <tbody id="sheetBody"></tbody>
+    <tfoot><tr><td><div class="cv">TOTAL</div></td><td></td><td class="n"><div class="cv r" id="sfG"></div></td><td class="n"><div class="cv g" id="sfT"></div></td><td class="n"><div class="cv" id="sfB"></div></td></tr></tfoot>
+   </table></div>
+   <div class="small" style="margin-top:6px" data-t="shTip"></div>
+  </div>
+  <div style="height:130px"></div>
+ </div>
+ <div class="bottom2" id="digiBar"><button class="btn red" id="bGave"></button><button class="btn grn" id="bGot"></button></div>
+ <div class="sbar" id="sheetBar" style="display:none"><div class="sumstrip"><span>TOTAL</span><span class="r" id="ssG"></span><span class="g" id="ssT"></span><span id="ssB"></span></div><button class="btn grn" id="sNew"></button><button id="sMic">🎤</button><button class="btn ylw" id="sPdf">📄 PDF / Share</button></div>
+</section>
+
+<!-- ENTRY -->
+<section class="screen" id="s-entry">
+ <div class="hdr"><div class="row1"><button class="ib back" id="enBack"></button><h1 id="enTitle"></h1></div></div>
+ <div class="wrap">
+  <div class="amtbox"><span class="rs">Rs</span><div style="flex:1"><div class="ex" id="enExpr"></div><div class="pv" id="enPrev"></div></div><span class="mem" id="enMem" style="display:none"></span><button class="ib" id="enBk" style="background:#f4ead8;color:var(--ink)">⌫</button></div>
+  <div class="vrow" id="vRow"><span id="vLbl" data-t="voiceNote"></span><button class="ib" id="vPlay" style="display:none;background:#f4ead8;color:var(--ink)">▶</button><button class="ib" id="vDel" style="display:none;background:#f4ead8;color:var(--red)">✕</button><button class="micb" id="vRec">🎙</button></div>
+  <div class="frow"><textarea id="enDet" rows="1"></textarea><button class="micb" id="enDetMic" title="Bol kar likhein">🎤</button></div>
+  <div class="frow"><input type="hidden" id="enDate"><input type="hidden" id="enTime"><button class="dtbtn" id="enDT"></button></div>
+  <div class="frow"><input id="enBill" inputmode="numeric"><button class="btn red" id="enDel" style="display:none;flex:none" data-t="delete"></button><button class="btn" id="enSave" data-t="save"></button></div>
+  <div class="calcwrap"><div class="calc" id="calc">
+   <button class="op" data-k="AC">AC</button><button class="op" data-k="M+">M+</button><button class="op" data-k="M-">M−</button><button class="op" data-k="BK">⌫</button>
+   <button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button><button class="op" data-k="×">×</button><button class="op" data-k="−">−</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="+">+</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="=">=</button>
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="enter" data-k="ENT">↵</button>
+   <button class="zero" data-k="0">0</button><button data-k=".">.</button>
+  </div></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="screen" id="s-settings">
+ <div class="hdr"><div class="row1"><button class="ib back" id="stBack"></button><h1 data-t="settings"></h1></div></div>
+ <div class="wrap">
+  <div class="card">
+   <b data-t="language"></b>
+   <div class="seg3" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-lang="ur">اردو</button><button data-lang="en">English</button></div>
+   <div class="small" style="margin-top:8px" data-t="langNote"></div>
+  </div>
+  <div class="card"><button class="btn light block" id="stBin">🗑 <span data-t="bin"></span></button></div>
+  <div class="card">
+   <b data-t="account"></b><div class="small" id="stAcct" style="margin:6px 0 10px"></div><div class="small" id="stLic" style="margin-bottom:6px"></div>
+   <button class="btn light sm" id="stLogout" data-t="logout"></button>
+  </div>
+  <div class="card" style="display:none">
+   <b>☁ <span data-t="cloudSetup"></span> (Supabase - Free)</b>
+   <label class="l">Project URL</label><input id="cUrl" placeholder="https://xxxx.supabase.co" dir="ltr">
+   <label class="l">Anon Key</label><input id="cKey" dir="ltr">
+   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" id="cSave" data-t="connect"></button><button class="btn light sm" id="cOff" data-t="cloudOff"></button></div>
+   <p class="small" data-t="sqlNote"></p>
+<pre class="sql">create table khata2 (
+  id text primary key,
+  account text not null,
+  kind text not null,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+create index khata2_account on khata2(account);
+alter table khata2 enable row level security;
+create policy "khata2_all" on khata2 for all using (true) with check (true);</pre>
+  </div>
+  <div class="card">
+   <b data-t="backup"></b>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" id="bkDown" data-t="download"></button><button class="btn sm" id="bkShare" style="background:linear-gradient(90deg,#15803d,#22c55e)">📤 Share (Gmail / WhatsApp)</button><label class="btn light sm" style="margin:0"><span data-t="restore"></span><input type="file" id="bkUp" accept=".json" style="display:none"></label></div>
+  </div>
+  <div class="card small" data-t="homeTip"></div>
+ </div>
+</section>
+
+<!-- KHARCHA SHEET -->
+<section class="screen" id="s-ksheet">
+ <div class="hdr ks-hdr"><div class="row1"><button class="ib back" id="ksBack"></button><h1 id="ksTitle"></h1><button class="ib" id="ksMenu">⋮</button></div><div class="sub clock"></div></div>
+ <div class="wrap" style="padding-top:8px">
+  <div class="ks3"><div class="kb"><span data-t="ksToday"></span><b id="ksToday"></b></div><div class="ko"><span>KUL TOTAL</span><b id="ksTotal"></b></div><div class="kb"><span data-t="ksMonth"></span><b id="ksMonth"></b></div></div>
+  <div class="ksbox" id="ksScroll"><table class="ks"><thead id="ksHead"></thead><tbody id="ksBody"></tbody><tfoot id="ksFoot"></tfoot></table></div>
+  <div style="height:56px"></div>
+ </div>
+ <div class="ksbar"><button class="btn kbl" id="ksNew"></button><button class="btn kor" id="ksCols"></button><button class="btn kbl" id="ksPdf">📄 PDF</button><button class="btn" id="ksOK" style="background:linear-gradient(90deg,#15803d,#22c55e)">✓ OK</button></div>
+</section>
+
+<!-- RECYCLE BIN -->
+<section class="screen" id="s-bin">
+ <div class="hdr"><div class="row1"><button class="ib back" id="binBack"></button><h1>🗑 <span data-t="bin"></span></h1></div></div>
+ <div class="wrap">
+  <div class="small" data-t="binNote" style="margin-bottom:10px"></div>
+  <div class="card" id="binList" style="padding:4px 14px"></div>
+  <button class="btn red block" id="binEmpty" data-t="emptyBin"></button>
+ </div>
+</section>
+
+<!-- BUSINESS MENU -->
+<div class="modal" id="mBiz"><div class="sheet">
+ <h3 id="mbTitle"></h3>
+ <label class="l" data-t="bizName"></label><input id="mbName">
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn red" id="mbDel" data-t="delete"></button><button class="btn light" id="mbCancel" data-t="cancel"></button><button class="btn" style="flex:1" id="mbSave" data-t="save"></button></div>
+</div></div>
+
+<!-- CONTACT FORM -->
+<div class="modal" id="mParty"><div class="sheet">
+ <h3 id="mpTitle"></h3>
+ <label class="l" data-t="name"></label><input id="mpName">
+ <label class="l" data-t="phone"></label><input id="mpPhone" inputmode="tel" placeholder="03xx xxxxxxx" dir="ltr">
+ <label class="l" data-t="type"></label>
+ <div class="seg3" id="mpType"><button data-ty="customer" data-t="customer1"></button><button data-ty="supplier" data-t="supplier1"></button><button data-ty="bank" data-t="bank1"></button></div>
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn light" id="mpCancel" data-t="cancel"></button><button class="btn red" id="mpDel" style="display:none" data-t="delete"></button><button class="btn" style="flex:1" id="mpSave" data-t="save"></button></div>
+</div></div>
+
+<!-- SHEET FORM -->
+<div class="modal" id="mSheet"><div class="sheet">
+ <h3 id="msTitle"></h3>
+ <label class="l" data-t="sheetName"></label><input id="msName">
+ <div id="msColsWrap"><label class="l" data-t="colCount"></label><input id="msCols" type="number" min="1" max="60" value="25" inputmode="numeric"><div class="small" data-t="colNote" style="margin-top:4px"></div></div>
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn light" id="msCancel" data-t="cancel"></button><button class="btn red" id="msDel" style="display:none" data-t="delete"></button><button class="btn" style="flex:1" id="msSave" data-t="save"></button></div>
+</div></div>
+<!-- COLUMN FORM -->
+<div class="modal" id="mCol"><div class="sheet">
+ <h3 id="mcoTitle"></h3>
+ <label class="l" data-t="colName"></label><input id="mcoName">
+ <div id="mcoMove" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn light sm" id="mcoL" data-t="moveL"></button><button class="btn light sm" id="mcoR" data-t="moveR"></button><button class="btn red sm" id="mcoDel" data-t="colDel"></button></div>
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn light" id="mcoCancel" data-t="cancel"></button><button class="btn" style="flex:1" id="mcoSave" data-t="save"></button></div>
+</div></div>
+<!-- LINE (ROW) FORM -->
+<div class="modal" id="mRow"><div class="sheet">
+ <h3 data-t="lineDate"></h3><input type="date" id="mrDate" style="margin-top:10px">
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn red" id="mrDel" data-t="delLine"></button><button class="btn light" id="mrCancel" data-t="cancel"></button><button class="btn" style="flex:1" id="mrSave" data-t="okBtn"></button></div>
+</div></div>
+
+<!-- DATE TIME PICKER -->
+<div class="modal" id="mDT"><div class="sheet">
+ <h3 data-t="pickDT"></h3>
+ <input type="date" id="dtD" style="margin-top:10px;font-size:18px">
+ <div class="tp"><select id="dtH"></select><b style="font-size:24px">:</b><select id="dtM"></select><div class="ap"><button id="dtAM">AM</button><button id="dtPM">PM</button></div></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><button class="btn light" id="dtCancel" data-t="cancel"></button><button class="btn" style="flex:1" id="dtOK" data-t="okBtn"></button></div>
+</div></div>
+
+<!-- DUE DATE -->
+<div class="modal" id="mDue"><div class="sheet">
+ <h3 data-t="setDate"></h3><div class="small" data-t="dueNote"></div>
+ <input type="date" id="mdDate" style="margin-top:10px">
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn light" id="mdClear" data-t="remove"></button><button class="btn" style="flex:1" id="mdSave" data-t="save"></button></div>
+</div></div>
+
+<div id="pdfArea"></div>
+<div id="toast"></div>
+
+<script>
+/* ===== Cloud: yahan apna Supabase URL aur Key likh dein to har mobile par sirf number+PIN se login ho jayega ===== */
+const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
+const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
+
+/* ===== helpers ===== */
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const P = n => Math.round(Number(n) * 100);                // paisa
+const R = p => p / 100;
+const fmt = n => Math.abs(Number(n)).toLocaleString('en-US', {maximumFractionDigits: 2});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dStr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const tStr = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function niceTs(ts) {
+  if (!ts) return '';
+  const [d, t = '00:00'] = ts.split('T'); const [y, m, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number);
+  const dt = new Date(y, m - 1, dd, h, mi);
+  const hh = h % 12 || 12;
+  return `${DAYS[dt.getDay()]}, ${pad(dd)} ${MONS[m - 1]} ${String(y).slice(2)} • ${pad(hh)}:${pad(mi)} ${h < 12 ? 'AM' : 'PM'}`;
+}
+const niceDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${dd} ${MONS[+m - 1]} ${y}`; };
+function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3200); }
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Internet nahi')); document.head.appendChild(s); }); }
+const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
+const waPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('00')) return d.slice(2); if (d.startsWith('0')) return '92' + d.slice(1); if (d.length === 10 && d[0] === '3') return '92' + d; return d; };
+async function sha(s) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } return 'f' + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16); }
+}
+
+/* ===== language ===== */
+const TX = {
+ en: {loginSub:'Login with mobile number and PIN',mobile:'Mobile Number',pin:'PIN (4-6 digits)',login:'LOGIN',cloudSetup:'Cloud Setup',selectBiz:'Select Business',addBiz:'Add New Business',customers:'Customers',suppliers:'Suppliers',banks:'Banks',all:'All',willGive:'You will give',willGet:'You will get',youllGive:"You'll Give",youllGet:"You'll Get",settled:'Settled Up',viewSettings:'Click here to view settings',report:'Report',setDate:'Set Date',reminder:'Reminder',call:'Call',entries:'Entries',colGave:'Aap ne diye',colGot:'Aap ke paas aaye',gaveBtn:'AAP NE DIYE',gotBtn:'AAP KE PAAS AAYE',voiceNote:'Attach Voice Note',recording:'Recording... tap to stop',voiceSaved:'Voice note',details:'Enter details...',billNo:'Add Bill No.',save:'SAVE',delete:'DELETE',cancel:'Cancel',remove:'Remove',settings:'Settings',language:'Language',langNote:'Buttons, text and voice typing will be in this language.',account:'Account',logout:'Logout',connect:'Connect',cloudOff:'Cloud Off',sqlNote:'Create a free project on supabase.com, run this once in SQL Editor, then paste URL and anon key from Project Settings → API:',backup:'Backup',download:'Download',restore:'Restore',homeTip:'Mobile: open in Chrome → ⋮ menu → "Add to Home screen" to use as an app.',name:'Name',phone:'Phone (for WhatsApp)',type:'Type',customer1:'Customer',supplier1:'Supplier',bank1:'Bank',addcustomer:'ADD CUSTOMER',addsupplier:'ADD SUPPLIER',addbank:'ADD BANK',addParty:'Add Party',editParty:'Edit',search:'Search',dueNote:'You will be reminded on this date.',noParty:'No one here yet. Tap the button below to add.',noEntry:'No entries yet',bal:'Bal.',lastNone:'No entries',dueToday:'Payment date reached:',customersCount:'Customers',localMode:'Data will be saved on this mobile only (cloud not set).',cloudMode:'☁ Cloud is on - login from any mobile.',newAcct:'No account with this number. Create a new account?',wrongPin:'Wrong PIN',enterAmt:'Enter amount',bizName:'Business name',rename:'Rename',delBiz:'Move this business to Recycle Bin?',delParty:'Move this account to Recycle Bin?',delEntry:'Move this entry to Recycle Bin?',saved:'Saved',deleted:'Deleted',back:'← Back',bin:'Recycle Bin',binNote:'Deleted items stay here. Tap Restore to bring them back.',emptyBin:'Empty Recycle Bin (delete forever)',restore2:'Restore',delForever:'Delete forever',binEmptyMsg:'Recycle Bin is empty',confirmForever:'Delete forever? This cannot be undone.',movedBin:'Moved to Recycle Bin',restored:'Restored',bizW:'Business',partyW:'Account',entryW:'Entry',wait:'Please wait...',sheetsTab:'📊 Sheets',addsheets:'ADD SHEET',noSheet:'No sheet yet. Tap ADD SHEET below.',ksToday:'Today',ksMonth:'This month',ksTip:'Tap any box and type the amount. Each line has its number (#) and one date. Tap a column name to rename/move it, tap a date to change it or delete the line. Slide left-right and up-down.',newLineK:'＋ New Line',colsBtn:'⚙ Columns',sheetName:'Sheet name',colCount:'How many columns? (1-60)',colNote:'The first 25 columns come with names already, you can change them later.',newSheet:'New Sheet',editSheet:'Sheet',colName:'Column name',moveL:'◀ Move back',moveR:'Move ahead ▶',colDel:'Remove column',addCol:'Add new column',editCol:'Column',lineDate:'Line date',delLine:'Delete line',lines:'lines',sheetW:'Sheet',lineW:'Sheet line',delSheet:'Move this sheet to Recycle Bin?',delCol:'Remove this column? Its amounts will no longer be counted.',shGave:'Diye',shGot:'Aaye',balance2:'Balance',okBtn:'OK',pickDT:'Date & Time',shDate:'Date',shItem:'Item / Details',newLine:'＋ New Line',newHint:'+ write new item…',shTip:'Tap any box and type. Long-press a row (or tap its balance) to open full entry / delete.',sayHint:'Say e.g. "Aata 500 gave"'},
+ ur: {loginSub:'موبائل نمبر اور پن سے لاگ ان کریں',mobile:'موبائل نمبر',pin:'پن (4 سے 6 ہندسے)',login:'لاگ ان',cloudSetup:'کلاؤڈ سیٹ اپ',selectBiz:'کاروبار منتخب کریں',addBiz:'نیا کاروبار',customers:'گاہک',suppliers:'سپلائر',banks:'بینک',all:'سب',willGive:'آپ نے دینے ہیں',willGet:'آپ نے لینے ہیں',youllGive:'دینے ہیں',youllGet:'لینے ہیں',settled:'حساب برابر',viewSettings:'سیٹنگز کے لیے یہاں دبائیں',report:'رپورٹ',setDate:'تاریخ',reminder:'یاد دہانی',call:'کال',entries:'اندراجات',colGave:'آپ نے دیے',colGot:'آپ کے پاس آئے',gaveBtn:'آپ نے دیے',gotBtn:'آپ کے پاس آئے',voiceNote:'وائس نوٹ لگائیں',recording:'ریکارڈنگ... روکنے کے لیے دبائیں',voiceSaved:'وائس نوٹ',details:'تفصیل لکھیں...',billNo:'بل نمبر',save:'محفوظ کریں',delete:'حذف',cancel:'منسوخ',remove:'ہٹائیں',settings:'سیٹنگز',language:'زبان',langNote:'بٹن، لکھائی اور بول کر لکھنا اسی زبان میں ہوگا۔',account:'اکاؤنٹ',logout:'لاگ آؤٹ',connect:'کنیکٹ',cloudOff:'کلاؤڈ بند',sqlNote:'supabase.com پر مفت پروجیکٹ بنائیں، SQL Editor میں یہ ایک دفعہ چلائیں، پھر Project Settings → API سے URL اور anon key یہاں ڈالیں:',backup:'بیک اپ',download:'ڈاؤن لوڈ',restore:'واپس لگائیں',homeTip:'موبائل: Chrome میں کھولیں ← ⋮ مینو ← "Add to Home screen"۔',name:'نام',phone:'فون (واٹس ایپ کے لیے)',type:'قسم',customer1:'گاہک',supplier1:'سپلائر',bank1:'بینک',addcustomer:'گاہک شامل کریں',addsupplier:'سپلائر شامل کریں',addbank:'بینک شامل کریں',addParty:'شامل کریں',editParty:'تبدیل کریں',search:'تلاش',dueNote:'اس تاریخ پر یاد دہانی آئے گی۔',noParty:'ابھی کوئی نہیں۔ نیچے والا بٹن دبائیں۔',noEntry:'ابھی کوئی اندراج نہیں',bal:'بیلنس',lastNone:'کوئی اندراج نہیں',dueToday:'وصولی کی تاریخ آ گئی:',customersCount:'کھاتے',localMode:'ڈیٹا صرف اسی موبائل میں محفوظ ہوگا (کلاؤڈ سیٹ نہیں)۔',cloudMode:'☁ کلاؤڈ آن ہے - کسی بھی موبائل سے لاگ ان کریں۔',newAcct:'اس نمبر کا اکاؤنٹ نہیں۔ نیا اکاؤنٹ بنائیں؟',wrongPin:'غلط پن',enterAmt:'رقم لکھیں',bizName:'کاروبار کا نام',rename:'نام بدلیں',delBiz:'یہ کاروبار ری سائیکل بن میں بھیجیں؟',delParty:'یہ کھاتہ ری سائیکل بن میں بھیجیں؟',delEntry:'یہ اندراج ری سائیکل بن میں بھیجیں؟',saved:'محفوظ ہو گیا',deleted:'حذف ہو گیا',back:'→ واپس',bin:'ری سائیکل بن',binNote:'حذف کی گئی چیزیں یہاں رہتی ہیں۔ واپس لانے کے لیے بحال کریں دبائیں۔',emptyBin:'ری سائیکل بن خالی کریں (ہمیشہ کے لیے حذف)',restore2:'بحال کریں',delForever:'ہمیشہ کے لیے حذف',binEmptyMsg:'ری سائیکل بن خالی ہے',confirmForever:'ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں آئے گا۔',movedBin:'ری سائیکل بن میں چلا گیا',restored:'بحال ہو گیا',bizW:'کاروبار',partyW:'کھاتہ',entryW:'اندراج',wait:'انتظار کریں...',sheetsTab:'📊 شیٹس',addsheets:'شیٹ بنائیں',noSheet:'ابھی کوئی شیٹ نہیں۔ نیچے شیٹ بنائیں دبائیں۔',ksToday:'آج',ksMonth:'اس مہینے',ksTip:'کسی بھی خانے پر ٹیپ کر کے رقم لکھیں۔ ہر لائن کا اپنا نمبر (#) اور ایک تاریخ ہے۔ کالم کے نام پر ٹیپ کر کے نام بدلیں یا آگے پیچھے کریں، تاریخ پر ٹیپ کر کے بدلیں یا لائن حذف کریں۔ دائیں بائیں اور اوپر نیچے کھسکائیں۔',newLineK:'＋ نئی لائن',colsBtn:'⚙ کالم',sheetName:'شیٹ کا نام',colCount:'کتنے کالم؟ (1 سے 60)',colNote:'پہلے 25 کالموں کے نام خود آ جائیں گے، بعد میں بدل سکتے ہیں۔',newSheet:'نئی شیٹ',editSheet:'شیٹ',colName:'کالم کا نام',moveL:'◀ پیچھے',moveR:'آگے ▶',colDel:'کالم ہٹائیں',addCol:'نیا کالم',editCol:'کالم',lineDate:'لائن کی تاریخ',delLine:'لائن حذف کریں',lines:'لائنیں',sheetW:'شیٹ',lineW:'شیٹ لائن',delSheet:'یہ شیٹ ری سائیکل بن میں بھیجیں؟',delCol:'یہ کالم ہٹائیں؟ اس کی رقمیں ٹوٹل میں نہیں آئیں گی۔',shGave:'دیے',shGot:'آئے',balance2:'بیلنس',okBtn:'ٹھیک ہے',pickDT:'تاریخ اور وقت',shDate:'تاریخ',shItem:'آئٹم / تفصیل',newLine:'＋ نئی لائن',newHint:'+ نیا آئٹم لکھیں…',shTip:'کسی بھی خانے پر ٹیپ کر کے لکھیں۔ پوری انٹری یا حذف کے لیے لائن کو دبا کر رکھیں (یا بیلنس پر ٹیپ کریں)۔',sayHint:'بولیں، جیسے "آٹا پانچ سو دیے"'}
+};
+let LANG = lsGet('mk2_lang') || 'ur';
+const t = k => (TX[LANG] && TX[LANG][k]) || TX.en[k] || k;
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ur' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  $('pSearch').placeholder = t('search'); $('eSearch').placeholder = t('search');
+  $('enDet').placeholder = t('details'); $('enBill').placeholder = t('billNo');
+  $('bGave').textContent = t('gaveBtn'); $('bGot').textContent = t('gotBtn'); $('sNew').textContent = t('newLine'); $('ksNew').textContent = t('newLineK'); $('ksCols').textContent = t('colsBtn');
+  document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  document.querySelectorAll('.ib.back').forEach(b => b.textContent = t('back'));
+}
+
+/* ===== storage ===== */
+const IDB = {
+  db: null,
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('mera_khata_v2', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+  get(k) { return new Promise((res, rej) => { const q = this.db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  set(k, v) { return new Promise((res, rej) => { const x = this.db.transaction('kv', 'readwrite'); x.objectStore('kv').put(v, k); x.oncomplete = res; x.onerror = () => rej(x.error); }); },
+  del(k) { return new Promise(res => { const x = this.db.transaction('kv', 'readwrite'); x.objectStore('kv').delete(k); x.oncomplete = res; x.onerror = res; }); }
+};
+const EMPTY = () => ({businesses: [], contacts: [], entries: [], sheets: [], srows: []});
+let S = EMPTY(), ACC = null, SB = null, pending = [];
+const KIND = {businesses: 'business', contacts: 'contact', entries: 'entry', sheets: 'sheet', srows: 'srow'};
+const cloudCfg = () => null; // data sirf isi mobile mein
+async function getSB() {
+  const c = cloudCfg(); if (!c || !c.url || !c.key) return null;
+  if (SB) return SB;
+  await loadScript('lib/supabase.min.js');
+  SB = supabase.createClient(c.url, c.key); return SB;
+}
+const saveLocal = async () => { try { await IDB.set('state:' + ACC, S); await IDB.set('pending:' + ACC, pending); } catch (e) { toast('Save error: ' + e.message, true); } };
+async function flush() {
+  if (!SB || !pending.length || !navigator.onLine) { updPill(); return; }
+  const ops = pending.slice();
+  try {
+    const ups = ops.filter(o => o.op === 'up').map(o => o.row);
+    const dels = ops.filter(o => o.op === 'del').map(o => o.id);
+    const last = new Map(); for (const r of ups) last.set(r.id, r);
+    const rows = [...last.values()].filter(r => !dels.includes(r.id));
+    for (let i = 0; i < rows.length; i += 200) { const {error} = await SB.from('khata2').upsert(rows.slice(i, i + 200)); if (error) throw error; }
+    for (let i = 0; i < dels.length; i += 200) { const {error} = await SB.from('khata2').delete().in('id', dels.slice(i, i + 200)); if (error) throw error; }
+    pending = pending.slice(ops.length); await saveLocal();
+  } catch (e) { console.warn('sync', e); }
+  updPill();
+}
+function updPill() { const p = $('cloudPill'); p.style.display = SB ? '' : 'none'; p.textContent = pending.length ? '☁ ' + pending.length + '…' : '☁ ✓'; }
+window.addEventListener('online', flush);
+const rowId = id => ACC + ':' + id;
+async function put(coll, rec) {
+  const a = S[coll], i = a.findIndex(x => x.id === rec.id); if (i >= 0) a[i] = rec; else a.push(rec);
+  if (SB) pending.push({op: 'up', row: {id: rowId(rec.id), account: ACC, kind: KIND[coll], data: rec, updated_at: new Date().toISOString()}});
+  await saveLocal(); flush();
+}
+async function del(coll, ids) {
+  ids = [].concat(ids); if (!ids.length) return;
+  S[coll] = S[coll].filter(x => !ids.includes(x.id));
+  if (SB) for (const id of ids) pending.push({op: 'del', id: rowId(id)});
+  await saveLocal(); flush();
+}
+async function putVoice(id, blob) {
+  await IDB.set('voice:' + ACC + ':' + id, blob);
+  if (SB) { const b64 = await blobToB64(blob); pending.push({op: 'up', row: {id: rowId('v_' + id), account: ACC, kind: 'voice', data: {mime: blob.type, b64}, updated_at: new Date().toISOString()}}); await saveLocal(); flush(); }
+}
+async function getVoice(id) {
+  let b = await IDB.get('voice:' + ACC + ':' + id); if (b) return b;
+  if (SB) { const {data, error} = await SB.from('khata2').select('data').eq('id', rowId('v_' + id)).maybeSingle(); if (!error && data) { b = b64ToBlob(data.data.b64, data.data.mime); await IDB.set('voice:' + ACC + ':' + id, b); return b; } }
+  return null;
+}
+async function delVoice(id) { await IDB.del('voice:' + ACC + ':' + id); if (SB) { pending.push({op: 'del', id: rowId('v_' + id)}); await saveLocal(); flush(); } }
+const blobToB64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(b); });
+const b64ToBlob = (b64, mime) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type: mime}); };
+async function pullCloud() {
+  let all = [], from = 0;
+  for (;;) {
+    const {data, error} = await SB.from('khata2').select('kind,data').eq('account', ACC).in('kind', ['business', 'contact', 'entry', 'sheet', 'srow']).range(from, from + 999);
+    if (error) throw error; all = all.concat(data); if (data.length < 1000) break; from += 1000;
+  }
+  const n = EMPTY();
+  for (const r of all) { if (r.kind === 'business') n.businesses.push(r.data); else if (r.kind === 'contact') n.contacts.push(r.data); else if (r.kind === 'entry') n.entries.push(r.data); else if (r.kind === 'sheet') n.sheets.push(r.data); else if (r.kind === 'srow') n.srows.push(r.data); }
+  S = n;
+}
+
+/* ===== login ===== */
+function renderLogin() { $('lgMode').textContent = cloudCfg() ? t('cloudMode') : t('localMode'); }
+$('lgLang').onclick = () => { LANG = LANG === 'ur' ? 'en' : 'ur'; lsSet('mk2_lang', LANG); applyLang(); renderLogin(); };
+
+$('lgPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lgBtn').click(); });
+/* ===== license (key) ===== */
+const LIC_SECRET = 'AWAIS786', LIC_APP = 'KHATA3OFF', DAY = 86400000;
+function licHash(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; h = Math.imul(h, 3266489917) >>> 0; h ^= h >>> 16;
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+}
+function parseKey(phone, key) {
+  const k = String(key || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+  if (k.length !== 16) return null;
+  const serial = k.slice(0, 4), days = parseInt(k.slice(4, 8), 16), hash = k.slice(8);
+  if (!days || hash !== licHash(LIC_SECRET + '|' + LIC_APP + '|' + phone + '|' + days + '|' + serial)) return null;
+  return {serial, days, key: k.match(/.{4}/g).join('-')};
+}
+function deviceId() {
+  let d = null; try { d = localStorage.getItem('k3_device'); } catch (e) {}
+  if (!d) { d = 'D' + uid() + uid(); try { localStorage.setItem('k3_device', d); } catch (e) {} }
+  return d;
+}
+function nowSafe() { const seen = Number(lsGet('k3_seen')) || 0, n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
+function licInfo() {
+  const L = lsGet('k3_license'); if (!L) return null;
+  const p = parseKey(L.phone, L.key); if (!p || L.device !== deviceId()) return null;
+  const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
+  return {...L, days: p.days, exp, left};
+}
+function licOk() { const i = licInfo(); return i && i.left > 0 ? i : null; }
+const EXP_MSG = () => LANG === 'ur' ? 'آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں' : 'Your time has ended, enter a new key';
+function showLock(msg, phone) {
+  location.replace('index.html'); return;
+  ACC = null; $('lgMsg').style.display = msg ? '' : 'none'; $('lgMsg').textContent = msg || '';
+  if (phone) $('lgPhone').value = '0' + phone; $('lgPin').value = ''; go('login');
+}
+$('lgBtn').onclick = async () => {
+  const ur = LANG === 'ur', ph = normPhone($('lgPhone').value);
+  if (ph.length < 7) { toast(t('mobile') + '?', true); return; }
+  const p = parseKey(ph, $('lgPin').value);
+  if (!p) { toast(ur ? 'غلط کی، یا یہ کی اس نمبر کی نہیں' : 'Wrong key, or key is not for this number', true); return; }
+  if (!navigator.onLine) { toast(ur ? 'کی لگانے کے لیے ایک دفعہ انٹرنیٹ آن کریں' : 'Turn on internet once to activate the key', true); return; }
+  $('lgBtn').disabled = true; $('lgBtn').textContent = t('wait');
+  try {
+    await loadScript('lib/supabase.min.js');
+    const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY), dev = deviceId(), id = 'k3lic:' + ph + ':' + p.serial;
+    const {data, error} = await sb.from('khata2').select('data').eq('id', id).maybeSingle(); if (error) throw error;
+    let activated;
+    if (data) {
+      if (data.data.device !== dev) { toast(ur ? 'یہ کی کسی اور موبائل پر لگ چکی ہے' : 'This key is already used on another mobile', true); return; }
+      activated = data.data.activated;
+    } else {
+      activated = nowSafe();
+      const {error: e2} = await sb.from('khata2').insert({id, account: ph, kind: 'dklic', data: {device: dev, phone: ph, days: p.days, activated, ua: navigator.userAgent.slice(0, 120)}});
+      if (e2) throw e2;
+    }
+    lsSet('k3_license', {phone: ph, key: p.key, device: dev, activated});
+    const i = licInfo();
+    if (!i || i.left <= 0) { showLock(EXP_MSG(), ph); return; }
+    await openAccount(ph); toast((ur ? 'ایپ چالو ہو گئی • ' : 'Activated • ') + i.left + (ur ? ' دن' : ' days'));
+  } catch (e) { toast(ur ? 'انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں' : 'Internet/server problem, try again', true); console.warn(e); }
+  finally { $('lgBtn').disabled = false; $('lgBtn').textContent = t('login'); }
+};
+async function openAccount(ph) { ACC = ph; S = (await IDB.get('state:' + ACC)) || EMPTY(); pending = []; $('lgMsg').style.display = 'none'; afterLogin(); }
+async function afterLogin() {
+  const wantSheet = location.hash === '#sheet';
+  S.sheets = S.sheets || []; S.srows = S.srows || [];
+  if (!BZ().length) await put('businesses', {id: uid(), name: LANG === 'ur' ? 'میرا کاروبار' : 'My Business'});
+  const last = lsGet('mk2_biz_' + ACC);
+  if (!(last && alive(biz(last))) && wantSheet) { lsSet('mk2_biz_' + ACC, BZ()[0].id); }
+  const last2 = lsGet('mk2_biz_' + ACC);
+  if (wantSheet) TAB = 'sheets';
+  if (last2 && alive(biz(last2))) { BIZ = last2; go('party'); if (wantSheet) { document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'sheets')); renderParty(); } } else go('biz');
+  notifyDue();
+}
+
+/* ===== navigation ===== */
+let SETFROM = 'biz', BINFROM = 'biz';
+let CUR = 'login', BIZ = null, TAB = 'customer', OPEN = null, settingsFromLogin = false;
+function go(s, fromLogin) {
+  if (s !== 'login' && !(s === 'settings' && fromLogin)) { if (!licOk()) { const L = lsGet('k3_license'); return showLock(EXP_MSG(), L && L.phone); } }
+  if (s === 'settings') { settingsFromLogin = !!fromLogin; if (CUR !== 'settings' && CUR !== 'bin') SETFROM = CUR; }
+  if (s === 'bin' && CUR !== 'bin') BINFROM = CUR;
+  if (CUR === 'entry' && s !== 'entry') stopAll();
+  CUR = s;
+  document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-' + s));
+  if (s === 'contact') setTimeout(() => { const b = $('sheetScroll'); if (b) b.scrollTop = b.scrollHeight; }, 30);
+  ({login: renderLogin, biz: renderBiz, party: renderParty, contact: renderContact, settings: renderSettings, bin: renderBin, ksheet: renderKSheet}[s] || (() => {}))();
+  try { if (s !== 'login' && s !== 'biz') history.pushState({s}, ''); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+function parentOf(s) {
+  return ({ksheet: 'party', party: 'biz', contact: 'party', entry: 'contact', settings: settingsFromLogin || !ACC ? 'login' : (SETFROM === 'entry' ? 'contact' : SETFROM || 'biz'), bin: BINFROM || 'biz'})[s];
+}
+function goBack() {
+  const m = document.querySelector('.modal.on'); if (m) { m.classList.remove('on'); return true; }
+  const p = parentOf(CUR); if (!p) return false;
+  if (p === 'party' && !alive(biz(BIZ))) { go('biz'); return true; }
+  go(p); return true;
+}
+window.addEventListener('popstate', () => { if (!goBack()) {} });
+function tick() { const n = new Date(); const s = niceTs(dStr(n) + 'T' + tStr(n)); document.querySelectorAll('.clock').forEach(c => c.textContent = '🕒 ' + s); }
+setInterval(tick, 15000);
+
+/* ===== calc helpers ===== */
+const alive = x => x && !x.deletedAt;
+const BZ = () => S.businesses.filter(alive);
+const CT = () => S.contacts.filter(c => alive(c) && alive(biz(c.bizId)));
+const EN_ = () => S.entries.filter(alive);
+const bal = cid => EN_().reduce((a, e) => e.contactId === cid ? a + (e.type === 'gave' ? P(e.amount) : -P(e.amount)) : a, 0); // paisa; >0 = you'll get
+const lastTs = cid => EN_().reduce((m, e) => e.contactId === cid && e.ts > m ? e.ts : m, '');
+const contact = id => S.contacts.find(c => c.id === id);
+const biz = id => S.businesses.find(b => b.id === id);
+
+/* ===== businesses ===== */
+function renderBiz() {
+  { const i = licInfo(); $('daysLeft').textContent = i ? (LANG === 'ur' ? 'باقی ' + i.left + ' دن' : i.left + ' days left') : ''; }
+  tick();
+  $('bizList').innerHTML = BZ().map(b => {
+    const n = CT().filter(c => c.bizId === b.id).length;
+    return `<div class="it" data-biz="${b.id}"><div class="bizicon">📒</div><div class="nm"><b>${esc(b.name)}</b><small>${n} ${t('customersCount')}</small></div>${b.id === BIZ ? '<span class="check">✓</span>' : ''}<button class="dots" data-bizm="${b.id}">⋮</button></div>`;
+  }).join('');
+}
+let menuBiz = null;
+$('bizList').addEventListener('click', e => {
+  const m = e.target.closest('[data-bizm]');
+  if (m) { e.stopPropagation(); menuBiz = m.dataset.bizm; $('mbTitle').textContent = biz(menuBiz).name; $('mbName').value = biz(menuBiz).name; $('mBiz').classList.add('on'); return; }
+  const it = e.target.closest('[data-biz]'); if (it) { BIZ = it.dataset.biz; lsSet('mk2_biz_' + ACC, BIZ); go('party'); }
+});
+$('mbCancel').onclick = () => $('mBiz').classList.remove('on');
+$('mBiz').addEventListener('click', e => { if (e.target.id === 'mBiz') $('mBiz').classList.remove('on'); });
+$('mbSave').onclick = async () => { const n = $('mbName').value.trim(); if (n) await put('businesses', {...biz(menuBiz), name: n}); $('mBiz').classList.remove('on'); renderBiz(); };
+$('mbDel').onclick = async () => {
+  if (!confirm(t('delBiz'))) return;
+  await put('businesses', {...biz(menuBiz), deletedAt: new Date().toISOString()});
+  if (BIZ === menuBiz) { BIZ = null; lsDel('mk2_biz_' + ACC); }
+  $('mBiz').classList.remove('on');
+  if (!BZ().length) await put('businesses', {id: uid(), name: LANG === 'ur' ? 'میرا کاروبار' : 'My Business'});
+  toast(t('movedBin')); renderBiz();
+};
+$('bizAdd').onclick = async () => { const n = prompt(t('bizName')); if (n && n.trim()) { const b = {id: uid(), name: n.trim()}; await put('businesses', b); BIZ = b.id; lsSet('mk2_biz_' + ACC, BIZ); go('party'); } };
+$('bizSettings').onclick = () => go('settings');
+
+/* ===== party list ===== */
+function renderParty() {
+  const b = biz(BIZ); if (!alive(b)) { go('biz'); return; }
+  tick(); updPill();
+  $('partyTitle').textContent = b.name;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === TAB));
+  $('totCard').style.display = TAB === 'sheets' ? 'none' : '';
+  if (TAB === 'sheets') {
+    $('dueBox').innerHTML = '';
+    const q = $('pSearch').value.trim().toLowerCase();
+    const list = SH().filter(x => x.bizId === BIZ && (!q || x.name.toLowerCase().includes(q))).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    $('partyList').innerHTML = list.map(x => { const T = sheetTotals(x); const last = T.rows.reduce((m, r) => r.date > m ? r.date : m, '');
+      return `<div class="it" data-sheet="${x.id}"><div class="av" style="background:linear-gradient(135deg,#dc2626,#f97316);color:#fff">🧾</div><div class="nm"><b>${esc(x.name)}</b><small>${T.rows.length} ${t('lines')} • ${x.cols.length} col${last ? ' • ' + shDate(last) : ''}</small></div><div class="amt" style="color:#c2410c">Rs ${fmt(R(T.tot))}</div><button class="dots" data-shm="${x.id}">⋮</button></div>`; }).join('') || `<div class="empty">${t('noSheet')}</div>`;
+    $('addParty').textContent = '＋ ' + t('addsheets');
+    return;
+  }
+  const inBiz = CT().filter(c => c.bizId === BIZ);
+  const scope = inBiz.filter(c => TAB === 'all' || c.type === TAB);
+  let give = 0, get = 0; for (const c of scope) { const v = bal(c.id); if (v > 0) get += v; else give -= v; }
+  $('tGive').textContent = 'Rs ' + fmt(R(give)); $('tGive').className = ''; $('tGet').textContent = 'Rs ' + fmt(R(get));
+  const today = dStr(new Date());
+  const due = inBiz.filter(c => c.dueDate && c.dueDate <= today && bal(c.id) > 0);
+  $('dueBox').innerHTML = due.length ? `<div class="warn">⏰ <b>${t('dueToday')}</b> ${due.map(c => `<a href="#" data-open="${c.id}">${esc(c.name)} (Rs ${fmt(R(bal(c.id)))})</a>`).join('، ')}</div>` : '';
+  const q = $('pSearch').value.trim().toLowerCase();
+  const list = scope.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q))
+    .map(c => ({c, v: bal(c.id), l: lastTs(c.id)})).sort((a, b) => (b.l || '').localeCompare(a.l || '') || a.c.name.localeCompare(b.c.name));
+  $('partyList').innerHTML = list.map(({c, v, l}) => {
+    const ini = c.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const dd = c.dueDate && v > 0 ? `<span class="due ${c.dueDate <= today ? 'late' : ''}">${niceDate(c.dueDate)}</span>` : '';
+    return `<div class="it" data-open="${c.id}"><div class="av">${esc(ini || '?')}</div><div class="nm"><b>${esc(c.name)}${dd}</b><small>${l ? niceTs(l) : t('lastNone')}</small></div>
+    <div class="amt ${v > 0 ? 'r' : v < 0 ? 'g' : ''}">Rs ${fmt(R(v))}<small>${v > 0 ? t('youllGet') : v < 0 ? t('youllGive') : ''}</small></div><button class="dots" data-pm="${c.id}">⋮</button></div>`;
+  }).join('') || `<div class="empty">${t('noParty')}</div>`;
+  $('addParty').textContent = '＋ ' + t(TAB === 'all' ? 'addParty' : 'add' + TAB);
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { TAB = b.dataset.tab; renderParty(); } });
+$('pSearch').addEventListener('input', renderParty);
+$('partyList').addEventListener('click', e => {
+  const m = e.target.closest('[data-pm]'); if (m) { e.stopPropagation(); e.preventDefault(); openPartyForm(m.dataset.pm); return; }
+  const sm = e.target.closest('[data-shm]'); if (sm) { e.stopPropagation(); openSheetForm(sm.dataset.shm); return; }
+  const so = e.target.closest('[data-sheet]'); if (so) { KSID = so.dataset.sheet; go('ksheet'); }
+});
+$('partyBack').onclick = () => goBack();
+$('partySettings').onclick = () => go('settings');
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); OPEN = o.dataset.open; go('contact'); } });
+$('addParty').onclick = () => TAB === 'sheets' ? openSheetForm(null) : openPartyForm(null);
+
+/* ===== party form ===== */
+let editPid = null, ptype = 'customer';
+function setPType(ty) { ptype = ty; document.querySelectorAll('#mpType button').forEach(b => b.classList.toggle('on', b.dataset.ty === ty)); }
+function openPartyForm(id) {
+  editPid = id; const c = id ? contact(id) : null;
+  $('mpTitle').textContent = c ? t('editParty') : t('addParty');
+  $('mpName').value = c ? c.name : ''; $('mpPhone').value = c ? c.phone || '' : '';
+  setPType(c ? c.type : (TAB === 'all' ? 'customer' : TAB));
+  $('mpDel').style.display = c ? '' : 'none';
+  $('mParty').classList.add('on'); setTimeout(() => $('mpName').focus(), 60);
+}
+$('mpType').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPType(b.dataset.ty); });
+$('mpCancel').onclick = () => $('mParty').classList.remove('on');
+$('mParty').addEventListener('click', e => { if (e.target.id === 'mParty') $('mParty').classList.remove('on'); });
+$('mpSave').onclick = async () => {
+  const name = $('mpName').value.trim(); if (!name) { $('mpName').focus(); return; }
+  const old = editPid ? contact(editPid) : {};
+  const rec = {...old, id: editPid || uid(), bizId: old.bizId || BIZ, name, phone: $('mpPhone').value.trim(), type: ptype, dueDate: old.dueDate || ''};
+  await put('contacts', rec); $('mParty').classList.remove('on'); toast(t('saved'));
+  OPEN = rec.id; go('contact');
+};
+$('mpDel').onclick = async () => {
+  if (!confirm(t('delParty'))) return;
+  await put('contacts', {...contact(editPid), deletedAt: new Date().toISOString()});
+  $('mParty').classList.remove('on'); toast(t('movedBin')); go('party');
+};
+
+/* ===== contact page ===== */
+function renderContact() {
+  const c = contact(OPEN); if (!alive(c)) { go('party'); return; }
+  $('cName').textContent = c.name; $('cType').textContent = t(c.type + '1');
+  const v = bal(c.id);
+  const lv = -v; $('cBal').textContent = (lv < 0 ? '-' : '') + 'Rs ' + fmt(R(lv)); $('cBal').className = lv < 0 ? 'r' : lv > 0 ? 'g' : ''; $('cBal').style.color = lv ? '' : '#111';
+  $('cBalLbl').textContent = v > 0 ? t('youllGet') : v < 0 ? t('youllGive') : t('settled');
+  $('cDue').textContent = c.dueDate ? '📅 ' + niceDate(c.dueDate) : '';
+  let _g = 0, _t = 0; for (const e of EN_()) if (e.contactId === c.id) { if (e.type === 'gave') _g += P(e.amount); else _t += P(e.amount); }
+  $('tDiye').textContent = 'Rs ' + fmt(R(_g)); $('tLiye').textContent = 'Rs ' + fmt(R(_t));
+  const sh = VIEW === 'sheet';
+  $('vDigi').classList.toggle('on', !sh); $('vSheet').classList.toggle('on', sh);
+  $('digiBox').style.display = sh ? 'none' : ''; $('digiBar').style.display = sh ? 'none' : '';
+  $('sheetBox').style.display = sh ? '' : 'none'; $('sheetBar').style.display = sh ? '' : 'none';
+  if (sh) { if (!editCell) renderSheet(c); return; }
+  const q = $('eSearch').value.trim().toLowerCase();
+  const es = EN_().filter(e => e.contactId === c.id).sort((a, b) => (a.ts + a.id).localeCompare(b.ts + b.id));
+  let run = 0;
+  const rows = es.map(e => { run += e.type === 'gave' ? P(e.amount) : -P(e.amount); return {e, run}; }).reverse()
+    .filter(({e}) => !q || (e.details || '').toLowerCase().includes(q) || String(e.amount).includes(q) || (e.billNo || '').includes(q) || niceTs(e.ts).toLowerCase().includes(q));
+  $('entList').innerHTML = rows.map(({e, run}) => `<div class="ent" data-ent="${e.id}"><div><small>${niceTs(e.ts)}</small>
+   ${e.details ? `<div class="det">${esc(e.details)}</div>` : ''}${e.billNo ? `<small>Bill # ${esc(e.billNo)}</small>` : ''}
+   ${e.voice ? `<button class="vn" data-play="${e.voice}">🔊 ${t('voiceSaved')}</button><br>` : ''}
+   <span class="balb ${run > 0 ? 'get' : ''}">${t('bal')} Rs ${run < 0 ? '-' : ''}${fmt(R(run))}</span></div>
+   <div class="gc r">${e.type === 'gave' ? fmt(e.amount) : ''}</div><div class="tc g">${e.type === 'got' ? fmt(e.amount) : ''}</div></div>`).join('') || `<div class="empty">${t('noEntry')}</div>`;
+}
+let VIEW = lsGet('mk3_view') || 'digi';
+function setView(v) { VIEW = v; lsSet('mk3_view', v); renderContact(); }
+$('vDigi').onclick = () => setView('digi');
+$('vSheet').onclick = () => setView('sheet');
+let draft = null, editCell = null;
+const shDate = d => { const [y, m, dd] = d.split('-'); return `${dd}-${m}-${y.slice(2)}`; };
+function renderSheet(c) {
+  const es = EN_().filter(e => e.contactId === c.id).sort((a, b) => (a.ts + a.id).localeCompare(b.ts + b.id));
+  let run = 0, tg = 0, tt = 0;
+  const rows = es.map(e => { const p = P(e.amount); if (e.type === 'gave') { run += p; tg += p; } else { run -= p; tt += p; }
+    return `<tr data-id="${e.id}"><td class="dt" data-f="date"><div class="cv">${shDate(e.ts.slice(0, 10))}</div></td>
+     <td data-f="item"><div class="cv">${e.voice ? `<button class="vn" data-play="${e.voice}" style="margin:0 4px 0 0">🔊</button>` : ''}${esc(e.details || '')}</div></td>
+     <td class="n" data-f="gave"><div class="cv r">${e.type === 'gave' ? fmt(e.amount) : ''}</div></td>
+     <td class="n" data-f="got"><div class="cv g">${e.type === 'got' ? fmt(e.amount) : ''}</div></td>
+     <td class="n" data-f="bal"><div class="cv ${run > 0 ? 'r' : run < 0 ? 'g' : ''}" style="${run ? '' : 'color:#111'}">${run > 0 ? '-' : ''}${fmt(R(run))}</div></td></tr>`; });
+  if (!draft || draft.cid !== c.id) draft = {cid: c.id, date: dStr(new Date()), item: ''};
+  rows.push(`<tr class="draft" data-id="new"><td class="dt" data-f="date"><div class="cv">${shDate(draft.date)}</div></td><td data-f="item"><div class="cv" style="${draft.item ? 'color:#0c2a3d;font-style:normal' : ''}">${draft.item ? esc(draft.item) : t('newHint')}</div></td><td class="n" data-f="gave"><div class="cv">Rs</div></td><td class="n" data-f="got"><div class="cv">Rs</div></td><td></td></tr>`);
+  $('sheetBody').innerHTML = rows.join('');
+  $('sfG').textContent = fmt(R(tg)); $('sfT').textContent = fmt(R(tt));
+  $('sfB').textContent = (run > 0 ? '-' : '') + fmt(R(run)); $('sfB').className = 'cv ' + (run > 0 ? 'r' : run < 0 ? 'g' : ''); $('sfB').style.color = run ? '' : '#111';
+  $('ssG').textContent = '🔴 ' + fmt(R(tg)); $('ssT').textContent = '🟢 ' + fmt(R(tt));
+  $('ssB').textContent = '= ' + (run > 0 ? '-' : '') + fmt(R(run)); $('ssB').className = run > 0 ? 'r' : run < 0 ? 'g' : ''; $('ssB').style.color = run ? '' : '#111';
+}
+function startEdit(td) {
+  if (editCell) return;
+  const tr = td.closest('tr'), id = tr.dataset.id, f = td.dataset.f;
+  if (f === 'bal') { if (id !== 'new') openEntry(null, id); return; }
+  const e = id === 'new' ? null : S.entries.find(x => x.id === id);
+  let val = '';
+  if (f === 'date') val = e ? e.ts.slice(0, 10) : draft.date;
+  else if (f === 'item') val = e ? e.details || '' : draft.item;
+  else if (e && e.type === f) val = String(e.amount);
+  const inp = document.createElement('input');
+  if (f === 'date') inp.type = 'date'; else if (f === 'gave' || f === 'got') { inp.inputMode = 'decimal'; inp.placeholder = '0'; }
+  inp.value = val; td.innerHTML = ''; td.appendChild(inp); td.classList.add('edit'); editCell = {td, id, f};
+  inp.focus(); if (f === 'date' && inp.showPicker) { try { inp.showPicker(); } catch (x) {} }
+  let done = false;
+  const finish = async save => {
+    if (done) return; done = true;
+    const v = inp.value.trim(); editCell = null;
+    if (save) await commitCell(id, f, v);
+    renderContact();
+    if (save && id === 'new' && f === 'item' && v) { const d = document.querySelector('#sheetBody tr[data-id="new"] td[data-f="gave"]'); if (d) startEdit(d); }
+  };
+  inp.addEventListener('blur', () => finish(true));
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } if (ev.key === 'Escape') finish(false); });
+  if (f === 'date') inp.addEventListener('change', () => inp.blur());
+}
+async function commitCell(id, f, v) {
+  if (id === 'new') {
+    if (f === 'date') { if (v) draft.date = v; return; }
+    if (f === 'item') { draft.item = v; return; }
+    const amt = Math.round(num(v) * 100) / 100; if (!(amt > 0)) return;
+    const now = new Date();
+    await put('entries', {id: uid(), contactId: OPEN, type: f, amount: amt, details: draft.item, billNo: '', ts: draft.date + 'T' + tStr(now), voice: null});
+    draft = {cid: OPEN, date: dStr(new Date()), item: ''}; toast(t('saved') + ' — Rs ' + fmt(amt));
+    setTimeout(() => { const b = $('sheetScroll'); b.scrollTop = b.scrollHeight; }, 50);
+    return;
+  }
+  const e = S.entries.find(x => x.id === id); if (!e) return;
+  if (f === 'date') { if (v && v !== e.ts.slice(0, 10)) await put('entries', {...e, ts: v + e.ts.slice(10)}); return; }
+  if (f === 'item') { if (v !== (e.details || '')) await put('entries', {...e, details: v}); return; }
+  const amt = Math.round(num(v) * 100) / 100;
+  if (amt > 0 && (amt !== e.amount || e.type !== f)) await put('entries', {...e, type: f, amount: amt});
+}
+function num(v) { const n = parseFloat(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; }
+$('sheetBody').addEventListener('click', e => {
+  const pl = e.target.closest('[data-play]'); if (pl) { e.stopPropagation(); playVoice(pl.dataset.play); return; }
+  const td = e.target.closest('td[data-f]'); if (td && !td.classList.contains('edit')) startEdit(td);
+});
+let lpT = null;
+$('sheetBody').addEventListener('touchstart', e => { const tr = e.target.closest('tr[data-id]'); if (!tr || tr.dataset.id === 'new') return; lpT = setTimeout(() => { lpT = null; openEntry(null, tr.dataset.id); }, 650); }, {passive: true});
+['touchend', 'touchmove'].forEach(ev => $('sheetBody').addEventListener(ev, () => { if (lpT) { clearTimeout(lpT); lpT = null; } }, {passive: true}));
+$('sheetBody').addEventListener('contextmenu', e => { const tr = e.target.closest('tr[data-id]'); if (tr && tr.dataset.id !== 'new') { e.preventDefault(); openEntry(null, tr.dataset.id); } });
+$('sNew').onclick = () => { const b = $('sheetScroll'); b.scrollTop = b.scrollHeight; const td = document.querySelector('#sheetBody tr[data-id="new"] td[data-f="item"]'); if (td) startEdit(td); };
+$('sPdf').onclick = () => $('aPdf').click();
+// voice entry into sheet
+const DIGM = {'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9,'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
+const UN = {ek:1,aik:1,do:2,teen:3,char:4,chaar:4,panch:5,paanch:5,chay:6,chhe:6,saat:7,aath:8,nau:9,das:10,bees:20,tees:30,chalees:40,pachas:50,pachaas:50,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20,fifty:50,'ایک':1,'دو':2,'تین':3,'چار':4,'پانچ':5,'چھ':6,'سات':7,'آٹھ':8,'نو':9,'دس':10,'بیس':20,'تیس':30,'چالیس':40,'پچاس':50,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बीस':20,'पचास':50};
+const MU = {sau:100,so:100,hundred:100,hazar:1000,hazaar:1000,thousand:1000,lakh:100000,'سو':100,'ہزار':1000,'لاکھ':100000,'सौ':100,'हज़ार':1000,'हजार':1000,'लाख':100000};
+function parseSay(raw) {
+  let s = raw.replace(/[۰-۹٠-٩०-९]/g, d => DIGM[d]).replace(/(\d),(\d)/g, '$1$2');
+  const low = s.toLowerCase();
+  const GOT = /(liye|liya|lie|mile|mila|wapis|wapas|jama|received|got|لیے|لئے|لیا|ملے|ملا|واپس|جمع|वापस|लिए|लिया|मिले)/;
+  const type = GOT.test(low) ? 'got' : 'gave';
+  let amount = 0; const toks = low.split(/\s+/); const used = new Set();
+  const m = low.match(/\d+(\.\d+)?/);
+  if (m) { amount = parseFloat(m[0]); const i = toks.findIndex(x => x.includes(m[0])); used.add(i); if (MU[toks[i + 1]]) { amount *= MU[toks[i + 1]]; used.add(i + 1); } }
+  else { let tot = 0, cur = 0; toks.forEach((x, i) => { if (UN[x] !== undefined) { cur += UN[x]; used.add(i); } else if (MU[x]) { used.add(i); if (MU[x] === 100) cur = (cur || 1) * 100; else { tot += (cur || 1) * MU[x]; cur = 0; } } }); amount = tot + cur; }
+  const STOP = /^(rs|rupay|rupees|rupee|روپے|रुपये|diye|diya|dia|de|gave|given|udhar|ادھار|دیے|دیا|दिए|दिया|liye|liya|lie|mile|mila|wapis|wapas|jama|received|got|لیے|لئے|لیا|ملے|ملا|واپس|جمع|लिए|लिया|मिले|वापस|ko|se|کو|سے|को|से)$/;
+  const item = s.split(/\s+/).filter((x, i) => !used.has(i) && !STOP.test(x.toLowerCase())).join(' ').trim();
+  return {type, amount: Math.round(amount * 100) / 100, item};
+}
+let sSR = null;
+$('sMic').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Chrome mein chalayein (speech)', true); return; }
+  if (sSR) { sSR.stop(); return; }
+  sSR = new SR(); sSR.lang = LANG === 'ur' ? 'ur-PK' : 'en-US'; sSR.interimResults = false;
+  $('sMic').classList.add('on'); toast(t('sayHint'));
+  sSR.onresult = async e => {
+    const said = e.results[0][0].transcript, p = parseSay(said);
+    if (p.amount > 0) { await put('entries', {id: uid(), contactId: OPEN, type: p.type, amount: p.amount, details: p.item, billNo: '', ts: draft.date + 'T' + tStr(new Date()), voice: null}); toast('🎤 ' + said + ' ✓'); renderContact(); setTimeout(() => { const b = $('sheetScroll'); b.scrollTop = b.scrollHeight; }, 50); }
+    else { draft.item = said; renderContact(); toast('🎤 ' + said + ' — ' + t('enterAmt')); const d = document.querySelector('#sheetBody tr[data-id="new"] td[data-f="gave"]'); if (d) startEdit(d); }
+  };
+  sSR.onerror = e => toast('Mic: ' + e.error, true);
+  sSR.onend = () => { $('sMic').classList.remove('on'); sSR = null; };
+  try { sSR.start(); } catch (x) { $('sMic').classList.remove('on'); sSR = null; }
+};
+$('cBack').onclick = () => goBack();
+$('cHead').onclick = () => openPartyForm(OPEN);
+$('eSearch').addEventListener('input', renderContact);
+$('entList').addEventListener('click', async e => {
+  const pl = e.target.closest('[data-play]');
+  if (pl) { e.stopPropagation(); playVoice(pl.dataset.play); return; }
+  const r = e.target.closest('[data-ent]'); if (r) openEntry(null, r.dataset.ent);
+});
+$('bGave').onclick = () => openEntry('gave');
+$('bGot').onclick = () => openEntry('got');
+$('aDate').onclick = () => { const c = contact(OPEN); const d = new Date(Date.now() + 7 * 864e5); $('mdDate').value = c.dueDate || dStr(d); $('mDue').classList.add('on'); };
+$('mdSave').onclick = async () => { await put('contacts', {...contact(OPEN), dueDate: $('mdDate').value}); $('mDue').classList.remove('on'); renderContact(); toast(t('saved')); };
+$('mdClear').onclick = async () => { await put('contacts', {...contact(OPEN), dueDate: ''}); $('mDue').classList.remove('on'); renderContact(); };
+$('mDue').addEventListener('click', e => { if (e.target.id === 'mDue') $('mDue').classList.remove('on'); });
+$('aCall').onclick = () => { const c = contact(OPEN); if (!c.phone) { openPartyForm(OPEN); return; } location.href = 'tel:' + c.phone.replace(/\s/g, ''); };
+$('aWa').onclick = () => {
+  const c = contact(OPEN), v = bal(c.id), b = biz(c.bizId), amt = 'Rs ' + fmt(R(v));
+  let m;
+  if (LANG === 'ur') m = v > 0 ? `السلام علیکم ${c.name}،\nآپ کے کھاتے میں ${amt} باقی ہیں۔${c.dueDate ? '\nادائیگی کی تاریخ: ' + niceDate(c.dueDate) : ''}\nمہربانی فرما کر ادا کر دیں۔\n- ${b.name}` : v < 0 ? `السلام علیکم ${c.name}،\nہمارے حساب سے آپ کے ${amt} ہماری طرف باقی ہیں۔\n- ${b.name}` : `السلام علیکم ${c.name}،\nآپ کا حساب برابر ہے۔ شکریہ!\n- ${b.name}`;
+  else m = v > 0 ? `Assalam o Alaikum ${c.name},\nYour balance of ${amt} is due.${c.dueDate ? '\nDue date: ' + niceDate(c.dueDate) : ''}\nKindly pay at your earliest.\n- ${b.name}` : v < 0 ? `Assalam o Alaikum ${c.name},\nAs per our record, ${amt} is payable to you.\n- ${b.name}` : `Assalam o Alaikum ${c.name},\nYour account is settled. Thank you!\n- ${b.name}`;
+  const ph = waPhone(c.phone);
+  const web = (ph ? 'https://wa.me/' + ph : 'https://wa.me/') + '?text=' + encodeURIComponent(m);
+  if (/Android/i.test(navigator.userAgent)) {
+    location.href = 'intent://send?' + (ph ? 'phone=' + ph + '&' : '') + 'text=' + encodeURIComponent(m) + '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  } else window.open(web, '_blank');
+};
+
+/* ===== PDF ===== */
+function statementHTML(c) {
+  const b = biz(c.bizId);
+  const es = EN_().filter(e => e.contactId === c.id).sort((a, b) => (a.ts + a.id).localeCompare(b.ts + b.id));
+  let run = 0, tg = 0, tt = 0;
+  const td = 'border:2px solid #bae6fd;padding:7px 6px';
+  const rows = es.map((e, i) => { const p = P(e.amount); if (e.type === 'gave') { run += p; tg += p; } else { run -= p; tt += p; }
+    const bg = i % 2 ? '#f8fdff' : '#fff';
+    return `<tr style="background:${bg}"><td style="${td};white-space:nowrap">${shDate(e.ts.slice(0, 10))}</td><td style="${td}">${esc(e.details || '')}</td><td style="${td};text-align:right;color:#dc2626;font-weight:bold">${e.type === 'gave' ? fmt(e.amount) : ''}</td><td style="${td};text-align:right;color:#16a34a;font-weight:bold">${e.type === 'got' ? fmt(e.amount) : ''}</td><td style="${td};text-align:right;color:${run > 0 ? '#dc2626' : run < 0 ? '#16a34a' : '#111'}">${run > 0 ? '-' : ''}${fmt(R(run))}</td></tr>`; }).join('');
+  const now = new Date(), v = bal(c.id), th = 'background:#0ea5e9;color:#fff;border:2px solid #0284c7;padding:8px 6px';
+  return `<div dir="${LANG === 'ur' ? 'rtl' : 'ltr'}"><div style="background:linear-gradient(120deg,#be185d,#ec4899,#f472b6);border-bottom:5px solid #facc15;color:#fff;padding:16px;border-radius:10px"><div style="font-size:22px;font-weight:bold">${esc(b.name)}</div><div style="font-size:16px">${esc(c.name)}${c.phone ? ' • ' + esc(c.phone) : ''}</div><div style="font-size:12px">${niceTs(dStr(now) + 'T' + tStr(now))}</div></div>
+  <div style="margin:14px 0;font-size:18px">${t('balance2')}: <b style="color:${v > 0 ? '#dc2626' : v < 0 ? '#16a34a' : '#111'}">${v > 0 ? '-' : ''}Rs ${fmt(R(v))}</b></div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="${th};text-align:left">${t('shDate')}</th><th style="${th};text-align:left">${t('shItem')}</th><th style="${th};text-align:right">${t('shGave')}</th><th style="${th};text-align:right">${t('shGot')}</th><th style="${th};text-align:right">${t('bal')}</th></tr></thead>
+  <tbody>${rows || `<tr><td colspan="5" style="${td}">-</td></tr>`}</tbody>
+  <tfoot><tr style="background:#ecfdf5;font-weight:bold"><td style="${td};border-top:3px solid #16a34a" colspan="2">TOTAL</td><td style="${td};border-top:3px solid #16a34a;text-align:right;color:#dc2626">${fmt(R(tg))}</td><td style="${td};border-top:3px solid #16a34a;text-align:right;color:#16a34a">${fmt(R(tt))}</td><td style="${td};border-top:3px solid #16a34a;text-align:right;color:${run > 0 ? '#dc2626' : run < 0 ? '#16a34a' : '#111'}">${run > 0 ? '-' : ''}${fmt(R(run))}</td></tr></tfoot></table>
+  <div style="font-size:11px;color:#888;margin-top:12px;text-align:center">Digi Khata 5.0</div></div>`;
+}
+$('aPdf').onclick = () => { const c = contact(OPEN); makePdf(statementHTML(c), c.name, false); };
+async function makePdf(html, title, wide) {
+  const area = $('pdfArea'); area.style.width = wide ? '1700px' : '794px'; area.innerHTML = html;
+  const fname = (String(title).replace(/[^\w؀-ۿ ]+/g, '').trim() || 'khata') + ' ' + dStr(new Date()) + '.pdf';
+  toast('PDF...');
+  try {
+    await loadScript('lib/html2canvas.min.js');
+    await loadScript('lib/jspdf.umd.min.js');
+    const canvas = await html2canvas(area, {scale: 2, backgroundColor: '#fff'});
+    const pdf = new jspdf.jsPDF({unit: 'pt', format: 'a4', orientation: wide ? 'landscape' : 'portrait'});
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    const pagePx = Math.floor(canvas.width * ph / pw);
+    for (let y = 0, first = true; y < canvas.height; y += pagePx, first = false) {
+      const h = Math.min(pagePx, canvas.height - y);
+      const pc = document.createElement('canvas'); pc.width = canvas.width; pc.height = h;
+      pc.getContext('2d').drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+      if (!first) pdf.addPage();
+      pdf.addImage(pc.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, pw, h * pw / canvas.width);
+    }
+    const blob = pdf.output('blob');
+    const file = new File([blob], fname, {type: 'application/pdf'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      try { await navigator.share({files: [file], title}); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+    toast('PDF download ✓');
+  } catch (e) { toast('PDF: ' + e.message + ' — Print', true); setTimeout(() => window.print(), 400); }
+}
+
+/* ===== entry page ===== */
+let EN = null, expr = '', memory = 0, dtTouched = false, recBlob = null, recChanged = false;
+function openEntry(type, entryId) {
+  const src = entryId ? S.entries.find(e => e.id === entryId) : null;
+  EN = {id: src ? src.id : null, type: src ? src.type : type, voice: src ? src.voice || null : null};
+  expr = src ? String(src.amount) : ''; recBlob = null; recChanged = false;
+  $('enDet').value = src ? src.details || '' : ''; $('enBill').value = src ? src.billNo || '' : ''; setTimeout(growDet, 0);
+  if (src) { const [d, tm] = src.ts.split('T'); $('enDate').value = d; $('enTime').value = tm; dtTouched = true; updDT(); }
+  else { setNow(); dtTouched = false; }
+  $('enDel').style.display = src ? '' : 'none';
+  go('entry');
+  $('s-entry').className = 'screen on ' + EN.type;
+  updVoiceUI(); renderExpr();
+}
+function growDet() { const d = $('enDet'); d.style.height = 'auto'; d.style.height = Math.min(d.scrollHeight + 2, 160) + 'px'; }
+$('enDet').addEventListener('input', growDet);
+function updDT() { $('enDT').textContent = '📅 ' + niceTs($('enDate').value + 'T' + $('enTime').value); }
+function setNow() { const n = new Date(); $('enDate').value = dStr(n); $('enTime').value = tStr(n); updDT(); }
+(() => { let h = ''; for (let i = 1; i <= 12; i++) h += `<option value="${i}">${pad(i)}</option>`; $('dtH').innerHTML = h; h = ''; for (let i = 0; i < 60; i++) h += `<option value="${i}">${pad(i)}</option>`; $('dtM').innerHTML = h; })();
+let dtPM = false;
+function setAP(pm) { dtPM = pm; $('dtAM').classList.toggle('on', !pm); $('dtPM').classList.toggle('on', pm); }
+$('dtAM').onclick = () => setAP(false); $('dtPM').onclick = () => setAP(true);
+$('enDT').onclick = () => {
+  const [hh, mm] = $('enTime').value.split(':').map(Number);
+  $('dtD').value = $('enDate').value; $('dtH').value = String(hh % 12 || 12); $('dtM').value = String(mm); setAP(hh >= 12);
+  $('mDT').classList.add('on');
+};
+$('dtCancel').onclick = () => $('mDT').classList.remove('on');
+$('mDT').addEventListener('click', e => { if (e.target.id === 'mDT') $('mDT').classList.remove('on'); });
+$('dtOK').onclick = () => {
+  let h = +$('dtH').value % 12; if (dtPM) h += 12;
+  if ($('dtD').value) $('enDate').value = $('dtD').value;
+  $('enTime').value = pad(h) + ':' + pad(+$('dtM').value);
+  dtTouched = true; updDT(); $('mDT').classList.remove('on');
+};
+setInterval(() => { if (CUR === 'entry' && !dtTouched) setNow(); }, 20000);
+$('enBack').onclick = () => goBack();
+
+// calculator
+const OPS = '+−×÷';
+function evalExpr(s) {
+  const toks = []; let num = '';
+  for (const ch of s) {
+    if (/[0-9.]/.test(ch)) num += ch;
+    else { if (num) { toks.push(parseFloat(num)); num = ''; } toks.push(ch); }
+  }
+  if (num) toks.push(parseFloat(num));
+  const t2 = [];   // apply %
+  for (const x of toks) { if (x === '%') { if (typeof t2[t2.length - 1] === 'number') t2[t2.length - 1] /= 100; } else t2.push(x); }
+  while (t2.length && typeof t2[t2.length - 1] !== 'number') t2.pop();
+  if (!t2.length) return 0;
+  const t3 = [t2[0]];
+  for (let i = 1; i < t2.length; i += 2) {
+    const op = t2[i], v = t2[i + 1];
+    if (op === '×') t3[t3.length - 1] *= v; else if (op === '÷') t3[t3.length - 1] = v === 0 ? NaN : t3[t3.length - 1] / v; else t3.push(op, v);
+  }
+  let r = t3[0];
+  for (let i = 1; i < t3.length; i += 2) r = t3[i] === '+' ? r + t3[i + 1] : r - t3[i + 1];
+  return Math.round(r * 100) / 100;
+}
+function renderExpr() {
+  $('enExpr').textContent = expr || '0';
+  const v = evalExpr(expr);
+  $('enPrev').textContent = /[+−×÷%]/.test(expr) && isFinite(v) ? '= ' + fmt(v) : '';
+  $('enMem').style.display = memory ? '' : 'none'; $('enMem').textContent = 'M ' + fmt(memory);
+  const c = contact(OPEN), a = isFinite(v) ? fmt(v) : '0';
+  $('enTitle').textContent = LANG === 'ur' ? `${c.name} ${EN.type === 'got' ? 'سے' : 'کو'} Rs ${a} ${EN.type === 'got' ? 'آئے' : 'دیے'}` : (EN.type === 'got' ? `${c.name} se Rs ${a} aaye` : `Aap ne ${c.name} ko Rs ${a} diye`);
+}
+function key(k) {
+  const last = expr.slice(-1);
+  if (/\d/.test(k)) { const seg = expr.split(/[+−×÷]/).pop(); if (/\.\d\d$/.test(seg)) return; expr += k; }
+  else if (k === '.') { const seg = expr.split(/[+−×÷]/).pop(); if (seg.includes('.') || seg.includes('%')) return; expr += (seg === '' ? '0.' : '.'); }
+  else if (OPS.includes(k)) { if (!expr) { if (k === '−') return; return; } if (OPS.includes(last) || last === '.') expr = expr.slice(0, -1); expr += k; }
+  else if (k === '%') { if (/[\d]/.test(last)) expr += '%'; }
+  else if (k === 'AC') expr = '';
+  else if (k === 'BK') expr = expr.slice(0, -1);
+  else if (k === '=') { const v = evalExpr(expr); expr = isFinite(v) ? String(v) : ''; }
+  else if (k === 'M+' || k === 'M-') { const v = evalExpr(expr); if (isFinite(v)) memory = Math.round((memory + (k === 'M+' ? v : -v)) * 100) / 100; toast('M = ' + fmt(memory)); }
+  else if (k === 'ENT') { saveEntry(); return; }
+  renderExpr();
+}
+$('calc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) key(b.dataset.k); });
+$('enBk').onclick = () => key('BK');
+$('enMem').onclick = () => { const seg = expr.split(/[+−×÷]/).pop(); if (!seg) expr += String(memory); else if (!expr || /^[\d.]+$/.test(expr)) expr = String(memory); renderExpr(); };
+document.addEventListener('keydown', e => {
+  if (CUR !== 'entry' || ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const m = {'*': '×', '/': '÷', '-': '−', '+': '+', Enter: 'ENT', Backspace: 'BK', Escape: 'AC', '%': '%', '.': '.', '=': '='};
+  if (/^\d$/.test(e.key)) { key(e.key); e.preventDefault(); } else if (m[e.key]) { key(m[e.key]); e.preventDefault(); }
+});
+async function saveEntry() {
+  const v = evalExpr(expr);
+  if (!isFinite(v) || v <= 0) { toast(t('enterAmt'), true); return; }
+  stopAll();
+  let voice = EN.voice;
+  if (recChanged) {
+    if (EN.voice) await delVoice(EN.voice);
+    voice = null;
+    if (recBlob) { voice = uid(); await putVoice(voice, recBlob); }
+  }
+  const rec = {id: EN.id || uid(), contactId: OPEN, type: EN.type, amount: v, details: $('enDet').value.trim(), billNo: $('enBill').value.trim(), ts: ($('enDate').value || dStr(new Date())) + 'T' + ($('enTime').value || tStr(new Date())), voice};
+  await put('entries', rec);
+  toast(t('saved') + ' — Rs ' + fmt(v));
+  go('contact');
+}
+$('enSave').onclick = saveEntry;
+$('enDel').onclick = async () => { if (!confirm(t('delEntry'))) return; const e = S.entries.find(x => x.id === EN.id); await put('entries', {...e, deletedAt: new Date().toISOString()}); toast(t('movedBin')); go('contact'); };
+
+// speech to text (details)
+let sr = null;
+$('enDetMic').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Chrome mein chalayein (speech)', true); return; }
+  if (sr) { sr.stop(); return; }
+  sr = new SR(); sr.lang = LANG === 'ur' ? 'ur-PK' : 'en-US'; sr.interimResults = false; sr.continuous = false;
+  $('enDetMic').classList.add('on');
+  sr.onresult = e => { const txt = e.results[0][0].transcript; $('enDet').value = ($('enDet').value ? $('enDet').value + ' ' : '') + txt; growDet(); };
+  sr.onerror = e => toast(e.error === 'not-allowed' ? 'Mic permission' : 'Mic: ' + e.error, true);
+  sr.onend = () => { $('enDetMic').classList.remove('on'); sr = null; };
+  try { sr.start(); } catch (e) { $('enDetMic').classList.remove('on'); sr = null; }
+};
+
+// voice note recording (Opus, low bitrate)
+let mr = null, mrStream = null, mrTimer = null, audioEl = null;
+function updVoiceUI() {
+  const has = recChanged ? !!recBlob : !!EN.voice;
+  $('vLbl').textContent = mr ? t('recording') : has ? '🔊 ' + t('voiceSaved') : t('voiceNote');
+  $('vPlay').style.display = has && !mr ? '' : 'none'; $('vDel').style.display = has && !mr ? '' : 'none';
+  $('vRec').classList.toggle('on', !!mr);
+}
+$('vRec').onclick = async () => {
+  if (mr) { mr.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Recording is browser mein nahi', true); return; }
+  try {
+    mrStream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, noiseSuppression: true, echoCancellation: true}});
+    const types = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+    const mime = types.find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
+    const chunks = [];
+    mr = new MediaRecorder(mrStream, mime ? {mimeType: mime, audioBitsPerSecond: 16000} : {audioBitsPerSecond: 16000});
+    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { recBlob = new Blob(chunks, {type: mr.mimeType || mime || 'audio/webm'}); recChanged = true; mrStream.getTracks().forEach(x => x.stop()); clearTimeout(mrTimer); mr = null; updVoiceUI(); toast(t('voiceSaved') + ' ' + Math.round(recBlob.size / 1024) + ' KB'); };
+    mr.start(); mrTimer = setTimeout(() => mr && mr.stop(), 120000); updVoiceUI();
+  } catch (e) { toast('Mic: ' + e.message, true); }
+};
+$('vDel').onclick = () => { recBlob = null; recChanged = true; updVoiceUI(); };
+$('vPlay').onclick = async () => { if (recChanged && recBlob) playBlob(recBlob); else if (EN.voice) playVoice(EN.voice); };
+function playBlob(b) { if (audioEl) audioEl.pause(); audioEl = new Audio(URL.createObjectURL(b)); audioEl.play().catch(e => toast(e.message, true)); }
+async function playVoice(id) { const b = await getVoice(id); if (b) playBlob(b); else toast('Voice note nahi mila', true); }
+function stopAll() { if (sr) try { sr.stop(); } catch (e) {} if (mr) try { mr.stop(); } catch (e) {} if (audioEl) audioEl.pause(); }
+
+/* ===== settings ===== */
+function renderSettings() {
+  applyLang();
+  { const i = licInfo(); $('stLic').innerHTML = i ? 'Key: <b dir="ltr">' + i.key + '</b><br>' + (LANG === 'ur' ? 'باقی دن: ' : 'Days left: ') + '<b>' + i.left + '</b> • ' + (LANG === 'ur' ? 'ختم: ' : 'Ends: ') + '<span dir="ltr">' + new Date(i.exp).toLocaleDateString('en-GB') + '</span>' : ''; }
+  const c = cloudCfg(); $('cUrl').value = c ? c.url : ''; $('cKey').value = c ? c.key : '';
+  $('stAcct').textContent = ACC ? '📱 0' + ACC + (SB ? '  ☁' : '') : '-';
+  $('stLogout').style.display = 'none';
+}
+$('stBack').onclick = () => goBack();
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; lsSet('mk2_lang', LANG); applyLang(); renderSettings(); });
+$('cSave').onclick = async () => {
+  const url = $('cUrl').value.trim(), k = $('cKey').value.trim(); if (!url || !k) return;
+  lsSet('mk2_cloud', {url, key: k}); SB = null;
+  try {
+    await getSB(); const {error} = await SB.from('khata2').select('id').limit(1); if (error) throw error;
+    toast('☁ ✓');
+    if (ACC) {   // upload this account's local data to cloud
+      const hash = (lsGet('mk2_session') || {}).hash;
+      const {data} = await SB.from('khata2').select('id').eq('id', 'acct:' + ACC).maybeSingle();
+      if (!data && hash) await SB.from('khata2').insert({id: 'acct:' + ACC, account: ACC, kind: 'account', data: {hash}});
+      for (const coll of ['businesses', 'contacts', 'entries', 'sheets', 'srows']) for (const r of S[coll]) pending.push({op: 'up', row: {id: rowId(r.id), account: ACC, kind: KIND[coll], data: r}});
+      for (const e of S.entries) if (e.voice) { const b = await IDB.get('voice:' + ACC + ':' + e.voice); if (b) pending.push({op: 'up', row: {id: rowId('v_' + e.voice), account: ACC, kind: 'voice', data: {mime: b.type, b64: await blobToB64(b)}}}); }
+      await saveLocal(); await flush();
+    }
+  } catch (e) { SB = null; toast('Cloud: ' + (e.message || e), true); }
+  renderSettings();
+};
+$('cOff').onclick = () => { lsDel('mk2_cloud'); SB = null; renderSettings(); updPill(); toast(t('cloudOff')); };
+$('stLogout').onclick = () => { lsDel('mk2_session'); ACC = null; S = EMPTY(); BIZ = null; pending = []; go('login'); };
+$('bkDown').onclick = () => { if (!ACC) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type: 'application/json'})); a.download = 'mera-khata-' + dStr(new Date()) + '.json'; a.click(); };
+$('bkUp').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !ACC) return;
+  try {
+    const d = JSON.parse(await f.text()); if (!d.businesses || !d.contacts || !d.entries) throw new Error('Backup?');
+    if (!confirm('Restore?')) return;
+    for (const coll of ['businesses', 'contacts', 'entries', 'sheets', 'srows']) for (const r of (d[coll] || [])) await put(coll, r);
+    toast(t('saved')); go('biz');
+  } catch (err) { toast(err.message, true); }
+};
+
+/* ===== kharcha sheet ===== */
+const KS_DEFAULT = ['Nashta', 'Roti Naan', 'Doodh', 'Chicken', 'Pizza Burger', 'Fruit', 'Sabzi', 'Oil', 'Aata', 'Eggs', 'Bakery Items', 'Daalein', 'Shampoo Sabun', 'Doctor', 'Medicine', 'School Fees', 'Tuition Fees', 'Committee', 'Jazeera', 'Bills', 'Abrish Cheez', 'Esha Cheez', 'Umair Cheez', 'Petrol', 'Motorcycle Oil & Tuning'];
+const KS_UR = {'Nashta': 'ناشتہ', 'Roti Naan': 'روٹی نان', 'Doodh': 'دودھ', 'Chicken': 'چکن', 'Pizza Burger': 'پیزا برگر', 'Fruit': 'فروٹ', 'Sabzi': 'سبزی', 'Oil': 'آئل', 'Aata': 'آٹا', 'Eggs': 'انڈے', 'Bakery Items': 'بیکری آئٹمز', 'Daalein': 'دالیں', 'Shampoo Sabun': 'شیمپو صابن', 'Doctor': 'ڈاکٹر', 'Medicine': 'دوائی', 'School Fees': 'سکول فیس', 'Tuition Fees': 'ٹیوشن فیس', 'Committee': 'کمیٹی', 'Jazeera': 'جزیرہ', 'Bills': 'بلز', 'Abrish Cheez': 'ابرش چیز', 'Esha Cheez': 'عیشا چیز', 'Umair Cheez': 'عمیر چیز', 'Petrol': 'پیٹرول', 'Motorcycle Oil & Tuning': 'موٹرسائیکل آئل اینڈ ٹیوننگ'};
+const colLabel = c => (LANG === 'ur' && KS_UR[c.name]) ? KS_UR[c.name] : c.name;
+let KSID = null, ksEditing = false;
+const SH = () => (S.sheets || []).filter(x => alive(x) && alive(biz(x.bizId)));
+const sheetById = id => (S.sheets || []).find(x => x.id === id);
+const rowTot = (r, sh) => sh.cols.reduce((p, c) => p + (r.cells && r.cells[c.id] ? P(r.cells[c.id].a) : 0), 0);
+function sheetTotals(sh) {
+  const rows = (S.srows || []).filter(r => alive(r) && r.sheetId === sh.id).sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
+  const col = {}, td = dStr(new Date()), mo = td.slice(0, 7); let tot = 0, today = 0, month = 0;
+  for (const r of rows) for (const c of sh.cols) { const v = r.cells && r.cells[c.id]; if (!v) continue; const p = P(v.a); col[c.id] = (col[c.id] || 0) + p; tot += p; const d = r.date; if (d === td) today += p; if (d.startsWith(mo)) month += p; }
+  return {rows, col, tot, today, month};
+}
+function renderKSheet() {
+  const sh = sheetById(KSID); if (!alive(sh) || !alive(biz(sh.bizId))) { go('party'); return; }
+  if (ksEditing) return;
+  tick(); $('ksTitle').textContent = sh.name;
+  const T = sheetTotals(sh);
+  $('ksToday').textContent = 'Rs ' + fmt(R(T.today)); $('ksTotal').textContent = 'Rs ' + fmt(R(T.tot)); $('ksMonth').textContent = 'Rs ' + fmt(R(T.month));
+  $('ksHead').innerHTML = '<tr><th class="dc">📅</th>' + sh.cols.map(c => `<th data-col="${c.id}">${esc(colLabel(c))}</th>`).join('') + '<th class="rt">Line Total</th></tr>';
+  const cellHTML = (v, n) => `<span class="ln">${n}</span><div class="cv">${v ? `<b>${fmt(v.a)}</b>` : ''}</div>`;
+  $('ksBody').innerHTML = T.rows.map((r, i) => `<tr data-row="${r.id}"><td class="dc" data-rd="${r.id}"><span style="display:block;font-size:15px;color:#1d4ed8">${i + 1}</span>${shDate(r.date)}</td>` + sh.cols.map(c => `<td data-cell="${c.id}">${cellHTML(r.cells && r.cells[c.id], i + 1)}</td>`).join('') + `<td class="rt">${fmt(R(rowTot(r, sh)))}</td></tr>`).join('')
+    + `<tr class="dr" data-row="new"><td class="dc" style="color:#94a3b8"><span style="display:block;font-size:15px">${T.rows.length + 1}</span>${shDate(dStr(new Date()))}</td>` + sh.cols.map(c => `<td data-cell="${c.id}"><div class="cv" style="color:#cbd5e1;font-style:italic">Rs</div></td>`).join('') + '<td></td></tr>';
+  $('ksFoot').innerHTML = '<tr><td class="dc">Σ TOTAL</td>' + sh.cols.map(c => `<td>${fmt(R(T.col[c.id] || 0))}</td>`).join('') + `<td class="rt">${fmt(R(T.tot))}</td></tr>`;
+}
+function ksScrollEnd() { setTimeout(() => { const b = $('ksScroll'); b.scrollTop = b.scrollHeight; }, 40); }
+$('ksBody').addEventListener('click', e => {
+  if (ksEditing) return;
+  const rd = e.target.closest('[data-rd]'); if (rd) { openRowForm(rd.dataset.rd); return; }
+  const td = e.target.closest('td[data-cell]'); if (td) ksStartEdit(td);
+});
+function ksStartEdit(td) {
+  const rid = td.closest('tr').dataset.row, cid = td.dataset.cell;
+  const r = rid === 'new' ? null : S.srows.find(x => x.id === rid), v = r && r.cells && r.cells[cid];
+  const inp = document.createElement('input'); inp.inputMode = 'decimal'; inp.value = v ? String(v.a) : ''; inp.placeholder = '0';
+  td.innerHTML = ''; td.appendChild(inp); td.classList.add('edit'); ksEditing = true; inp.focus(); inp.select();
+  let done = false;
+  const fin = async save => { if (done) return; done = true; const val = inp.value.trim(); ksEditing = false; if (save) await ksCommit(rid, cid, val); renderKSheet(); };
+  inp.addEventListener('blur', () => fin(true));
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } if (ev.key === 'Escape') fin(false); });
+}
+async function ksCommit(rid, cid, val) {
+  let a = 0;
+  if (val !== '') { a = evalExpr(val.replace(/,/g, '').replace(/\*/g, '×').replace(/x/gi, '×').replace(/\//g, '÷').replace(/-/g, '−')); if (!isFinite(a) || a < 0) a = 0; }
+  a = Math.round(a * 100) / 100;
+  const now = new Date(), ts = dStr(now) + 'T' + tStr(now);
+  if (rid === 'new') { if (!(a > 0)) return; await put('srows', {id: uid(), sheetId: KSID, date: dStr(now), cells: {[cid]: {a, d: ts}}}); toast(t('saved') + ' — Rs ' + fmt(a)); ksScrollEnd(); return; }
+  const r = S.srows.find(x => x.id === rid); if (!r) return;
+  const cells = {...(r.cells || {})}, old = cells[cid];
+  if (a > 0) { if (old && old.a === a) return; cells[cid] = {a, d: old ? old.d : ts}; if (!old || old.a !== a) cells[cid].d = ts; }
+  else { if (!old) return; delete cells[cid]; }
+  await put('srows', {...r, cells});
+}
+$('ksBack').onclick = () => goBack();
+$('ksMenu').onclick = () => openSheetForm(KSID);
+$('ksNew').onclick = () => { ksScrollEnd(); setTimeout(() => { const td = document.querySelector('#ksBody tr[data-row="new"] td[data-cell]'); if (td) { $('ksScroll').scrollLeft = 0; ksStartEdit(td); } }, 80); };
+$('ksOK').onclick = () => { const a = document.activeElement; if (a && a.tagName === 'INPUT' && $('ksBody').contains(a)) a.blur(); else { renderKSheet(); toast(t('saved')); } };
+$('ksPdf').onclick = () => { const sh = sheetById(KSID); makePdf(ksheetHTML(sh), sh.name, true); };
+// sheet form
+let editSid = null;
+function openSheetForm(id) {
+  editSid = id; const sh = id ? sheetById(id) : null;
+  $('msTitle').textContent = sh ? t('editSheet') : t('newSheet');
+  $('msName').value = sh ? sh.name : ''; $('msCols').value = 25;
+  $('msColsWrap').style.display = sh ? 'none' : ''; $('msDel').style.display = sh ? '' : 'none';
+  $('mSheet').classList.add('on'); setTimeout(() => $('msName').focus(), 60);
+}
+$('msCancel').onclick = () => $('mSheet').classList.remove('on');
+$('mSheet').addEventListener('click', e => { if (e.target.id === 'mSheet') $('mSheet').classList.remove('on'); });
+$('msSave').onclick = async () => {
+  const name = $('msName').value.trim(); if (!name) { $('msName').focus(); return; }
+  if (editSid) { await put('sheets', {...sheetById(editSid), name}); $('mSheet').classList.remove('on'); CUR === 'ksheet' ? renderKSheet() : renderParty(); return; }
+  const n = Math.max(1, Math.min(60, parseInt($('msCols').value) || 25));
+  const sh = {id: uid(), bizId: BIZ, name, createdAt: new Date().toISOString(), cols: Array.from({length: n}, (_, i) => ({id: 'c' + i + uid(), name: KS_DEFAULT[i] || ('Column ' + (i + 1))}))};
+  await put('sheets', sh); $('mSheet').classList.remove('on'); toast(t('saved'));
+  KSID = sh.id; go('ksheet');
+};
+$('msDel').onclick = async () => {
+  if (!confirm(t('delSheet'))) return;
+  await put('sheets', {...sheetById(editSid), deletedAt: new Date().toISOString()});
+  $('mSheet').classList.remove('on'); toast(t('movedBin'));
+  if (CUR === 'ksheet') go('party'); else renderParty();
+};
+// columns
+let editCol = null;
+$('ksHead').addEventListener('click', e => { const th = e.target.closest('th[data-col]'); if (th) openColForm(th.dataset.col); });
+$('ksCols').onclick = () => openColForm(null);
+function openColForm(cid) {
+  editCol = cid; const sh = sheetById(KSID), c = cid ? sh.cols.find(x => x.id === cid) : null;
+  $('mcoTitle').textContent = c ? t('editCol') : t('addCol'); $('mcoName').value = c ? c.name : '';
+  $('mcoMove').style.display = c ? 'flex' : 'none';
+  $('mCol').classList.add('on'); setTimeout(() => $('mcoName').focus(), 60);
+}
+$('mcoCancel').onclick = () => $('mCol').classList.remove('on');
+$('mCol').addEventListener('click', e => { if (e.target.id === 'mCol') $('mCol').classList.remove('on'); });
+async function saveCols(cols) { await put('sheets', {...sheetById(KSID), cols}); renderKSheet(); }
+$('mcoSave').onclick = async () => {
+  const name = $('mcoName').value.trim(); if (!name) { $('mcoName').focus(); return; }
+  const sh = sheetById(KSID);
+  if (editCol) await saveCols(sh.cols.map(c => c.id === editCol ? {...c, name} : c));
+  else { await saveCols([...sh.cols, {id: 'c' + uid(), name}]); setTimeout(() => { const b = $('ksScroll'); b.scrollLeft = b.scrollWidth; }, 60); }
+  $('mCol').classList.remove('on'); toast(t('saved'));
+};
+function moveCol(d) { const sh = sheetById(KSID), cols = [...sh.cols], i = cols.findIndex(c => c.id === editCol), j = i + d; if (j < 0 || j >= cols.length) return; [cols[i], cols[j]] = [cols[j], cols[i]]; saveCols(cols); }
+$('mcoL').onclick = () => moveCol(-1);
+$('mcoR').onclick = () => moveCol(1);
+$('mcoDel').onclick = async () => { if (!confirm(t('delCol'))) return; const sh = sheetById(KSID); await saveCols(sh.cols.filter(c => c.id !== editCol)); $('mCol').classList.remove('on'); };
+// line (row)
+let editRow = null;
+function openRowForm(rid) { editRow = rid; const r = S.srows.find(x => x.id === rid); $('mrDate').value = r.date; $('mRow').classList.add('on'); }
+$('mrCancel').onclick = () => $('mRow').classList.remove('on');
+$('mRow').addEventListener('click', e => { if (e.target.id === 'mRow') $('mRow').classList.remove('on'); });
+$('mrSave').onclick = async () => { const r = S.srows.find(x => x.id === editRow); if ($('mrDate').value && $('mrDate').value !== r.date) await put('srows', {...r, date: $('mrDate').value}); $('mRow').classList.remove('on'); renderKSheet(); };
+$('mrDel').onclick = async () => { if (!confirm(t('delEntry'))) return; const r = S.srows.find(x => x.id === editRow); await put('srows', {...r, deletedAt: new Date().toISOString()}); $('mRow').classList.remove('on'); toast(t('movedBin')); renderKSheet(); };
+function ksheetHTML(sh) {
+  const T = sheetTotals(sh), b = biz(sh.bizId), now = new Date();
+  const th = 'background:#4ade80;color:#111;border:1px solid #16a34a;padding:5px 3px;font-size:10.5px;font-weight:bold';
+  const td = 'border:1px solid #bbf7d0;padding:4px 3px;font-size:10.5px;text-align:right';
+  const rows = T.rows.map((r, i) => `<tr style="background:${i % 2 ? '#f7fef9' : '#fff'}"><td style="${td};text-align:center;background:#dbeafe;font-weight:bold;white-space:nowrap">${i + 1}. ${shDate(r.date)}</td>` + sh.cols.map(c => { const v = r.cells && r.cells[c.id]; return `<td style="${td}">${v ? fmt(v.a) : ''}</td>`; }).join('') + `<td style="${td};background:#ffedd5;color:#c2410c;font-weight:bold">${fmt(R(rowTot(r, sh)))}</td></tr>`).join('');
+  return `<div><div style="background:linear-gradient(120deg,#be185d,#ec4899,#f9a8d4);border:6px solid #16a34a;color:#111;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:24px;font-weight:bold">${esc(sh.name)}</div><div style="font-weight:bold">${esc(b ? b.name : '')} • ${niceTs(dStr(now) + 'T' + tStr(now))}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:bold">KUL TOTAL</div><div style="font-size:28px;font-weight:bold">Rs ${fmt(R(T.tot))}</div></div></div>
+  <table style="width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed"><thead><tr><th style="${th};width:72px"># Date</th>${sh.cols.map(c => `<th style="${th}">${esc(colLabel(c))}</th>`).join('')}<th style="${th};background:#fdba74">Line Total</th></tr></thead>
+  <tbody>${rows || `<tr><td colspan="${sh.cols.length + 2}" style="${td}">-</td></tr>`}</tbody>
+  <tfoot><tr><td style="${td};background:#16a34a;color:#fff;font-weight:bold;text-align:center">TOTAL</td>${sh.cols.map(c => `<td style="${td};background:#dcfce7;font-weight:bold;color:#14532d">${fmt(R(T.col[c.id] || 0))}</td>`).join('')}<td style="${td};background:#fdba74;font-weight:bold">${fmt(R(T.tot))}</td></tr></tfoot></table>
+  <div style="font-size:11px;color:#888;margin-top:10px;text-align:center">Digi Khata 5.0</div></div>`;
+}
+
+/* ===== recycle bin ===== */
+function binItems() {
+  const items = [];
+  for (const b of S.businesses) if (b.deletedAt) items.push({k: 'businesses', r: b, label: '📒 ' + b.name, sub: t('bizW')});
+  for (const c of S.contacts) if (c.deletedAt) items.push({k: 'contacts', r: c, label: '👤 ' + c.name, sub: t('partyW') + ' • ' + ((biz(c.bizId) || {}).name || '')});
+  for (const x of S.sheets || []) if (x.deletedAt) items.push({k: 'sheets', r: x, label: '🧾 ' + x.name, sub: t('sheetW') + ' • ' + ((biz(x.bizId) || {}).name || '')});
+  for (const r of S.srows || []) if (r.deletedAt) { const sh = sheetById(r.sheetId); items.push({k: 'srows', r, label: '🧾 ' + shDate(r.date) + ' — Rs ' + fmt(R(sh ? rowTot(r, sh) : 0)), sub: t('lineW') + ' • ' + (sh ? sh.name : '')}); }
+  for (const e of S.entries) if (e.deletedAt) { const c = contact(e.contactId); items.push({k: 'entries', r: e, label: (e.type === 'gave' ? '🔴 ' : '🟢 ') + 'Rs ' + fmt(e.amount) + (e.details ? ' — ' + e.details : ''), sub: t('entryW') + ' • ' + (c ? c.name : '') + ' • ' + niceTs(e.ts)}); }
+  return items.sort((a, b) => (b.r.deletedAt || '').localeCompare(a.r.deletedAt || ''));
+}
+function renderBin() {
+  const items = binItems();
+  $('binList').innerHTML = items.map(x => `<div class="binrow"><div class="nm"><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></div>
+   <button class="btn grn sm" data-rs="${x.k}|${x.r.id}">${t('restore2')}</button><button class="btn light sm" data-fx="${x.k}|${x.r.id}" title="${t('delForever')}">✕</button></div>`).join('') || `<div class="empty">${t('binEmptyMsg')}</div>`;
+  $('binEmpty').style.display = items.length ? '' : 'none';
+}
+async function purge(k, id) {
+  if (k === 'sheets') { await del('srows', S.srows.filter(r => r.sheetId === id).map(r => r.id)); await del('sheets', id); return; }
+  if (k === 'srows') { await del('srows', id); return; }
+  if (k === 'businesses') { for (const x of S.sheets.filter(x => x.bizId === id)) await purge('sheets', x.id); const cids = S.contacts.filter(c => c.bizId === id).map(c => c.id); for (const c of cids) await purge('contacts', c); await del('businesses', id); }
+  else if (k === 'contacts') { const ents = S.entries.filter(e => e.contactId === id); for (const e of ents) if (e.voice) await delVoice(e.voice); await del('entries', ents.map(e => e.id)); await del('contacts', id); }
+  else { const e = S.entries.find(x => x.id === id); if (e && e.voice) await delVoice(e.voice); await del('entries', id); }
+}
+$('binList').addEventListener('click', async e => {
+  const r = e.target.closest('[data-rs]'), f = e.target.closest('[data-fx]');
+  if (r) { const [k, id] = r.dataset.rs.split('|'); const rec = S[k].find(x => x.id === id); const n = {...rec}; delete n.deletedAt; await put(k, n);
+    if (k === 'contacts' && !alive(biz(n.bizId))) { const b = biz(n.bizId); if (b) { const nb = {...b}; delete nb.deletedAt; await put('businesses', nb); } }
+    toast(t('restored')); renderBin(); }
+  if (f) { if (!confirm(t('confirmForever'))) return; const [k, id] = f.dataset.fx.split('|'); await purge(k, id); toast(t('deleted')); renderBin(); }
+});
+$('binEmpty').onclick = async () => { if (!confirm(t('confirmForever'))) return; for (const x of binItems()) if (S[x.k].find(y => y.id === x.r.id)) await purge(x.k, x.r.id); toast(t('deleted')); renderBin(); };
+$('binBack').onclick = () => goBack();
+$('bizBin').onclick = () => go('bin');
+$('stBin').onclick = () => go('bin');
+
+/* ===== due notification ===== */
+function notifyDue() {
+  const today = dStr(new Date()); if (lsGet('mk2_notified_' + ACC) === today) return;
+  const due = CT().filter(c => c.dueDate && c.dueDate <= today && bal(c.id) > 0); if (!due.length) return;
+  try {
+    if (!('Notification' in window)) return;
+    const show = () => { new Notification(t('dueToday'), {body: due.slice(0, 6).map(c => c.name + ': Rs ' + fmt(R(bal(c.id)))).join('\n')}); lsSet('mk2_notified_' + ACC, today); };
+    if (Notification.permission === 'granted') show(); else if (Notification.permission === 'default') Notification.requestPermission().then(p => p === 'granted' && show());
+  } catch (e) {}
+}
+
+async function shareBackup() {
+  const f = new File([JSON.stringify(S)], 'digi-khata-backup-' + dStr(new Date()) + '.json', {type: 'application/json'});
+  try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: f.name}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); toast(LANG === 'ur' ? 'شیئر یہاں نہیں چلا، فائل ڈاؤن لوڈ ہو گئی' : 'Share not available, file downloaded');
+}
+$('bkShare').onclick = shareBackup;
+/* ===== start ===== */
+(async () => {
+  applyLang();
+  try { await IDB.open(); navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { toast(e.message, true); }
+  const L = lsGet('k3_license');
+  if (L && licOk()) await openAccount(L.phone);
+  else showLock(L ? EXP_MSG() : '', L && L.phone);
+  setInterval(() => { if (CUR !== 'login' && !licOk()) go(CUR); }, 600000);
+})();
+</script>
+</body>
+</html>
