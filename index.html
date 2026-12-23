@@ -1,76 +1,112 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e3a8a">
 <title>New Khata Karigar + Digi Offline</title>
+<script src="k3common.js"></script>
+<script src="gsync.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Segoe UI',Arial,sans-serif;background:#f0f9ff;color:#0f172a}
-.hdr{background:linear-gradient(120deg,#172554,#1e3a8a 55%,#db2777);border:6px solid #16a34a;border-radius:0 0 16px 16px;color:#fff;padding:14px 10px;text-align:center}
-.hdr h1{margin:0;font-size:20px;font-family:'Segoe UI',Arial,sans-serif}
-.hdr small{display:inline-block;margin-top:6px;background:#16a34a;border-radius:8px;padding:2px 10px;font-size:13px}
-.wrap{max-width:480px;margin:auto;padding:16px}
+.hdr{background:linear-gradient(120deg,#172554,#1e3a8a 55%,#db2777);border:6px solid #16a34a;border-radius:0 0 16px 16px;color:#fff;padding:10px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+.hdr h1{margin:0;font-size:18px;font-family:'Segoe UI',Arial,sans-serif;flex:1;text-align:center}
+.hdr small{display:inline-block;background:#16a34a;border-radius:8px;padding:2px 10px;font-size:13px;margin-top:4px}
+.ib{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;height:36px;min-width:36px;padding:0 10px;font-size:15px;cursor:pointer;font-family:inherit;flex:none}
+.wrap{max-width:520px;margin:auto;padding:14px}
 .card{background:#fff;border:1px solid #cfe8f7;border-radius:14px;padding:14px;margin-bottom:12px}
 label{display:block;font-size:14px;color:#475569;margin:8px 0 4px}
 input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-family:'Segoe UI',Arial,sans-serif}
-.btn{border:0;border-radius:20px;padding:13px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1e40af,#3b82f6);width:100%;cursor:pointer;font-family:'Segoe UI',Arial,sans-serif;margin-top:14px}
+.btn{border:0;border-radius:20px;padding:13px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1e40af,#3b82f6);width:100%;cursor:pointer;font-family:inherit;margin-top:14px}
 .btn.sm{padding:9px 12px;font-size:14px;margin-top:8px}
-.btn.gr{background:linear-gradient(90deg,#15803d,#22c55e)}.btn.or{background:linear-gradient(90deg,#ea580c,#fb923c)}.btn.lt{background:#e2e8f0;color:#0f172a}
-.big{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #dc2626;background:#fef9c3;border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;text-align:right;font-family:inherit}
+.btn.gr{background:linear-gradient(90deg,#15803d,#22c55e)}.btn.or{background:linear-gradient(90deg,#ea580c,#fb923c)}.btn.rd{background:linear-gradient(90deg,#b91c1c,#ef4444)}.btn.lt{background:#e2e8f0;color:#0f172a}
+.big{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #dc2626;background:#fef9c3;border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;font-family:inherit;text-align:start}
 .big .ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;flex:none}
 .big b{font-size:20px;color:#7f1d1d;display:block;font-family:'Segoe UI',Arial,sans-serif}.big span{font-size:14px;color:#1e3a8a}
+.blk{border:3px solid #dc2626;background:#fef9c3;border-radius:16px;padding:14px;margin-bottom:14px}
+.blk h3{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-size:18px;color:#7f1d1d}
+.blk h3 .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;flex:none}
+.opts{display:grid;gap:8px}
+.opts button{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 4px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;color:#0f172a}
+.opts button.on{background:linear-gradient(135deg,#15803d,#22c55e);border-color:#15803d;color:#fff}
+.lic{background:#fff;border-radius:12px;padding:10px 12px;font-family:'Segoe UI',Arial,sans-serif;color:#000;font-weight:900;font-size:19px;line-height:1.9;direction:ltr;text-align:left}
+.lic small{font-weight:700;color:#334155;font-size:13px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin:0 4px}
+.dot.g{background:#16a34a;box-shadow:0 0 0 4px #bbf7d0}.dot.r{background:#dc2626;box-shadow:0 0 0 4px #fecaca}.dot.y{background:#9ca3af}
+.gmail{background:#fff;border-radius:12px;padding:10px 12px;line-height:2;font-size:15px}
+.gmail .em{font-family:'Segoe UI',Arial,sans-serif;font-weight:800;direction:ltr;display:inline-block}
 #msg{display:none;background:#fee2e2;color:#b91c1c;border:2px solid #dc2626;border-radius:12px;padding:10px;text-align:center;font-weight:700;margin-bottom:10px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:92%;text-align:center;line-height:1.8}
 #toast.err{background:#dc2626}
 .screen{display:none}.screen.on{display:block}
 .info{font-size:13px;color:#64748b;text-align:center;margin-top:8px;line-height:1.9}
 .row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.lnk{background:none;border:0;color:#1d4ed8;text-decoration:underline;font-size:14px;cursor:pointer;margin-top:10px;font-family:inherit}
+#gChip{font-size:13px;background:rgba(255,255,255,.2);border-radius:10px;padding:4px 8px;display:none;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="hdr"><h1>New Khata Karigar + Digi Offline</h1><div><small id="days" style="display:none"></small></div></div>
+<div class="hdr">
+ <button class="ib" id="hBack" style="display:none"></button>
+ <h1><span>New Khata Karigar + Digi Offline</span><br><small id="days" style="display:none"></small></h1>
+ <span id="gChip"></span>
+ <button class="ib" id="hSet" style="display:none">⚙</button>
+</div>
 <div class="wrap">
  <section class="screen" id="s-lock">
   <div id="msg"></div>
   <div class="card">
-   <label>موبائل نمبر</label><input id="ph" inputmode="tel" dir="ltr" placeholder="03xx xxxxxxx">
-   <label>پاس ورڈ</label><input id="pw" type="password" dir="ltr" placeholder="••••">
-   <label>لائسنس کی (Key) <span style="font-size:12px">— صرف پہلی دفعہ یا نئی کی پر</span></label><input id="key" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
-   <button class="btn" id="act">Login</button>
-   <div class="info">پہلی دفعہ: نمبر، نیا پاس ورڈ اور کی ڈالیں۔<br>دوسرے موبائل پر یا دوبارہ: صرف نمبر اور پاس ورڈ۔<br>لاگ ان کے وقت انٹرنیٹ چاہیے۔ اس کے بعد ایپ بغیر انٹرنیٹ کے چلے گی</div>
+   <label data-x="mobile"></label><input id="ph" inputmode="tel" dir="ltr" placeholder="03xx xxxxxxx">
+   <label data-x="password"></label><input id="pw" type="password" dir="ltr" placeholder="••••">
+   <div id="keyBox" style="display:none"><label data-x="key"></label><input id="key" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase"></div>
+   <button class="btn" id="act" data-x="login"></button>
+   <button class="lnk" id="showKey" data-x="newKeyQ"></button>
+   <div class="info" data-x="loginInfo"></div>
   </div>
+  <div class="opts" id="lgLang" style="grid-template-columns:repeat(4,1fr)"></div>
  </section>
  <section class="screen" id="s-home">
-  <button class="big" onclick="go('digi.html')"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span>ادھار دیے / لیے کا کھاتہ</span></div></button>
-  <button class="big" onclick="go('digi.html#sheet')"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span>روز کا خرچہ</span></div></button>
-  <button class="big" onclick="go('karigar.html')"><div class="ic" style="background:linear-gradient(135deg,#1e3a8a,#db2777)">💍</div><div><b>Karigar Khata</b><span>کاریگر کا حساب</span></div></button>
-  <div class="card" id="gmCard">
-   <b>📧 Gmail بیک اپ (Google Drive)</b>
-   <div class="info" id="gmInfo" style="text-align:right"></div>
-   <div id="gmBtns"></div>
-  </div>
+  <button class="big" onclick="go('digi.html')"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span data-x="digiSub"></span></div></button>
+  <button class="big" onclick="go('digi.html#sheet')"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span data-x="sheetSub"></span></div></button>
+  <button class="big" onclick="go('karigar.html')"><div class="ic" style="background:linear-gradient(135deg,#1e3a8a,#db2777)">💍</div><div><b>Karigar Khata</b><span data-x="karSub"></span></div></button>
+  <button class="big" onclick="openSet()"><div class="ic" style="background:linear-gradient(135deg,#334155,#64748b)">⚙</div><div><b data-x="settings"></b><span data-x="setSub"></span></div></button>
+ </section>
+ <section class="screen" id="s-set">
+  <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">📱</span><span data-x="screen"></span></h3>
+   <div class="opts" id="oScreen" style="grid-template-columns:repeat(3,1fr)"></div>
+   <div class="info" data-x="screenNote"></div></div>
+  <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">🌐</span><span data-x="language"></span></h3>
+   <div class="opts" id="oLang" style="grid-template-columns:1fr 1fr"></div></div>
+  <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#111827,#475569)">🔑</span><span data-x="license"></span></h3>
+   <div class="lic" id="licBox"></div></div>
+  <div class="blk" id="gmCard"><h3><span class="ic" style="background:linear-gradient(135deg,#ea4335,#fbbc05 45%,#34a853)">☁</span><span data-x="gdrive"></span></h3>
+   <div class="gmail" id="gmInfo"></div>
+   <div id="gmBtns"></div></div>
 
-  <div class="info" id="who"></div>
+  <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">🚪</span><span data-x="logout"></span></h3>
+   <div class="info" data-x="logoutNote" style="text-align:start"></div>
+   <button class="btn rd sm" id="bLogout" data-x="logout"></button></div>
  </section>
 </div>
 <div id="toast"></div>
-<script src="gsync.js"></script>
 <script>
 const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
 const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
-const LIC_SECRET = 'AWAIS786', LIC_APP = 'KHATA3OFF', DAY = 86400000;
+const LIC_SECRET = 'AWAIS786', LIC_APP = 'KHATA3OFF', DAY = 86400000, GMAIL_ON = true;
 const $ = id => document.getElementById(id);
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const IX = {"ur": {"mobile": "موبائل نمبر", "password": "پاس ورڈ", "key": "لائسنس کی (Key)", "login": "Login", "newKeyQ": "نئی کی لگانی ہے؟", "loginInfo": "پہلی دفعہ: نمبر، نیا پاس ورڈ اور کی۔ دوبارہ یا دوسرے موبائل پر: صرف نمبر اور پاس ورڈ۔ لاگ ان کے وقت انٹرنیٹ چاہیے۔", "digiSub": "ادھار دیے / لیے کا کھاتہ", "sheetSub": "روز کا خرچہ", "karSub": "کاریگر کا حساب", "settings": "سیٹنگز", "setSub": "اسکرین، زبان، لائسنس، بیک اپ", "screen": "اسکرین", "screenNote": "آٹو: موبائل گھمانے پر خود گھومے گی۔ کھڑی یا آڑی: ہمیشہ ویسے ہی رہے گی۔", "language": "زبان", "license": "لائسنس", "logout": "لاگ آؤٹ", "logoutNote": "لاگ آؤٹ سے ڈیٹا نہیں مٹتا۔ دوبارہ نمبر اور پاس ورڈ سے کھل جائے گا۔", "back": "→ واپس", "auto": "آٹو", "portrait": "کھڑی", "landscape": "آڑی", "daysLeft": "باقی {n} دن", "expired": "آپ کا وقت ختم ہو گیا ہے۔ نمبر، پاس ورڈ اور نئی کی ڈال کر Login کریں", "daysLeftL": "باقی دن", "ends": "ختم", "logoutQ": "لاگ آؤٹ کریں؟", "needMobile": "موبائل نمبر لکھیں", "needPw": "پاس ورڈ کم از کم 4 حروف", "badKey": "غلط کی، یا یہ کی اس نمبر یا اس ایپ کی نہیں", "badPw": "غلط پاس ورڈ", "usedKey": "یہ کی پہلے استعمال ہو چکی ہے", "firstKey": "پہلی دفعہ کی بھی ڈالیں", "keyExpired": "اس کی کا وقت ختم ہو چکا ہے، نئی کی ڈالیں", "loggedIn": "لاگ ان ہو گیا • باقی {n} دن", "serverErr": "سرور سے رابطہ نہیں ہوا", "gdrive": "Google Drive بیک اپ", "gNotSet": "Gmail ابھی سیٹ نہیں ہوا۔", "gConnectNote": "Gmail جوڑیں تو سارا ڈیٹا خود Google Drive میں محفوظ ہوتا رہے گا، اور ہر موبائل میں خود تازہ ہو جائے گا۔", "gConnect": "📧 Gmail جوڑیں", "gLinked": "جڑا ہوا ہے", "gSaved": "بیک اپ ٹھیک ہے", "gPending": "بیک اپ باقی ہے، \"ابھی محفوظ کریں\" دبائیں", "gLast": "آخری محفوظ", "gNever": "ابھی نہیں", "gSyncNow": "☁ ابھی محفوظ کریں", "gRestore": "⬇ ڈیٹا واپس لائیں", "gOff": "Gmail ہٹائیں", "gHasData": "اس Gmail میں پہلے سے آپ کا ڈیٹا ہے۔ کیا وہ اس موبائل میں لائیں؟ (OK = لائیں، Cancel = اس موبائل کا ڈیٹا Gmail پر محفوظ کریں)", "gRestored": "ڈیٹا واپس آ گیا", "gNoData": "Gmail میں اس نمبر کا ڈیٹا نہیں ملا", "gConnected": "Gmail جڑ گیا، ڈیٹا محفوظ ہو گیا", "gSavedOk": "Gmail پر محفوظ ہو گیا", "gRestoreQ": "Gmail والا ڈیٹا اس موبائل کے ڈیٹا کی جگہ لگ جائے گا۔ ٹھیک ہے؟", "gOffQ": "Gmail ہٹائیں؟ (Drive والا ڈیٹا وہیں رہے گا)", "gWait": "ایک سیکنڈ، دوبارہ دبائیں", "gPopup": "Gmail والی کھڑکی بند ہو گئی، دوبارہ دبائیں", "gErr": "Gmail مسئلہ"}, "en": {"mobile": "Mobile number", "password": "Password", "key": "License Key", "login": "Login", "newKeyQ": "Add a new key?", "loginInfo": "First time: number, new password and key. Again or on another mobile: only number and password. Internet needed at login.", "digiSub": "Udhar given / received", "sheetSub": "Daily expenses", "karSub": "Karigar accounts", "settings": "Settings", "setSub": "Screen, language, license, backup", "screen": "Screen", "screenNote": "Auto: rotates with the mobile. Portrait or Landscape: always stays that way.", "language": "Language", "license": "License", "logout": "Logout", "logoutNote": "Logout does not delete data. Login again with number and password.", "back": "← Back", "auto": "Auto", "portrait": "Portrait", "landscape": "Landscape", "daysLeft": "{n} days left", "expired": "Your time has ended. Login with number, password and a new key", "daysLeftL": "Days left", "ends": "Ends", "logoutQ": "Logout?", "needMobile": "Enter mobile number", "needPw": "Password at least 4 characters", "badKey": "Wrong key, or not for this number/app", "badPw": "Wrong password", "usedKey": "This key was already used", "firstKey": "First time, also enter the key", "keyExpired": "This key has expired, enter a new key", "loggedIn": "Logged in • {n} days left", "serverErr": "Could not reach server", "gdrive": "Google Drive Backup", "gNotSet": "Gmail is not set up yet.", "gConnectNote": "Connect Gmail and all data is saved to Google Drive automatically and refreshed on every mobile.", "gConnect": "📧 Connect Gmail", "gLinked": "Connected", "gSaved": "Backup OK", "gPending": "Backup pending, tap \"Save now\"", "gLast": "Last saved", "gNever": "not yet", "gSyncNow": "☁ Save now", "gRestore": "⬇ Bring data back", "gOff": "Remove Gmail", "gHasData": "This Gmail already has your data. Bring it to this mobile? (OK = bring, Cancel = save this mobile's data to Gmail)", "gRestored": "Data restored", "gNoData": "No data for this number in Gmail", "gConnected": "Gmail connected, data saved", "gSavedOk": "Saved to Gmail", "gRestoreQ": "Gmail data will replace this mobile's data. OK?", "gOffQ": "Remove Gmail? (Drive data stays there)", "gWait": "One second, tap again", "gPopup": "Gmail window closed, tap again", "gErr": "Gmail problem"}, "ru": {"mobile": "Mobile number", "password": "Password", "key": "License Key", "login": "Login", "newKeyQ": "Nayi key lagani hai?", "loginInfo": "Pehli dafa: number, naya password aur key. Dobara ya doosre mobile par: sirf number aur password. Login ke waqt internet chahiye.", "digiSub": "Udhar diye / liye ka khata", "sheetSub": "Roz ka kharcha", "karSub": "Karigar ka hisaab", "settings": "Settings", "setSub": "Screen, zaban, license, backup", "screen": "Screen", "screenNote": "Auto: mobile ghumane par khud ghoomegi. Khari ya Aari: hamesha waise hi rahegi.", "language": "Zaban", "license": "License", "logout": "Logout", "logoutNote": "Logout se data nahi mit-ta. Dobara number aur password se khul jayega.", "back": "← Wapas", "auto": "Auto", "portrait": "Khari", "landscape": "Aari", "daysLeft": "Baqi {n} din", "expired": "Aap ka waqt khatam ho gaya hai. Number, password aur nayi key daal kar Login karein", "daysLeftL": "Baqi din", "ends": "Khatam", "logoutQ": "Logout karein?", "needMobile": "Mobile number likhein", "needPw": "Password kam az kam 4 huroof", "badKey": "Ghalat key, ya ye key is number/app ki nahi", "badPw": "Ghalat password", "usedKey": "Ye key pehle istemal ho chuki hai", "firstKey": "Pehli dafa key bhi daalein", "keyExpired": "Is key ka waqt khatam ho chuka hai, nayi key daalein", "loggedIn": "Login ho gaya • baqi {n} din", "serverErr": "Server se rabta nahi hua", "gdrive": "Google Drive Backup", "gNotSet": "Gmail abhi set nahi hua.", "gConnectNote": "Gmail jorein to saara data khud Google Drive mein mehfooz hota rahega, aur har mobile mein khud taza ho jayega.", "gConnect": "📧 Gmail jorein", "gLinked": "Jura hua hai", "gSaved": "Backup theek hai", "gPending": "Backup baqi hai, \"Abhi mehfooz karein\" dabayein", "gLast": "Aakhri mehfooz", "gNever": "abhi nahi", "gSyncNow": "☁ Abhi mehfooz karein", "gRestore": "⬇ Data wapas laayein", "gOff": "Gmail hatayein", "gHasData": "Is Gmail mein pehle se aap ka data hai. Kya wo is mobile mein laayein? (OK = laayein, Cancel = is mobile ka data Gmail par rakhein)", "gRestored": "Data wapas aa gaya", "gNoData": "Gmail mein is number ka data nahi mila", "gConnected": "Gmail jur gaya, data mehfooz ho gaya", "gSavedOk": "Gmail par mehfooz ho gaya", "gRestoreQ": "Gmail wala data is mobile ke data ki jagah lag jayega. Theek hai?", "gOffQ": "Gmail hatayein? (Drive wala data wahin rahega)", "gWait": "Ek second, dobara dabayein", "gPopup": "Gmail wali khirki band ho gayi, dobara dabayein", "gErr": "Gmail masla"}, "ps": {"mobile": "موبایل نمبر", "password": "پټنوم", "key": "لایسنس کیلي (Key)", "login": "Login", "newKeyQ": "نوې کیلي لګول غواړئ؟", "loginInfo": "لومړی ځل: نمبر، نوی پټنوم او کیلي. بیا یا په بل موبایل: یوازې نمبر او پټنوم. د ننوتلو پر وخت انټرنېټ پکار دی.", "digiSub": "د پور ورکړه / اخیستنه", "sheetSub": "ورځنی لګښت", "karSub": "د کاریګر حساب", "settings": "تنظیمات", "setSub": "سکرین، ژبه، لایسنس، بیک اپ", "screen": "سکرین", "screenNote": "آټو: د موبایل سره ګرځي. ولاړ یا پروت: تل همداسې پاتې کېږي.", "language": "ژبه", "license": "لایسنس", "logout": "وتل", "logoutNote": "په وتلو معلومات نه ړنګېږي. بیا د نمبر او پټنوم سره خلاصېږي.", "back": "→ شاته", "auto": "آټو", "portrait": "ولاړ", "landscape": "پروت", "daysLeft": "{n} ورځې پاتې", "expired": "ستاسو وخت پای ته ورسېد. نمبر، پټنوم او نوې کیلي ولیکئ", "daysLeftL": "پاتې ورځې", "ends": "پای", "logoutQ": "وځئ؟", "needMobile": "موبایل نمبر ولیکئ", "needPw": "پټنوم لږ تر لږه ۴ توري", "badKey": "غلطه کیلي، یا د دې نمبر/اپ نه ده", "badPw": "غلط پټنوم", "usedKey": "دا کیلي مخکې کارول شوې", "firstKey": "لومړی ځل کیلي هم ولیکئ", "keyExpired": "د دې کیلي وخت تېر شو، نوې کیلي ولیکئ", "loggedIn": "ننوتل وشول • {n} ورځې پاتې", "serverErr": "له سرور سره اړیکه ونه شوه", "gdrive": "Google Drive بیک اپ", "gNotSet": "Gmail لا تنظیم شوی نه دی.", "gConnectNote": "Gmail وصل کړئ چې ټول معلومات پخپله په Google Drive کې خوندي شي او په هر موبایل کې تازه شي.", "gConnect": "📧 Gmail وصل کړئ", "gLinked": "وصل دی", "gSaved": "بیک اپ سم دی", "gPending": "بیک اپ پاتې دی، \"اوس خوندي کړئ\" کېکاږئ", "gLast": "وروستی ځل", "gNever": "تر اوسه نه", "gSyncNow": "☁ اوس خوندي کړئ", "gRestore": "⬇ معلومات بېرته راوړئ", "gOff": "Gmail لرې کړئ", "gHasData": "په دې Gmail کې ستاسو معلومات شته. دې موبایل ته یې راوړو؟ (OK = راوړئ، Cancel = د دې موبایل معلومات Gmail ته)", "gRestored": "معلومات بېرته راغلل", "gNoData": "په Gmail کې د دې نمبر معلومات ونه موندل شول", "gConnected": "Gmail وصل شو، معلومات خوندي شول", "gSavedOk": "په Gmail کې خوندي شو", "gRestoreQ": "د Gmail معلومات به د دې موبایل ځای ونیسي. سمه ده؟", "gOffQ": "Gmail لرې کړو؟ (د Drive معلومات به پاتې وي)", "gWait": "یوه شېبه، بیا کېکاږئ", "gPopup": "د Gmail کړکۍ بنده شوه، بیا کېکاږئ", "gErr": "د Gmail ستونزه"}};
+const LANGS = [['ru', 'Roman Urdu'], ['en', 'English'], ['ur', 'اردو'], ['ps', 'پښتو']];
+const x = k => (IX[K3.lang()] || IX.ur)[k] || IX.en[k] || k;
 function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 4000); }
 function go(u) { location.href = u; }
 const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
 let supaP = null;
 function loadSupa() { if (window.supabase) return Promise.resolve(); if (!supaP) supaP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/supabase.min.js'; s.onload = res; s.onerror = () => { supaP = null; rej(new Error('lib')); }; document.head.appendChild(s); }); return supaP; }
-/* sha256 (pure JS, works everywhere) */
 function sha256(ascii) {
   const rr = (v, a) => (v >>> a) | (v << (32 - a)); const mp = Math.pow, mw = mp(2, 32); let res = '', i, j;
   ascii = unescape(encodeURIComponent(ascii));
@@ -93,6 +129,7 @@ function sha256(ascii) {
   for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; res += ((b < 16) ? 0 : '') + b.toString(16); }
   return res;
 }
+
 function licHash(str) {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -113,19 +150,56 @@ function licInfo() {
   const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
   return {...L, days: p.days, exp, left};
 }
-function show() {
-  const L = lsGet('k3_license'), i = licInfo(), ok = i && i.left > 0;
-  $('s-lock').classList.toggle('on', !ok); $('s-home').classList.toggle('on', !!ok);
-  $('days').style.display = ok ? '' : 'none';
-  if (ok) { $('days').textContent = 'باقی ' + i.left + ' دن'; $('who').innerHTML = '📱 <span dir="ltr">0' + i.phone + '</span> • Key: <span dir="ltr">' + i.key + '</span>'; if (window.renderGmail) renderGmail(); }
-  else if (L) { $('msg').style.display = ''; $('msg').textContent = 'آپ کا وقت ختم ہو گیا ہے۔ نمبر، پاس ورڈ اور نئی کی ڈال کر Login کریں'; $('ph').value = '0' + L.phone; }
+const fmtD = t => new Date(t).toLocaleDateString('en-GB');
+const fmtT = t => { const d = new Date(t); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
+let CUR = '';
+function screenTo(s, push) {
+  CUR = s; document.querySelectorAll('.screen').forEach(e => e.classList.toggle('on', e.id === 's-' + s));
+  $('hBack').style.display = s === 'set' ? '' : 'none'; $('hSet').style.display = s === 'home' ? '' : 'none';
+  if (push) try { history.pushState({s}, ''); } catch (e) {}
+  if (s === 'set') renderSet(); if (s === 'home' || s === 'set') renderChip(); window.scrollTo(0, 0);
 }
+function openSet() { screenTo('set', true); }
+window.addEventListener('popstate', () => { if (CUR === 'set') screenTo('home'); });
+$('hBack').onclick = () => history.back();
+$('hSet').onclick = openSet;
+function applyX() {
+  const r = K3.rtl(); document.documentElement.dir = r ? 'rtl' : 'ltr'; document.documentElement.lang = K3.lang() === 'ps' ? 'ps' : K3.lang() === 'ur' ? 'ur' : 'en';
+  document.querySelectorAll('[data-x]').forEach(e => e.textContent = x(e.dataset.x));
+  $('hBack').textContent = x('back');
+  const lb = LANGS.map(l => `<button data-l="${l[0]}" class="${K3.lang() === l[0] ? 'on' : ''}">${l[1]}</button>`).join('');
+  $('lgLang').innerHTML = lb; $('oLang').innerHTML = lb;
+  $('oScreen').innerHTML = [['auto', x('auto')], ['portrait', x('portrait')], ['landscape', x('landscape')]].map(o => `<button data-o="${o[0]}" class="${K3.orient() === o[0] ? 'on' : ''}">${o[1]}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-l]'); if (l) { lsSet('k3_lang', l.dataset.l); applyX(); show(true); }
+  const o = e.target.closest('[data-o]'); if (o) { lsSet('k3_orient', o.dataset.o); K3.applyOrient(); applyX(); }
+});
+function show(keep) {
+  const L = lsGet('k3_license'), i = licInfo(), ok = i && i.left > 0;
+  $('days').style.display = ok ? '' : 'none';
+  if (ok) { $('days').textContent = x('daysLeft').replace('{n}', i.left); if (!keep || CUR === 'lock' || !CUR) screenTo('home'); else if (CUR === 'set') renderSet(); renderChip(); }
+  else { screenTo('lock'); if (L) { $('msg').style.display = ''; $('msg').textContent = x('expired'); $('ph').value = '0' + L.phone; $('keyBox').style.display = ''; } }
+}
+function renderSet() {
+  const i = licInfo();
+  $('licBox').innerHTML = i ? `📱 0${i.phone}<br>🔑 ${i.key}<br><small>${x('daysLeftL')}: ${i.left} • ${x('ends')}: ${fmtD(i.exp)}</small>` : '';
+  if (window.renderGmail) renderGmail();
+}
+function renderChip() {
+  const c = $('gChip'); if (!GMAIL_ON || !window.GS || !GS.enabled) { c.style.display = 'none'; return; }
+  const g = GS.info(); c.style.display = '';
+  c.innerHTML = g && g.email ? `<span class="dot ${GS.isDirty() ? 'r' : 'g'}"></span>Gmail` : `<span class="dot y"></span>Gmail`;
+}
+$('gChip').onclick = openSet;
+$('showKey').onclick = () => { $('keyBox').style.display = ''; $('key').focus(); };
+$('bLogout').onclick = () => { if (!confirm(x('logoutQ'))) return; localStorage.removeItem('k3_license'); $('msg').style.display = 'none'; $('pw').value = ''; $('keyBox').style.display = 'none'; screenTo('lock'); };
 $('act').onclick = async () => {
   const ph = normPhone($('ph').value), pw = $('pw').value, keyStr = $('key').value.trim();
-  if (ph.length < 7) { toast('موبائل نمبر لکھیں', true); return; }
-  if (pw.length < 4) { toast('پاس ورڈ کم از کم 4 حروف', true); return; }
+  if (ph.length < 7) { toast(x('needMobile'), true); return; }
+  if (pw.length < 4) { toast(x('needPw'), true); return; }
   const p = keyStr ? parseKey(ph, keyStr) : null;
-  if (keyStr && !p) { toast('غلط کی، یا یہ کی اس نمبر یا اس ایپ کی نہیں', true); return; }
+  if (keyStr && !p) { toast(x('badKey'), true); return; }
   const pwh = sha256('k3pw|' + LIC_APP + '|' + ph + '|' + pw);
   $('act').disabled = true; $('act').textContent = '...';
   try {
@@ -135,14 +209,14 @@ $('act').onclick = async () => {
     let acct;
     if (data) {
       acct = data.data;
-      if (acct.pw !== pwh) { toast('غلط پاس ورڈ', true); return; }
+      if (acct.pw !== pwh) { toast(x('badPw'), true); return; }
       if (p && p.serial !== acct.serial) {
-        if ((acct.serials || []).includes(p.serial)) { toast('یہ کی پہلے استعمال ہو چکی ہے', true); return; }
+        if ((acct.serials || []).includes(p.serial)) { toast(x('usedKey'), true); return; }
         acct = {...acct, key: p.key, serial: p.serial, days: p.days, activated: nowSafe(), serials: [...(acct.serials || []), p.serial]};
         const {error: e2} = await sb.from('khata2').update({data: acct, updated_at: new Date().toISOString()}).eq('id', id); if (e2) throw e2;
       }
     } else {
-      if (!p) { toast('پہلی دفعہ کی بھی ڈالیں', true); return; }
+      if (!p) { $('keyBox').style.display = ''; $('key').focus(); toast(x('firstKey'), true); return; }
       let activated = nowSafe();
       try { const {data: old} = await sb.from('khata2').select('data').eq('id', 'k3lic:' + ph + ':' + p.serial).maybeSingle(); if (old && old.data && old.data.activated) activated = old.data.activated; } catch (e) {}
       acct = {pw: pwh, key: p.key, serial: p.serial, days: p.days, activated, serials: [p.serial], created: new Date().toISOString()};
@@ -150,58 +224,62 @@ $('act').onclick = async () => {
     }
     lsSet('k3_license', {phone: ph, key: acct.key, activated: acct.activated, pwh});
     const i = licInfo();
-    if (!i || i.left <= 0) { show(); toast('اس کی کا وقت ختم ہو چکا ہے، نئی کی ڈالیں', true); return; }
-    $('msg').style.display = 'none'; $('pw').value = ''; $('key').value = ''; show(); toast('لاگ ان ہو گیا • باقی ' + i.left + ' دن');
-  } catch (e) { console.warn(e); toast('سرور سے رابطہ نہیں ہوا: ' + ((e && (e.message || e.code)) || e), true); }
-  finally { $('act').disabled = false; $('act').textContent = 'Login'; }
+    if (!i || i.left <= 0) { show(); $('keyBox').style.display = ''; toast(x('keyExpired'), true); return; }
+    $('msg').style.display = 'none'; $('pw').value = ''; $('key').value = ''; $('keyBox').style.display = 'none'; show(); toast(x('loggedIn').replace('{n}', i.left));
+    if (window.GS && GS.autoPull) GS.autoPull().catch(() => {});
+  } catch (e) { console.warn(e); toast(x('serverErr') + ': ' + ((e && (e.message || e.code)) || e), true); }
+  finally { $('act').disabled = false; $('act').textContent = x('login'); }
 };
-function fmtT(t) { const d = new Date(t); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }
 function gErr(e) {
   const m = (e && e.message) || String(e);
-  if (m === 'NOCLIENT') return toast('Gmail ابھی سیٹ نہیں ہوا', true);
-  if (m === 'LOADING') return toast('ایک سیکنڈ، دوبارہ دبائیں', true);
-  if (m === 'popup_closed' || m === 'popup_failed_to_open') return toast('Gmail والی کھڑکی بند ہو گئی، دوبارہ دبائیں', true);
-  toast('Gmail مسئلہ: ' + m, true);
+  if (m === 'NOCLIENT') return toast(x('gNotSet'), true);
+  if (m === 'LOADING') return toast(x('gWait'), true);
+  if (m === 'popup_closed' || m === 'popup_failed_to_open') return toast(x('gPopup'), true);
+  toast(x('gErr') + ': ' + m, true);
 }
 function renderGmail() {
   if (!window.GS) return;
   const g = GS.info();
-  if (!GS.enabled) { $('gmInfo').textContent = 'Gmail ابھی سیٹ نہیں ہوا۔ بیک اپ ہر کھاتے کی سیٹنگ میں ڈاؤن لوڈ ہو سکتا ہے۔'; $('gmBtns').innerHTML = ''; return; }
+  if (!GS.enabled) { $('gmInfo').innerHTML = '<span class="dot y"></span>' + x('gNotSet'); $('gmBtns').innerHTML = ''; return; }
   if (!g || !g.email) {
-    $('gmInfo').textContent = 'Gmail جوڑیں تو سارا ڈیٹا خود آپ کی Google Drive میں محفوظ ہوتا رہے گا۔ نئے موبائل پر اسی Gmail سے واپس آ جائے گا۔';
-    $('gmBtns').innerHTML = '<button class="btn sm gr" id="gmConnect">📧 Gmail جوڑیں</button>';
+    $('gmInfo').innerHTML = '<span class="dot y"></span>' + x('gConnectNote');
+    $('gmBtns').innerHTML = '<button class="btn sm gr" id="gmConnect">' + x('gConnect') + '</button>';
   } else {
     const dirty = GS.isDirty();
-    $('gmInfo').innerHTML = '✅ <span dir="ltr">' + g.email + '</span><br>آخری محفوظ: ' + (g.last ? '<span dir="ltr">' + fmtT(g.last) + '</span>' : 'ابھی نہیں') + (dirty ? '<br><b style="color:#ea580c">نیا ڈیٹا محفوظ ہونا باقی ہے</b>' : '');
-    $('gmBtns').innerHTML = '<div class="row2"><button class="btn sm ' + (dirty ? 'or' : 'gr') + '" id="gmSync">☁ ابھی محفوظ کریں</button><button class="btn sm" id="gmRestore">⬇ ڈیٹا واپس لائیں</button></div><button class="btn sm lt" id="gmOff">Gmail ہٹائیں</button>';
+    $('gmInfo').innerHTML = '<span class="dot g"></span><b>' + x('gLinked') + '</b><br>📧 <span class="em">' + g.email + '</span><br><span class="dot ' + (dirty ? 'r' : 'g') + '"></span><b style="color:' + (dirty ? '#dc2626' : '#15803d') + '">' + (dirty ? x('gPending') : x('gSaved')) + '</b><br>' + x('gLast') + ': <span dir="ltr">' + (g.last ? fmtT(g.last) : x('gNever')) + '</span>';
+    $('gmBtns').innerHTML = '<div class="row2"><button class="btn sm ' + (dirty ? 'or' : 'gr') + '" id="gmSync">' + x('gSyncNow') + '</button><button class="btn sm" id="gmRestore">' + x('gRestore') + '</button></div><button class="btn sm lt" id="gmOff">' + x('gOff') + '</button>';
   }
+  renderChip();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !window.GS) return;
   if (b.id === 'gmConnect') {
     GS.connect().then(async r => {
-      if (r.hasFile && confirm('اس Gmail میں پہلے سے آپ کا ڈیٹا ہے۔ کیا وہ ڈیٹا اس موبائل میں لائیں؟\n(OK = واپس لائیں، Cancel = اس موبائل کا ڈیٹا Gmail پر محفوظ کریں)')) { const at = await GS.restoreNow(r.tok); toast('ڈیٹا واپس آ گیا' + (at ? ' (' + fmtT(at) + ')' : '')); }
-      else { await GS.upload(r.tok); toast('Gmail جڑ گیا، ڈیٹا محفوظ ہو گیا'); }
+      if (r.hasFile && confirm(x('gHasData'))) { const at = await GS.restoreNow(r.tok); toast(x('gRestored') + (at ? ' (' + fmtT(at) + ')' : '')); }
+      else { await GS.upload(r.tok); toast(x('gConnected')); }
       renderGmail();
     }).catch(gErr);
   }
-  if (b.id === 'gmSync') { b.textContent = '...'; GS.syncNow().then(() => { toast('Gmail پر محفوظ ہو گیا'); renderGmail(); }).catch(e => { gErr(e); renderGmail(); }); }
+  if (b.id === 'gmSync') { b.textContent = '...'; GS.syncNow().then(() => { toast(x('gSavedOk')); renderGmail(); }).catch(e => { gErr(e); renderGmail(); }); }
   if (b.id === 'gmRestore') {
-    if (!confirm('Gmail والا ڈیٹا اس موبائل کے ڈیٹا کی جگہ لگ جائے گا۔ ٹھیک ہے؟')) return;
-    GS.restoreNow().then(at => { toast(at ? 'ڈیٹا واپس آ گیا (' + fmtT(at) + ')' : 'Gmail میں اس نمبر کا ڈیٹا نہیں ملا', !at); renderGmail(); }).catch(gErr);
+    if (!confirm(x('gRestoreQ'))) return;
+    GS.restoreNow().then(at => { toast(at ? x('gRestored') + ' (' + fmtT(at) + ')' : x('gNoData'), !at); renderGmail(); }).catch(gErr);
   }
-  if (b.id === 'gmOff') { if (confirm('Gmail ہٹائیں؟ (Drive والا ڈیٹا وہیں رہے گا)')) { GS.disconnect(); renderGmail(); } }
+  if (b.id === 'gmOff') { if (confirm(x('gOffQ'))) { GS.disconnect(); renderGmail(); } }
 });
-if (window.GS) { GS.preload(); if (licInfo() && licInfo().left > 0) GS.autoSync().then(() => renderGmail()).catch(() => {}); }
+if (window.GS) {
+  GS.preload();
+  const pull = () => { const i = licInfo(); if (i && i.left > 0) GS.autoPull().then(() => { if (CUR === 'set') renderGmail(); renderChip(); }).catch(() => {}); };
+  pull(); window.addEventListener('online', pull);
+}
 
-show();
-/* jab internet ho: doosre mobile par lagi nayi key yahan bhi khud aa jaye */
+applyX(); show();
 (async () => {
   const L = lsGet('k3_license'); if (!L || !L.pwh) return;
   try {
     await loadSupa(); const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY);
     const {data} = await sb.from('khata2').select('data').eq('id', 'k3acct:' + LIC_APP + ':' + L.phone).maybeSingle();
-    if (data && data.data.pw === L.pwh && (data.data.key !== L.key || data.data.activated !== L.activated)) { lsSet('k3_license', {...L, key: data.data.key, activated: data.data.activated}); show(); }
+    if (data && data.data.pw === L.pwh && (data.data.key !== L.key || data.data.activated !== L.activated)) { lsSet('k3_license', {...L, key: data.data.key, activated: data.data.activated}); show(true); }
   } catch (e) {}
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

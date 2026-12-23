@@ -84,14 +84,14 @@
       var body = JSON.stringify(data), g = lg('k3_gmail') || {};
       var idP = (g.file && g.filePhone === ph) ? Promise.resolve(g.file) : findFile(tok, ph).then(function (f) { return f && f.id; });
       return idP.then(function (id) {
-        if (id) return api(tok, UP + '/' + id + '?uploadType=media&fields=id', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: body}).then(function () { return id; });
+        if (id) return api(tok, UP + '/' + id + '?uploadType=media&fields=id,modifiedTime', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: body}).then(function (f) { return f; });
         return folderId(tok).then(function (fid) {
           var b = 'k3b' + Date.now();
           var mp = '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({name: fname(ph), parents: [fid]}) + '\r\n--' + b + '\r\nContent-Type: application/json\r\n\r\n' + body + '\r\n--' + b + '--';
-          return api(tok, UP + '?uploadType=multipart&fields=id', {method: 'POST', headers: {'Content-Type': 'multipart/related; boundary=' + b}, body: mp}).then(function (f) { return f.id; });
+          return api(tok, UP + '?uploadType=multipart&fields=id,modifiedTime', {method: 'POST', headers: {'Content-Type': 'multipart/related; boundary=' + b}, body: mp});
         });
-      }).then(function (id) {
-        var g2 = lg('k3_gmail') || {}; g2.file = id; g2.filePhone = ph; g2.last = Date.now(); ls('k3_gmail', g2); ls('k3_dirty', 0);
+      }).then(function (f) {
+        var g2 = lg('k3_gmail') || {}; g2.file = f.id; g2.remoteT = Date.parse(f.modifiedTime) || Date.now(); g2.filePhone = ph; g2.last = Date.now(); ls('k3_gmail', g2); ls('k3_dirty', 0);
       }).catch(function (e) {
         if (e.status === 404 && !retried) { var g3 = lg('k3_gmail') || {}; delete g3.file; delete g3.folder; ls('k3_gmail', g3); return upload(tok, true); }
         throw e;
@@ -108,7 +108,7 @@
         var w = [];
         if (d.digi) w.push(idb('mera_khata_v2', 'state:' + ph, d.digi));
         if (d.karigar) w.push(idb('karigar_khata', 'state:' + ph, d.karigar));
-        return Promise.all(w).then(function () { var g = lg('k3_gmail') || {}; g.file = f.id; g.filePhone = ph; g.last = Date.now(); ls('k3_gmail', g); ls('k3_dirty', 0); return d.at || f.modifiedTime; });
+        return Promise.all(w).then(function () { var g = lg('k3_gmail') || {}; g.file = f.id; g.filePhone = ph; g.last = Date.now(); g.remoteT = Date.parse(f.modifiedTime) || 0; ls('k3_gmail', g); ls('k3_dirty', 0); return d.at || f.modifiedTime; });
       });
     });
   }
@@ -140,6 +140,18 @@
       ls('k3_dirty', Date.now());
       if (!lg('k3_gmail') || !tokenValid()) return;
       clearTimeout(timer); timer = setTimeout(function () { var t = tokenValid(); if (t) upload(t).catch(function () {}); }, 15000);
+    },
+    // app khulte waqt aur net aate hi: naya data Gmail se lao, ya apna bhejo
+    autoPull: function () {
+      var t = tokenValid(), g = lg('k3_gmail'), ph = phone();
+      if (!t || !g || !g.email || !ph) return Promise.resolve(false);
+      if (lg('k3_dirty')) return upload(t).then(function () { return false; });
+      return findFile(t, ph).then(function (f) {
+        if (!f) return upload(t).then(function () { return false; });
+        var mt = Date.parse(f.modifiedTime) || 0;
+        if (g.file === f.id && g.remoteT && mt <= g.remoteT) return false;
+        return restore(t).then(function () { return true; });
+      });
     },
     autoSync: function () { var t = tokenValid(); if (t && lg('k3_gmail') && lg('k3_dirty')) return upload(t); return Promise.resolve(); }
   };

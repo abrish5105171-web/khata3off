@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="k3common.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1e3a8a">
 <title>Digi Khata 5.0</title>
@@ -342,7 +344,7 @@ pre.sql{background:#1d1a16;color:#ffd77a;padding:10px;border-radius:10px;overflo
  <div class="wrap">
   <div class="card">
    <b data-t="language"></b>
-   <div class="seg3" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-lang="ur">اردو</button><button data-lang="en">English</button></div>
+   <div class="seg3" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-lang="ru">Roman Urdu</button><button data-lang="en">English</button><button data-lang="ur">اردو</button><button data-lang="ps">پښتو</button></div>
    <div class="small" style="margin-top:8px" data-t="langNote"></div>
   </div>
   <div class="card"><button class="btn light block" id="stBin">🗑 <span data-t="bin"></span></button></div>
@@ -490,12 +492,14 @@ async function sha(s) {
 /* ===== language ===== */
 const TX = {
  en: {loginSub:'Login with mobile number and PIN',mobile:'Mobile Number',pin:'PIN (4-6 digits)',login:'LOGIN',cloudSetup:'Cloud Setup',selectBiz:'Select Business',addBiz:'Add New Business',customers:'Customers',suppliers:'Suppliers',banks:'Banks',all:'All',willGive:'You will give',willGet:'You will get',youllGive:"You'll Give",youllGet:"You'll Get",settled:'Settled Up',viewSettings:'Click here to view settings',report:'Report',setDate:'Set Date',reminder:'Reminder',call:'Call',entries:'Entries',colGave:'Aap ne diye',colGot:'Aap ke paas aaye',gaveBtn:'AAP NE DIYE',gotBtn:'AAP KE PAAS AAYE',voiceNote:'Attach Voice Note',recording:'Recording... tap to stop',voiceSaved:'Voice note',details:'Enter details...',billNo:'Add Bill No.',save:'SAVE',delete:'DELETE',cancel:'Cancel',remove:'Remove',settings:'Settings',language:'Language',langNote:'Buttons, text and voice typing will be in this language.',account:'Account',logout:'Logout',connect:'Connect',cloudOff:'Cloud Off',sqlNote:'Create a free project on supabase.com, run this once in SQL Editor, then paste URL and anon key from Project Settings → API:',backup:'Backup',download:'Download',restore:'Restore',homeTip:'Mobile: open in Chrome → ⋮ menu → "Add to Home screen" to use as an app.',name:'Name',phone:'Phone (for WhatsApp)',type:'Type',customer1:'Customer',supplier1:'Supplier',bank1:'Bank',addcustomer:'ADD CUSTOMER',addsupplier:'ADD SUPPLIER',addbank:'ADD BANK',addParty:'Add Party',editParty:'Edit',search:'Search',dueNote:'You will be reminded on this date.',noParty:'No one here yet. Tap the button below to add.',noEntry:'No entries yet',bal:'Bal.',lastNone:'No entries',dueToday:'Payment date reached:',customersCount:'Customers',localMode:'Data will be saved on this mobile only (cloud not set).',cloudMode:'☁ Cloud is on - login from any mobile.',newAcct:'No account with this number. Create a new account?',wrongPin:'Wrong PIN',enterAmt:'Enter amount',bizName:'Business name',rename:'Rename',delBiz:'Move this business to Recycle Bin?',delParty:'Move this account to Recycle Bin?',delEntry:'Move this entry to Recycle Bin?',saved:'Saved',deleted:'Deleted',back:'← Back',bin:'Recycle Bin',binNote:'Deleted items stay here. Tap Restore to bring them back.',emptyBin:'Empty Recycle Bin (delete forever)',restore2:'Restore',delForever:'Delete forever',binEmptyMsg:'Recycle Bin is empty',confirmForever:'Delete forever? This cannot be undone.',movedBin:'Moved to Recycle Bin',restored:'Restored',bizW:'Business',partyW:'Account',entryW:'Entry',wait:'Please wait...',sheetsTab:'📊 Sheets',addsheets:'ADD SHEET',noSheet:'No sheet yet. Tap ADD SHEET below.',ksToday:'Today',ksMonth:'This month',ksTip:'Tap any box and type the amount. Each line has its number (#) and one date. Tap a column name to rename/move it, tap a date to change it or delete the line. Slide left-right and up-down.',newLineK:'＋ New Line',colsBtn:'⚙ Columns',sheetName:'Sheet name',colCount:'How many columns? (1-60)',colNote:'The first 25 columns come with names already, you can change them later.',newSheet:'New Sheet',editSheet:'Sheet',colName:'Column name',moveL:'◀ Move back',moveR:'Move ahead ▶',colDel:'Remove column',addCol:'Add new column',editCol:'Column',lineDate:'Line date',delLine:'Delete line',lines:'lines',sheetW:'Sheet',lineW:'Sheet line',delSheet:'Move this sheet to Recycle Bin?',delCol:'Remove this column? Its amounts will no longer be counted.',shGave:'Diye',shGot:'Aaye',balance2:'Balance',okBtn:'OK',pickDT:'Date & Time',shDate:'Date',shItem:'Item / Details',newLine:'＋ New Line',newHint:'+ write new item…',shTip:'Tap any box and type. Long-press a row (or tap its balance) to open full entry / delete.',sayHint:'Say e.g. "Aata 500 gave"'},
- ur: {loginSub:'موبائل نمبر اور پن سے لاگ ان کریں',mobile:'موبائل نمبر',pin:'پن (4 سے 6 ہندسے)',login:'لاگ ان',cloudSetup:'کلاؤڈ سیٹ اپ',selectBiz:'کاروبار منتخب کریں',addBiz:'نیا کاروبار',customers:'گاہک',suppliers:'سپلائر',banks:'بینک',all:'سب',willGive:'آپ نے دینے ہیں',willGet:'آپ نے لینے ہیں',youllGive:'دینے ہیں',youllGet:'لینے ہیں',settled:'حساب برابر',viewSettings:'سیٹنگز کے لیے یہاں دبائیں',report:'رپورٹ',setDate:'تاریخ',reminder:'یاد دہانی',call:'کال',entries:'اندراجات',colGave:'آپ نے دیے',colGot:'آپ کے پاس آئے',gaveBtn:'آپ نے دیے',gotBtn:'آپ کے پاس آئے',voiceNote:'وائس نوٹ لگائیں',recording:'ریکارڈنگ... روکنے کے لیے دبائیں',voiceSaved:'وائس نوٹ',details:'تفصیل لکھیں...',billNo:'بل نمبر',save:'محفوظ کریں',delete:'حذف',cancel:'منسوخ',remove:'ہٹائیں',settings:'سیٹنگز',language:'زبان',langNote:'بٹن، لکھائی اور بول کر لکھنا اسی زبان میں ہوگا۔',account:'اکاؤنٹ',logout:'لاگ آؤٹ',connect:'کنیکٹ',cloudOff:'کلاؤڈ بند',sqlNote:'supabase.com پر مفت پروجیکٹ بنائیں، SQL Editor میں یہ ایک دفعہ چلائیں، پھر Project Settings → API سے URL اور anon key یہاں ڈالیں:',backup:'بیک اپ',download:'ڈاؤن لوڈ',restore:'واپس لگائیں',homeTip:'موبائل: Chrome میں کھولیں ← ⋮ مینو ← "Add to Home screen"۔',name:'نام',phone:'فون (واٹس ایپ کے لیے)',type:'قسم',customer1:'گاہک',supplier1:'سپلائر',bank1:'بینک',addcustomer:'گاہک شامل کریں',addsupplier:'سپلائر شامل کریں',addbank:'بینک شامل کریں',addParty:'شامل کریں',editParty:'تبدیل کریں',search:'تلاش',dueNote:'اس تاریخ پر یاد دہانی آئے گی۔',noParty:'ابھی کوئی نہیں۔ نیچے والا بٹن دبائیں۔',noEntry:'ابھی کوئی اندراج نہیں',bal:'بیلنس',lastNone:'کوئی اندراج نہیں',dueToday:'وصولی کی تاریخ آ گئی:',customersCount:'کھاتے',localMode:'ڈیٹا صرف اسی موبائل میں محفوظ ہوگا (کلاؤڈ سیٹ نہیں)۔',cloudMode:'☁ کلاؤڈ آن ہے - کسی بھی موبائل سے لاگ ان کریں۔',newAcct:'اس نمبر کا اکاؤنٹ نہیں۔ نیا اکاؤنٹ بنائیں؟',wrongPin:'غلط پن',enterAmt:'رقم لکھیں',bizName:'کاروبار کا نام',rename:'نام بدلیں',delBiz:'یہ کاروبار ری سائیکل بن میں بھیجیں؟',delParty:'یہ کھاتہ ری سائیکل بن میں بھیجیں؟',delEntry:'یہ اندراج ری سائیکل بن میں بھیجیں؟',saved:'محفوظ ہو گیا',deleted:'حذف ہو گیا',back:'→ واپس',bin:'ری سائیکل بن',binNote:'حذف کی گئی چیزیں یہاں رہتی ہیں۔ واپس لانے کے لیے بحال کریں دبائیں۔',emptyBin:'ری سائیکل بن خالی کریں (ہمیشہ کے لیے حذف)',restore2:'بحال کریں',delForever:'ہمیشہ کے لیے حذف',binEmptyMsg:'ری سائیکل بن خالی ہے',confirmForever:'ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں آئے گا۔',movedBin:'ری سائیکل بن میں چلا گیا',restored:'بحال ہو گیا',bizW:'کاروبار',partyW:'کھاتہ',entryW:'اندراج',wait:'انتظار کریں...',sheetsTab:'📊 شیٹس',addsheets:'شیٹ بنائیں',noSheet:'ابھی کوئی شیٹ نہیں۔ نیچے شیٹ بنائیں دبائیں۔',ksToday:'آج',ksMonth:'اس مہینے',ksTip:'کسی بھی خانے پر ٹیپ کر کے رقم لکھیں۔ ہر لائن کا اپنا نمبر (#) اور ایک تاریخ ہے۔ کالم کے نام پر ٹیپ کر کے نام بدلیں یا آگے پیچھے کریں، تاریخ پر ٹیپ کر کے بدلیں یا لائن حذف کریں۔ دائیں بائیں اور اوپر نیچے کھسکائیں۔',newLineK:'＋ نئی لائن',colsBtn:'⚙ کالم',sheetName:'شیٹ کا نام',colCount:'کتنے کالم؟ (1 سے 60)',colNote:'پہلے 25 کالموں کے نام خود آ جائیں گے، بعد میں بدل سکتے ہیں۔',newSheet:'نئی شیٹ',editSheet:'شیٹ',colName:'کالم کا نام',moveL:'◀ پیچھے',moveR:'آگے ▶',colDel:'کالم ہٹائیں',addCol:'نیا کالم',editCol:'کالم',lineDate:'لائن کی تاریخ',delLine:'لائن حذف کریں',lines:'لائنیں',sheetW:'شیٹ',lineW:'شیٹ لائن',delSheet:'یہ شیٹ ری سائیکل بن میں بھیجیں؟',delCol:'یہ کالم ہٹائیں؟ اس کی رقمیں ٹوٹل میں نہیں آئیں گی۔',shGave:'دیے',shGot:'آئے',balance2:'بیلنس',okBtn:'ٹھیک ہے',pickDT:'تاریخ اور وقت',shDate:'تاریخ',shItem:'آئٹم / تفصیل',newLine:'＋ نئی لائن',newHint:'+ نیا آئٹم لکھیں…',shTip:'کسی بھی خانے پر ٹیپ کر کے لکھیں۔ پوری انٹری یا حذف کے لیے لائن کو دبا کر رکھیں (یا بیلنس پر ٹیپ کریں)۔',sayHint:'بولیں، جیسے "آٹا پانچ سو دیے"'}
+ ur: {loginSub:'موبائل نمبر اور پن سے لاگ ان کریں',mobile:'موبائل نمبر',pin:'پن (4 سے 6 ہندسے)',login:'لاگ ان',cloudSetup:'کلاؤڈ سیٹ اپ',selectBiz:'کاروبار منتخب کریں',addBiz:'نیا کاروبار',customers:'گاہک',suppliers:'سپلائر',banks:'بینک',all:'سب',willGive:'آپ نے دینے ہیں',willGet:'آپ نے لینے ہیں',youllGive:'دینے ہیں',youllGet:'لینے ہیں',settled:'حساب برابر',viewSettings:'سیٹنگز کے لیے یہاں دبائیں',report:'رپورٹ',setDate:'تاریخ',reminder:'یاد دہانی',call:'کال',entries:'اندراجات',colGave:'آپ نے دیے',colGot:'آپ کے پاس آئے',gaveBtn:'آپ نے دیے',gotBtn:'آپ کے پاس آئے',voiceNote:'وائس نوٹ لگائیں',recording:'ریکارڈنگ... روکنے کے لیے دبائیں',voiceSaved:'وائس نوٹ',details:'تفصیل لکھیں...',billNo:'بل نمبر',save:'محفوظ کریں',delete:'حذف',cancel:'منسوخ',remove:'ہٹائیں',settings:'سیٹنگز',language:'زبان',langNote:'بٹن، لکھائی اور بول کر لکھنا اسی زبان میں ہوگا۔',account:'اکاؤنٹ',logout:'لاگ آؤٹ',connect:'کنیکٹ',cloudOff:'کلاؤڈ بند',sqlNote:'supabase.com پر مفت پروجیکٹ بنائیں، SQL Editor میں یہ ایک دفعہ چلائیں، پھر Project Settings → API سے URL اور anon key یہاں ڈالیں:',backup:'بیک اپ',download:'ڈاؤن لوڈ',restore:'واپس لگائیں',homeTip:'موبائل: Chrome میں کھولیں ← ⋮ مینو ← "Add to Home screen"۔',name:'نام',phone:'فون (واٹس ایپ کے لیے)',type:'قسم',customer1:'گاہک',supplier1:'سپلائر',bank1:'بینک',addcustomer:'گاہک شامل کریں',addsupplier:'سپلائر شامل کریں',addbank:'بینک شامل کریں',addParty:'شامل کریں',editParty:'تبدیل کریں',search:'تلاش',dueNote:'اس تاریخ پر یاد دہانی آئے گی۔',noParty:'ابھی کوئی نہیں۔ نیچے والا بٹن دبائیں۔',noEntry:'ابھی کوئی اندراج نہیں',bal:'بیلنس',lastNone:'کوئی اندراج نہیں',dueToday:'وصولی کی تاریخ آ گئی:',customersCount:'کھاتے',localMode:'ڈیٹا صرف اسی موبائل میں محفوظ ہوگا (کلاؤڈ سیٹ نہیں)۔',cloudMode:'☁ کلاؤڈ آن ہے - کسی بھی موبائل سے لاگ ان کریں۔',newAcct:'اس نمبر کا اکاؤنٹ نہیں۔ نیا اکاؤنٹ بنائیں؟',wrongPin:'غلط پن',enterAmt:'رقم لکھیں',bizName:'کاروبار کا نام',rename:'نام بدلیں',delBiz:'یہ کاروبار ری سائیکل بن میں بھیجیں؟',delParty:'یہ کھاتہ ری سائیکل بن میں بھیجیں؟',delEntry:'یہ اندراج ری سائیکل بن میں بھیجیں؟',saved:'محفوظ ہو گیا',deleted:'حذف ہو گیا',back:'→ واپس',bin:'ری سائیکل بن',binNote:'حذف کی گئی چیزیں یہاں رہتی ہیں۔ واپس لانے کے لیے بحال کریں دبائیں۔',emptyBin:'ری سائیکل بن خالی کریں (ہمیشہ کے لیے حذف)',restore2:'بحال کریں',delForever:'ہمیشہ کے لیے حذف',binEmptyMsg:'ری سائیکل بن خالی ہے',confirmForever:'ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں آئے گا۔',movedBin:'ری سائیکل بن میں چلا گیا',restored:'بحال ہو گیا',bizW:'کاروبار',partyW:'کھاتہ',entryW:'اندراج',wait:'انتظار کریں...',sheetsTab:'📊 شیٹس',addsheets:'شیٹ بنائیں',noSheet:'ابھی کوئی شیٹ نہیں۔ نیچے شیٹ بنائیں دبائیں۔',ksToday:'آج',ksMonth:'اس مہینے',ksTip:'کسی بھی خانے پر ٹیپ کر کے رقم لکھیں۔ ہر لائن کا اپنا نمبر (#) اور ایک تاریخ ہے۔ کالم کے نام پر ٹیپ کر کے نام بدلیں یا آگے پیچھے کریں، تاریخ پر ٹیپ کر کے بدلیں یا لائن حذف کریں۔ دائیں بائیں اور اوپر نیچے کھسکائیں۔',newLineK:'＋ نئی لائن',colsBtn:'⚙ کالم',sheetName:'شیٹ کا نام',colCount:'کتنے کالم؟ (1 سے 60)',colNote:'پہلے 25 کالموں کے نام خود آ جائیں گے، بعد میں بدل سکتے ہیں۔',newSheet:'نئی شیٹ',editSheet:'شیٹ',colName:'کالم کا نام',moveL:'◀ پیچھے',moveR:'آگے ▶',colDel:'کالم ہٹائیں',addCol:'نیا کالم',editCol:'کالم',lineDate:'لائن کی تاریخ',delLine:'لائن حذف کریں',lines:'لائنیں',sheetW:'شیٹ',lineW:'شیٹ لائن',delSheet:'یہ شیٹ ری سائیکل بن میں بھیجیں؟',delCol:'یہ کالم ہٹائیں؟ اس کی رقمیں ٹوٹل میں نہیں آئیں گی۔',shGave:'دیے',shGot:'آئے',balance2:'بیلنس',okBtn:'ٹھیک ہے',pickDT:'تاریخ اور وقت',shDate:'تاریخ',shItem:'آئٹم / تفصیل',newLine:'＋ نئی لائن',newHint:'+ نیا آئٹم لکھیں…',shTip:'کسی بھی خانے پر ٹیپ کر کے لکھیں۔ پوری انٹری یا حذف کے لیے لائن کو دبا کر رکھیں (یا بیلنس پر ٹیپ کریں)۔',sayHint:'بولیں، جیسے "آٹا پانچ سو دیے"'},
+ ru: {"loginSub": "Mobile number aur PIN se login karein", "mobile": "Mobile Number", "pin": "PIN (4-6 hindse)", "login": "LOGIN", "cloudSetup": "Cloud Setup", "selectBiz": "Karobar chunein", "addBiz": "Naya Karobar", "customers": "Gahak", "suppliers": "Supplier", "banks": "Bank", "all": "Sab", "willGive": "Aap ne dene hain", "willGet": "Aap ne lene hain", "youllGive": "Dene hain", "youllGet": "Lene hain", "settled": "Hisaab barabar", "viewSettings": "Settings ke liye yahan dabayein", "report": "Report", "setDate": "Tareekh", "reminder": "Yaad dihani", "call": "Call", "entries": "Entries", "colGave": "Aap ne diye", "colGot": "Aap ke paas aaye", "gaveBtn": "AAP NE DIYE", "gotBtn": "AAP KE PAAS AAYE", "voiceNote": "Voice note lagayein", "recording": "Recording... rokne ke liye dabayein", "voiceSaved": "Voice note", "details": "Tafseel likhein...", "billNo": "Bill number", "save": "SAVE", "delete": "HAZF", "cancel": "Mansookh", "remove": "Hatayein", "settings": "Settings", "language": "Zaban", "langNote": "Button, likhai aur bol kar likhna isi zaban mein hoga.", "account": "Account", "logout": "Logout", "connect": "Connect", "cloudOff": "Cloud band", "sqlNote": "supabase.com par free project banayein, SQL Editor mein ye ek dafa chalayein, phir URL aur anon key yahan daalein:", "backup": "Backup", "download": "Download", "restore": "Wapas lagayein", "homeTip": "Mobile: Chrome mein kholein → ⋮ menu → \"Add to Home screen\".", "name": "Naam", "phone": "Phone (WhatsApp ke liye)", "type": "Qisam", "customer1": "Gahak", "supplier1": "Supplier", "bank1": "Bank", "addcustomer": "GAHAK SHAMIL KAREIN", "addsupplier": "SUPPLIER SHAMIL KAREIN", "addbank": "BANK SHAMIL KAREIN", "addParty": "Shamil karein", "editParty": "Tabdeel karein", "search": "Talash", "dueNote": "Is tareekh par yaad dihani aayegi.", "noParty": "Abhi koi nahi. Neeche wala button dabayein.", "noEntry": "Abhi koi entry nahi", "bal": "Balance", "lastNone": "Koi entry nahi", "dueToday": "Wasooli ki tareekh aa gayi:", "customersCount": "Khate", "localMode": "Data sirf isi mobile mein mehfooz hoga.", "cloudMode": "☁ Cloud on hai - kisi bhi mobile se login karein.", "newAcct": "Is number ka account nahi. Naya banayein?", "wrongPin": "Ghalat PIN", "enterAmt": "Raqam likhein", "bizName": "Karobar ka naam", "rename": "Naam badlein", "delBiz": "Ye karobar Recycle Bin mein bhejein?", "delParty": "Ye khata Recycle Bin mein bhejein?", "delEntry": "Ye entry Recycle Bin mein bhejein?", "saved": "Mehfooz ho gaya", "deleted": "Hazf ho gaya", "back": "← Wapas", "bin": "Recycle Bin", "binNote": "Hazf ki gayi cheezein yahan rehti hain. Wapas laane ke liye Bahaal karein dabayein.", "emptyBin": "Recycle Bin khaali karein (hamesha ke liye hazf)", "restore2": "Bahaal karein", "delForever": "Hamesha ke liye hazf", "binEmptyMsg": "Recycle Bin khaali hai", "confirmForever": "Hamesha ke liye hazf karein? Ye wapas nahi aayega.", "movedBin": "Recycle Bin mein chala gaya", "restored": "Bahaal ho gaya", "bizW": "Karobar", "partyW": "Khata", "entryW": "Entry", "wait": "Intezar karein...", "sheetsTab": "📊 Sheets", "addsheets": "SHEET BANAYEIN", "noSheet": "Abhi koi sheet nahi. Neeche SHEET BANAYEIN dabayein.", "ksToday": "Aaj", "ksMonth": "Is mahine", "ksTip": "Kisi bhi khane par tap kar ke raqam likhein. Column ke naam par tap kar ke naam badlein ya aage peeche karein, tareekh par tap kar ke badlein ya line hazf karein.", "newLineK": "＋ Nayi Line", "colsBtn": "⚙ Column", "sheetName": "Sheet ka naam", "colCount": "Kitne column? (1-60)", "colNote": "Pehle 25 column ke naam khud aa jayenge, baad mein badal sakte hain.", "newSheet": "Nayi Sheet", "editSheet": "Sheet", "colName": "Column ka naam", "moveL": "◀ Peeche", "moveR": "Aage ▶", "colDel": "Column hatayein", "addCol": "Naya column", "editCol": "Column", "lineDate": "Line ki tareekh", "delLine": "Line hazf karein", "lines": "lines", "sheetW": "Sheet", "lineW": "Sheet line", "delSheet": "Ye sheet Recycle Bin mein bhejein?", "delCol": "Ye column hatayein? Is ki raqam total mein nahi aayegi.", "shGave": "Diye", "shGot": "Aaye", "balance2": "Balance", "okBtn": "OK", "pickDT": "Tareekh aur waqt", "shDate": "Tareekh", "shItem": "Item / Tafseel", "newLine": "＋ Nayi Line", "newHint": "+ naya item likhein…", "shTip": "Kisi bhi khane par tap kar ke likhein. Poori entry ya hazf ke liye line ko daba kar rakhein.", "sayHint": "Bolein, jaise \"Aata 500 diye\""},
+ ps: {"loginSub": "د موبایل نمبر او پن سره ننوځئ", "mobile": "موبایل نمبر", "pin": "پن (۴ تر ۶ عددونه)", "login": "ننوتل", "cloudSetup": "کلاوډ تنظیم", "selectBiz": "کاروبار وټاکئ", "addBiz": "نوی کاروبار", "customers": "پېرودونکي", "suppliers": "سپلایر", "banks": "بانکونه", "all": "ټول", "willGive": "تاسو به ورکوئ", "willGet": "تاسو به اخلئ", "youllGive": "ورکول دي", "youllGet": "اخیستل دي", "settled": "حساب برابر", "viewSettings": "د تنظیماتو لپاره دلته کېکاږئ", "report": "راپور", "setDate": "نېټه", "reminder": "یادونه", "call": "زنګ", "entries": "ثبتونه", "colGave": "تاسو ورکړل", "colGot": "تاسو ته راغلل", "gaveBtn": "تاسو ورکړل", "gotBtn": "تاسو ته راغلل", "voiceNote": "غږیز یادښت", "recording": "ثبتېږي... د درولو لپاره کېکاږئ", "voiceSaved": "غږیز یادښت", "details": "تفصیل ولیکئ...", "billNo": "بل نمبر", "save": "خوندي کړئ", "delete": "ړنګول", "cancel": "لغوه", "remove": "لرې کړئ", "settings": "تنظیمات", "language": "ژبه", "langNote": "تڼۍ او لیکنه به په همدې ژبه وي.", "account": "حساب", "logout": "وتل", "connect": "وصل", "cloudOff": "کلاوډ بند", "sqlNote": "په supabase.com وړیا پروژه جوړه کړئ، بیا URL او کیلي دلته ولیکئ:", "backup": "بیک اپ", "download": "ډاونلوډ", "restore": "بېرته لګول", "homeTip": "موبایل: په Chrome کې پرانیزئ ← ⋮ ← \"Add to Home screen\".", "name": "نوم", "phone": "فون (واټس اپ لپاره)", "type": "ډول", "customer1": "پېرودونکی", "supplier1": "سپلایر", "bank1": "بانک", "addcustomer": "پېرودونکی ورزیات کړئ", "addsupplier": "سپلایر ورزیات کړئ", "addbank": "بانک ورزیات کړئ", "addParty": "ورزیات کړئ", "editParty": "بدلول", "search": "لټون", "dueNote": "په دې نېټه به یادونه راشي.", "noParty": "تر اوسه هېڅ نشته. لاندې تڼۍ کېکاږئ.", "noEntry": "تر اوسه هېڅ ثبت نشته", "bal": "بیلانس", "lastNone": "هېڅ ثبت نشته", "dueToday": "د وصولۍ نېټه راغله:", "customersCount": "کھاتې", "localMode": "معلومات به یوازې په همدې موبایل کې وي.", "cloudMode": "☁ کلاوډ روښانه دی.", "newAcct": "د دې نمبر حساب نشته. نوی جوړ کړو؟", "wrongPin": "غلط پن", "enterAmt": "رقم ولیکئ", "bizName": "د کاروبار نوم", "rename": "نوم بدلول", "delBiz": "دا کاروبار ریسایکل بن ته ولېږئ؟", "delParty": "دا حساب ریسایکل بن ته ولېږئ؟", "delEntry": "دا ثبت ریسایکل بن ته ولېږئ؟", "saved": "خوندي شو", "deleted": "ړنګ شو", "back": "→ شاته", "bin": "ریسایکل بن", "binNote": "ړنګ شوي توکي دلته پاتې کېږي. د بېرته راوستلو لپاره بحال کړئ کېکاږئ.", "emptyBin": "ریسایکل بن خالي کړئ (د تل لپاره)", "restore2": "بحال کړئ", "delForever": "د تل لپاره ړنګول", "binEmptyMsg": "ریسایکل بن خالي دی", "confirmForever": "د تل لپاره ړنګ کړو؟ بېرته نه راځي.", "movedBin": "ریسایکل بن ته لاړ", "restored": "بحال شو", "bizW": "کاروبار", "partyW": "حساب", "entryW": "ثبت", "wait": "انتظار وکړئ...", "sheetsTab": "📊 شیټونه", "addsheets": "شیټ جوړ کړئ", "noSheet": "تر اوسه شیټ نشته. لاندې شیټ جوړ کړئ کېکاږئ.", "ksToday": "نن", "ksMonth": "دا میاشت", "ksTip": "په هر خانه کېکاږئ او رقم ولیکئ. د کالم په نوم کېکاږئ چې نوم یې بدل کړئ، په نېټه کېکاږئ چې بدله یې کړئ یا کرښه ړنګه کړئ.", "newLineK": "＋ نوې کرښه", "colsBtn": "⚙ کالمونه", "sheetName": "د شیټ نوم", "colCount": "څو کالمونه؟ (۱ تر ۶۰)", "colNote": "د لومړیو ۲۵ کالمونو نومونه به پخپله راشي.", "newSheet": "نوی شیټ", "editSheet": "شیټ", "colName": "د کالم نوم", "moveL": "◀ شاته", "moveR": "مخکې ▶", "colDel": "کالم لرې کړئ", "addCol": "نوی کالم", "editCol": "کالم", "lineDate": "د کرښې نېټه", "delLine": "کرښه ړنګه کړئ", "lines": "کرښې", "sheetW": "شیټ", "lineW": "د شیټ کرښه", "delSheet": "دا شیټ ریسایکل بن ته ولېږئ؟", "delCol": "دا کالم لرې کړو؟ رقمونه به یې په ټوټل کې نه راځي.", "shGave": "ورکړل", "shGot": "راغلل", "balance2": "بیلانس", "okBtn": "سمه ده", "pickDT": "نېټه او وخت", "shDate": "نېټه", "shItem": "توکی / تفصیل", "newLine": "＋ نوې کرښه", "newHint": "+ نوی توکی ولیکئ…", "shTip": "په هر خانه کېکاږئ او ولیکئ. د بشپړ ثبت یا ړنګولو لپاره کرښه ټینګه کېکاږئ.", "sayHint": "ووایاست، لکه \"اوړه پنځه سوه ورکړل\""}
 };
-let LANG = lsGet('mk2_lang') || 'ur';
+let LANG = lsGet('k3_lang') || lsGet('mk2_lang') || 'ur';
 const t = k => (TX[LANG] && TX[LANG][k]) || TX.en[k] || k;
 function applyLang() {
-  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ur' ? 'rtl' : 'ltr';
+  document.documentElement.lang = LANG; document.documentElement.dir = (LANG === 'ur' || LANG === 'ps') ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   $('pSearch').placeholder = t('search'); $('eSearch').placeholder = t('search');
   $('enDet').placeholder = t('details'); $('enBill').placeholder = t('billNo');
@@ -576,7 +580,7 @@ async function pullCloud() {
 
 /* ===== login ===== */
 function renderLogin() { $('lgMode').textContent = cloudCfg() ? t('cloudMode') : t('localMode'); }
-$('lgLang').onclick = () => { LANG = LANG === 'ur' ? 'en' : 'ur'; lsSet('mk2_lang', LANG); applyLang(); renderLogin(); };
+$('lgLang').onclick = () => { LANG = (LANG === 'ur' || LANG === 'ps') ? 'en' : 'ur'; lsSet('mk2_lang', LANG); applyLang(); renderLogin(); };
 
 $('lgPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lgBtn').click(); });
 /* ===== license (key) ===== */
@@ -607,14 +611,14 @@ function licInfo() {
   return {...L, days: p.days, exp, left};
 }
 function licOk() { const i = licInfo(); return i && i.left > 0 ? i : null; }
-const EXP_MSG = () => LANG === 'ur' ? 'آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں' : 'Your time has ended, enter a new key';
+const EXP_MSG = () => (LANG === 'ur' || LANG === 'ps') ? 'آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں' : 'Your time has ended, enter a new key';
 function showLock(msg, phone) {
   location.replace('index.html'); return;
   ACC = null; $('lgMsg').style.display = msg ? '' : 'none'; $('lgMsg').textContent = msg || '';
   if (phone) $('lgPhone').value = '0' + phone; $('lgPin').value = ''; go('login');
 }
 $('lgBtn').onclick = async () => {
-  const ur = LANG === 'ur', ph = normPhone($('lgPhone').value);
+  const ur = (LANG === 'ur' || LANG === 'ps'), ph = normPhone($('lgPhone').value);
   if (ph.length < 7) { toast(t('mobile') + '?', true); return; }
   const p = parseKey(ph, $('lgPin').value);
   if (!p) { toast(ur ? 'غلط کی، یا یہ کی اس نمبر کی نہیں' : 'Wrong key, or key is not for this number', true); return; }
@@ -644,7 +648,7 @@ async function openAccount(ph) { ACC = ph; S = (await IDB.get('state:' + ACC)) |
 async function afterLogin() {
   const wantSheet = location.hash === '#sheet';
   S.sheets = S.sheets || []; S.srows = S.srows || [];
-  if (!BZ().length) await put('businesses', {id: uid(), name: LANG === 'ur' ? 'میرا کاروبار' : 'My Business'});
+  if (!BZ().length) await put('businesses', {id: uid(), name: (LANG === 'ur' || LANG === 'ps') ? 'میرا کاروبار' : 'My Business'});
   const last = lsGet('mk2_biz_' + ACC);
   if (!(last && alive(biz(last))) && wantSheet) { lsSet('mk2_biz_' + ACC, BZ()[0].id); }
   const last2 = lsGet('mk2_biz_' + ACC);
@@ -693,7 +697,7 @@ const biz = id => S.businesses.find(b => b.id === id);
 
 /* ===== businesses ===== */
 function renderBiz() {
-  { const i = licInfo(); $('daysLeft').textContent = i ? (LANG === 'ur' ? 'باقی ' + i.left + ' دن' : i.left + ' days left') : ''; }
+  { const i = licInfo(); $('daysLeft').textContent = i ? ((LANG === 'ur' || LANG === 'ps') ? 'باقی ' + i.left + ' دن' : i.left + ' days left') : ''; }
   tick();
   $('bizList').innerHTML = BZ().map(b => {
     const n = CT().filter(c => c.bizId === b.id).length;
@@ -714,7 +718,7 @@ $('mbDel').onclick = async () => {
   await put('businesses', {...biz(menuBiz), deletedAt: new Date().toISOString()});
   if (BIZ === menuBiz) { BIZ = null; lsDel('mk2_biz_' + ACC); }
   $('mBiz').classList.remove('on');
-  if (!BZ().length) await put('businesses', {id: uid(), name: LANG === 'ur' ? 'میرا کاروبار' : 'My Business'});
+  if (!BZ().length) await put('businesses', {id: uid(), name: (LANG === 'ur' || LANG === 'ps') ? 'میرا کاروبار' : 'My Business'});
   toast(t('movedBin')); renderBiz();
 };
 $('bizAdd').onclick = async () => { const n = prompt(t('bizName')); if (n && n.trim()) { const b = {id: uid(), name: n.trim()}; await put('businesses', b); BIZ = b.id; lsSet('mk2_biz_' + ACC, BIZ); go('party'); } };
@@ -917,7 +921,7 @@ $('sMic').onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast('Chrome mein chalayein (speech)', true); return; }
   if (sSR) { sSR.stop(); return; }
-  sSR = new SR(); sSR.lang = LANG === 'ur' ? 'ur-PK' : 'en-US'; sSR.interimResults = false;
+  sSR = new SR(); sSR.lang = (LANG === 'ur' || LANG === 'ps') ? 'ur-PK' : 'en-US'; sSR.interimResults = false;
   $('sMic').classList.add('on'); toast(t('sayHint'));
   sSR.onresult = async e => {
     const said = e.results[0][0].transcript, p = parseSay(said);
@@ -946,7 +950,7 @@ $('aCall').onclick = () => { const c = contact(OPEN); if (!c.phone) { openPartyF
 $('aWa').onclick = () => {
   const c = contact(OPEN), v = bal(c.id), b = biz(c.bizId), amt = 'Rs ' + fmt(R(v));
   let m;
-  if (LANG === 'ur') m = v > 0 ? `السلام علیکم ${c.name}،\nآپ کے کھاتے میں ${amt} باقی ہیں۔${c.dueDate ? '\nادائیگی کی تاریخ: ' + niceDate(c.dueDate) : ''}\nمہربانی فرما کر ادا کر دیں۔\n- ${b.name}` : v < 0 ? `السلام علیکم ${c.name}،\nہمارے حساب سے آپ کے ${amt} ہماری طرف باقی ہیں۔\n- ${b.name}` : `السلام علیکم ${c.name}،\nآپ کا حساب برابر ہے۔ شکریہ!\n- ${b.name}`;
+  if ((LANG === 'ur' || LANG === 'ps')) m = v > 0 ? `السلام علیکم ${c.name}،\nآپ کے کھاتے میں ${amt} باقی ہیں۔${c.dueDate ? '\nادائیگی کی تاریخ: ' + niceDate(c.dueDate) : ''}\nمہربانی فرما کر ادا کر دیں۔\n- ${b.name}` : v < 0 ? `السلام علیکم ${c.name}،\nہمارے حساب سے آپ کے ${amt} ہماری طرف باقی ہیں۔\n- ${b.name}` : `السلام علیکم ${c.name}،\nآپ کا حساب برابر ہے۔ شکریہ!\n- ${b.name}`;
   else m = v > 0 ? `Assalam o Alaikum ${c.name},\nYour balance of ${amt} is due.${c.dueDate ? '\nDue date: ' + niceDate(c.dueDate) : ''}\nKindly pay at your earliest.\n- ${b.name}` : v < 0 ? `Assalam o Alaikum ${c.name},\nAs per our record, ${amt} is payable to you.\n- ${b.name}` : `Assalam o Alaikum ${c.name},\nYour account is settled. Thank you!\n- ${b.name}`;
   const ph = waPhone(c.phone);
   const web = (ph ? 'https://wa.me/' + ph : 'https://wa.me/') + '?text=' + encodeURIComponent(m);
@@ -965,7 +969,7 @@ function statementHTML(c) {
     const bg = i % 2 ? '#f8fdff' : '#fff';
     return `<tr style="background:${bg}"><td style="${td};white-space:nowrap">${shDate(e.ts.slice(0, 10))}</td><td style="${td}">${esc(e.details || '')}</td><td style="${td};text-align:right;color:#dc2626;font-weight:bold">${e.type === 'gave' ? fmt(e.amount) : ''}</td><td style="${td};text-align:right;color:#16a34a;font-weight:bold">${e.type === 'got' ? fmt(e.amount) : ''}</td><td style="${td};text-align:right;color:${run > 0 ? '#dc2626' : run < 0 ? '#16a34a' : '#111'}">${run > 0 ? '-' : ''}${fmt(R(run))}</td></tr>`; }).join('');
   const now = new Date(), v = bal(c.id), th = 'background:#0ea5e9;color:#fff;border:2px solid #0284c7;padding:8px 6px';
-  return `<div dir="${LANG === 'ur' ? 'rtl' : 'ltr'}"><div style="background:linear-gradient(120deg,#be185d,#ec4899,#f472b6);border-bottom:5px solid #facc15;color:#fff;padding:16px;border-radius:10px"><div style="font-size:22px;font-weight:bold">${esc(b.name)}</div><div style="font-size:16px">${esc(c.name)}${c.phone ? ' • ' + esc(c.phone) : ''}</div><div style="font-size:12px">${niceTs(dStr(now) + 'T' + tStr(now))}</div></div>
+  return `<div dir="${(LANG === 'ur' || LANG === 'ps') ? 'rtl' : 'ltr'}"><div style="background:linear-gradient(120deg,#be185d,#ec4899,#f472b6);border-bottom:5px solid #facc15;color:#fff;padding:16px;border-radius:10px"><div style="font-size:22px;font-weight:bold">${esc(b.name)}</div><div style="font-size:16px">${esc(c.name)}${c.phone ? ' • ' + esc(c.phone) : ''}</div><div style="font-size:12px">${niceTs(dStr(now) + 'T' + tStr(now))}</div></div>
   <div style="margin:14px 0;font-size:18px">${t('balance2')}: <b style="color:${v > 0 ? '#dc2626' : v < 0 ? '#16a34a' : '#111'}">${v > 0 ? '-' : ''}Rs ${fmt(R(v))}</b></div>
   <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="${th};text-align:left">${t('shDate')}</th><th style="${th};text-align:left">${t('shItem')}</th><th style="${th};text-align:right">${t('shGave')}</th><th style="${th};text-align:right">${t('shGot')}</th><th style="${th};text-align:right">${t('bal')}</th></tr></thead>
   <tbody>${rows || `<tr><td colspan="5" style="${td}">-</td></tr>`}</tbody>
@@ -1067,7 +1071,7 @@ function renderExpr() {
   $('enPrev').textContent = /[+−×÷%]/.test(expr) && isFinite(v) ? '= ' + fmt(v) : '';
   $('enMem').style.display = memory ? '' : 'none'; $('enMem').textContent = 'M ' + fmt(memory);
   const c = contact(OPEN), a = isFinite(v) ? fmt(v) : '0';
-  $('enTitle').textContent = LANG === 'ur' ? `${c.name} ${EN.type === 'got' ? 'سے' : 'کو'} Rs ${a} ${EN.type === 'got' ? 'آئے' : 'دیے'}` : (EN.type === 'got' ? `${c.name} se Rs ${a} aaye` : `Aap ne ${c.name} ko Rs ${a} diye`);
+  $('enTitle').textContent = (LANG === 'ur' || LANG === 'ps') ? `${c.name} ${EN.type === 'got' ? 'سے' : 'کو'} Rs ${a} ${EN.type === 'got' ? 'آئے' : 'دیے'}` : (EN.type === 'got' ? `${c.name} se Rs ${a} aaye` : `Aap ne ${c.name} ko Rs ${a} diye`);
 }
 function key(k) {
   const last = expr.slice(-1);
@@ -1114,7 +1118,7 @@ $('enDetMic').onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast('Chrome mein chalayein (speech)', true); return; }
   if (sr) { sr.stop(); return; }
-  sr = new SR(); sr.lang = LANG === 'ur' ? 'ur-PK' : 'en-US'; sr.interimResults = false; sr.continuous = false;
+  sr = new SR(); sr.lang = (LANG === 'ur' || LANG === 'ps') ? 'ur-PK' : 'en-US'; sr.interimResults = false; sr.continuous = false;
   $('enDetMic').classList.add('on');
   sr.onresult = e => { const txt = e.results[0][0].transcript; $('enDet').value = ($('enDet').value ? $('enDet').value + ' ' : '') + txt; growDet(); };
   sr.onerror = e => toast(e.error === 'not-allowed' ? 'Mic permission' : 'Mic: ' + e.error, true);
@@ -1153,13 +1157,13 @@ function stopAll() { if (sr) try { sr.stop(); } catch (e) {} if (mr) try { mr.st
 /* ===== settings ===== */
 function renderSettings() {
   applyLang();
-  { const i = licInfo(); $('stLic').innerHTML = i ? 'Key: <b dir="ltr">' + i.key + '</b><br>' + (LANG === 'ur' ? 'باقی دن: ' : 'Days left: ') + '<b>' + i.left + '</b> • ' + (LANG === 'ur' ? 'ختم: ' : 'Ends: ') + '<span dir="ltr">' + new Date(i.exp).toLocaleDateString('en-GB') + '</span>' : ''; }
+  { const i = licInfo(); $('stLic').innerHTML = i ? 'Key: <b dir="ltr">' + i.key + '</b><br>' + ((LANG === 'ur' || LANG === 'ps') ? 'باقی دن: ' : 'Days left: ') + '<b>' + i.left + '</b> • ' + ((LANG === 'ur' || LANG === 'ps') ? 'ختم: ' : 'Ends: ') + '<span dir="ltr">' + new Date(i.exp).toLocaleDateString('en-GB') + '</span>' : ''; }
   const c = cloudCfg(); $('cUrl').value = c ? c.url : ''; $('cKey').value = c ? c.key : '';
   $('stAcct').textContent = ACC ? '📱 0' + ACC + (SB ? '  ☁' : '') : '-';
   $('stLogout').style.display = 'none';
 }
 $('stBack').onclick = () => goBack();
-document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; lsSet('mk2_lang', LANG); applyLang(); renderSettings(); });
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; lsSet('mk2_lang', LANG); lsSet('k3_lang', LANG); applyLang(); renderSettings(); });
 $('cSave').onclick = async () => {
   const url = $('cUrl').value.trim(), k = $('cKey').value.trim(); if (!url || !k) return;
   lsSet('mk2_cloud', {url, key: k}); SB = null;
@@ -1193,7 +1197,7 @@ $('bkUp').onchange = async e => {
 /* ===== kharcha sheet ===== */
 const KS_DEFAULT = ['Nashta', 'Roti Naan', 'Doodh', 'Chicken', 'Pizza Burger', 'Fruit', 'Sabzi', 'Oil', 'Aata', 'Eggs', 'Bakery Items', 'Daalein', 'Shampoo Sabun', 'Doctor', 'Medicine', 'School Fees', 'Tuition Fees', 'Committee', 'Jazeera', 'Bills', 'Abrish Cheez', 'Esha Cheez', 'Umair Cheez', 'Petrol', 'Motorcycle Oil & Tuning'];
 const KS_UR = {'Nashta': 'ناشتہ', 'Roti Naan': 'روٹی نان', 'Doodh': 'دودھ', 'Chicken': 'چکن', 'Pizza Burger': 'پیزا برگر', 'Fruit': 'فروٹ', 'Sabzi': 'سبزی', 'Oil': 'آئل', 'Aata': 'آٹا', 'Eggs': 'انڈے', 'Bakery Items': 'بیکری آئٹمز', 'Daalein': 'دالیں', 'Shampoo Sabun': 'شیمپو صابن', 'Doctor': 'ڈاکٹر', 'Medicine': 'دوائی', 'School Fees': 'سکول فیس', 'Tuition Fees': 'ٹیوشن فیس', 'Committee': 'کمیٹی', 'Jazeera': 'جزیرہ', 'Bills': 'بلز', 'Abrish Cheez': 'ابرش چیز', 'Esha Cheez': 'عیشا چیز', 'Umair Cheez': 'عمیر چیز', 'Petrol': 'پیٹرول', 'Motorcycle Oil & Tuning': 'موٹرسائیکل آئل اینڈ ٹیوننگ'};
-const colLabel = c => (LANG === 'ur' && KS_UR[c.name]) ? KS_UR[c.name] : c.name;
+const colLabel = c => ((LANG === 'ur' || LANG === 'ps') && KS_UR[c.name]) ? KS_UR[c.name] : c.name;
 let KSID = null, ksEditing = false;
 const SH = () => (S.sheets || []).filter(x => alive(x) && alive(biz(x.bizId)));
 const sheetById = id => (S.sheets || []).find(x => x.id === id);
@@ -1366,7 +1370,7 @@ function notifyDue() {
 async function shareBackup() {
   const f = new File([JSON.stringify(S)], 'digi-khata-backup-' + dStr(new Date()) + '.json', {type: 'application/json'});
   try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: f.name}); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); toast(LANG === 'ur' ? 'شیئر یہاں نہیں چلا، فائل ڈاؤن لوڈ ہو گئی' : 'Share not available, file downloaded');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); toast((LANG === 'ur' || LANG === 'ps') ? 'شیئر یہاں نہیں چلا، فائل ڈاؤن لوڈ ہو گئی' : 'Share not available, file downloaded');
 }
 $('bkShare').onclick = shareBackup;
 /* ===== start ===== */
@@ -1379,5 +1383,6 @@ $('bkShare').onclick = shareBackup;
   setInterval(() => { if (CUR !== 'login' && !licOk()) go(CUR); }, 600000);
 })();
 </script>
+<script>window.addEventListener('online', () => { if (window.GS && GS.autoPull) GS.autoPull().then(r => { if (r) location.reload(); }).catch(() => {}); });</script>
 </body>
 </html>
