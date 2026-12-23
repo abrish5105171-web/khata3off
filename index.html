@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1e3a8a">
 <title>New Khata Karigar + Digi Offline</title>
@@ -17,13 +17,17 @@ body{margin:0;font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Segoe UI',Ar
 label{display:block;font-size:14px;color:#475569;margin:8px 0 4px}
 input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-family:'Segoe UI',Arial,sans-serif}
 .btn{border:0;border-radius:20px;padding:13px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1e40af,#3b82f6);width:100%;cursor:pointer;font-family:'Segoe UI',Arial,sans-serif;margin-top:14px}
+.btn.sm{padding:9px 12px;font-size:14px;margin-top:8px}
+.btn.gr{background:linear-gradient(90deg,#15803d,#22c55e)}.btn.or{background:linear-gradient(90deg,#ea580c,#fb923c)}.btn.lt{background:#e2e8f0;color:#0f172a}
 .big{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #dc2626;background:#fef9c3;border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;text-align:right;font-family:inherit}
 .big .ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;flex:none}
 .big b{font-size:20px;color:#7f1d1d;display:block;font-family:'Segoe UI',Arial,sans-serif}.big span{font-size:14px;color:#1e3a8a}
 #msg{display:none;background:#fee2e2;color:#b91c1c;border:2px solid #dc2626;border-radius:12px;padding:10px;text-align:center;font-weight:700;margin-bottom:10px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#dc2626;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90%;text-align:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:92%;text-align:center;line-height:1.8}
+#toast.err{background:#dc2626}
 .screen{display:none}.screen.on{display:block}
-.info{font-size:13px;color:#64748b;text-align:center;margin-top:8px}
+.info{font-size:13px;color:#64748b;text-align:center;margin-top:8px;line-height:1.9}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
 </style>
 </head>
 <body>
@@ -33,30 +37,62 @@ input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;wi
   <div id="msg"></div>
   <div class="card">
    <label>موبائل نمبر</label><input id="ph" inputmode="tel" dir="ltr" placeholder="03xx xxxxxxx">
-   <label>لائسنس کی (Key)</label><input id="key" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
-   <button class="btn" id="act">Activate</button>
-   <div class="info">کی لگاتے وقت صرف ایک دفعہ انٹرنیٹ چاہیے، پھر ایپ بغیر انٹرنیٹ کے چلے گی اور سارا ڈیٹا اسی موبائل میں رہے گا</div>
+   <label>پاس ورڈ</label><input id="pw" type="password" dir="ltr" placeholder="••••">
+   <label>لائسنس کی (Key) <span style="font-size:12px">— صرف پہلی دفعہ یا نئی کی پر</span></label><input id="key" dir="ltr" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
+   <button class="btn" id="act">Login</button>
+   <div class="info">پہلی دفعہ: نمبر، نیا پاس ورڈ اور کی ڈالیں۔<br>دوسرے موبائل پر یا دوبارہ: صرف نمبر اور پاس ورڈ۔<br>لاگ ان کے وقت انٹرنیٹ چاہیے۔ اس کے بعد ایپ بغیر انٹرنیٹ کے چلے گی</div>
   </div>
  </section>
  <section class="screen" id="s-home">
-  <button class="big" onclick="location.href='digi.html'"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span>ادھار دیے / لیے کا کھاتہ</span></div></button>
-  <button class="big" onclick="location.href='digi.html#sheet'"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span>روز کا خرچہ</span></div></button>
-  <button class="big" onclick="location.href='karigar.html'"><div class="ic" style="background:linear-gradient(135deg,#1e3a8a,#db2777)">💍</div><div><b>Karigar Khata</b><span>کاریگر کا حساب</span></div></button>
+  <button class="big" onclick="go('digi.html')"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span>ادھار دیے / لیے کا کھاتہ</span></div></button>
+  <button class="big" onclick="go('digi.html#sheet')"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span>روز کا خرچہ</span></div></button>
+  <button class="big" onclick="go('karigar.html')"><div class="ic" style="background:linear-gradient(135deg,#1e3a8a,#db2777)">💍</div><div><b>Karigar Khata</b><span>کاریگر کا حساب</span></div></button>
+  <div class="card" id="gmCard">
+   <b>📧 Gmail بیک اپ (Google Drive)</b>
+   <div class="info" id="gmInfo" style="text-align:right"></div>
+   <div id="gmBtns"></div>
+  </div>
+
   <div class="info" id="who"></div>
  </section>
 </div>
 <div id="toast"></div>
+<script src="gsync.js"></script>
 <script>
 const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
 const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
 const LIC_SECRET = 'AWAIS786', LIC_APP = 'KHATA3OFF', DAY = 86400000;
 const $ = id => document.getElementById(id);
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3200); }
+function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 4000); }
+function go(u) { location.href = u; }
 const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
-function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('net')); document.head.appendChild(s); }); }
+let supaP = null;
+function loadSupa() { if (window.supabase) return Promise.resolve(); if (!supaP) supaP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/supabase.min.js'; s.onload = res; s.onerror = () => { supaP = null; rej(new Error('lib')); }; document.head.appendChild(s); }); return supaP; }
+/* sha256 (pure JS, works everywhere) */
+function sha256(ascii) {
+  const rr = (v, a) => (v >>> a) | (v << (32 - a)); const mp = Math.pow, mw = mp(2, 32); let res = '', i, j;
+  ascii = unescape(encodeURIComponent(ascii));
+  const words = [], blen = ascii.length * 8; let hash = [], k = []; let pc = 0; const isC = {};
+  for (let c = 2; pc < 64; c++) { if (!isC[c]) { for (i = 0; i < 313; i += c) isC[i] = c; hash[pc] = (mp(c, .5) * mw) | 0; k[pc++] = (mp(c, 1 / 3) * mw) | 0; } }
+  hash = hash.slice(0, 8);
+  ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = ((blen / mw) | 0); words[words.length] = blen;
+  for (j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16), oh = hash; hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oh[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; res += ((b < 16) ? 0 : '') + b.toString(16); }
+  return res;
+}
 function licHash(str) {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -70,11 +106,10 @@ function parseKey(phone, key) {
   if (!days || hash !== licHash(LIC_SECRET + '|' + LIC_APP + '|' + phone + '|' + days + '|' + serial)) return null;
   return {serial, days, key: k.match(/.{4}/g).join('-')};
 }
-function deviceId() { let d = null; try { d = localStorage.getItem('k3_device'); } catch (e) {} if (!d) { d = 'D' + uid() + uid(); try { localStorage.setItem('k3_device', d); } catch (e) {} } return d; }
 function nowSafe() { const seen = Number(lsGet('k3_seen')) || 0, n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
 function licInfo() {
   const L = lsGet('k3_license'); if (!L) return null;
-  const p = parseKey(L.phone, L.key); if (!p || L.device !== deviceId()) return null;
+  const p = parseKey(L.phone, L.key); if (!p) return null;
   const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
   return {...L, days: p.days, exp, left};
 }
@@ -82,31 +117,94 @@ function show() {
   const L = lsGet('k3_license'), i = licInfo(), ok = i && i.left > 0;
   $('s-lock').classList.toggle('on', !ok); $('s-home').classList.toggle('on', !!ok);
   $('days').style.display = ok ? '' : 'none';
-  if (ok) { $('days').textContent = 'باقی ' + i.left + ' دن'; $('who').innerHTML = '📱 <span dir="ltr">0' + i.phone + '</span> • Key: <span dir="ltr">' + i.key + '</span>'; }
-  else { if (L) { $('msg').style.display = ''; $('msg').textContent = 'آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں'; $('ph').value = '0' + L.phone; } }
+  if (ok) { $('days').textContent = 'باقی ' + i.left + ' دن'; $('who').innerHTML = '📱 <span dir="ltr">0' + i.phone + '</span> • Key: <span dir="ltr">' + i.key + '</span>'; if (window.renderGmail) renderGmail(); }
+  else if (L) { $('msg').style.display = ''; $('msg').textContent = 'آپ کا وقت ختم ہو گیا ہے۔ نمبر، پاس ورڈ اور نئی کی ڈال کر Login کریں'; $('ph').value = '0' + L.phone; }
 }
 $('act').onclick = async () => {
-  const ph = normPhone($('ph').value);
-  if (ph.length < 7) { toast('موبائل نمبر لکھیں'); return; }
-  const p = parseKey(ph, $('key').value);
-  if (!p) { toast('غلط کی، یا یہ کی اس نمبر کی نہیں'); return; }
-  if (!navigator.onLine) { toast('کی لگانے کے لیے انٹرنیٹ آن کریں'); return; }
+  const ph = normPhone($('ph').value), pw = $('pw').value, keyStr = $('key').value.trim();
+  if (ph.length < 7) { toast('موبائل نمبر لکھیں', true); return; }
+  if (pw.length < 4) { toast('پاس ورڈ کم از کم 4 حروف', true); return; }
+  const p = keyStr ? parseKey(ph, keyStr) : null;
+  if (keyStr && !p) { toast('غلط کی، یا یہ کی اس نمبر یا اس ایپ کی نہیں', true); return; }
+  const pwh = sha256('k3pw|' + LIC_APP + '|' + ph + '|' + pw);
   $('act').disabled = true; $('act').textContent = '...';
   try {
-    await loadScript('lib/supabase.min.js');
-    const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY), dev = deviceId(), id = 'k3lic:' + ph + ':' + p.serial;
+    await loadSupa();
+    const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY), id = 'k3acct:' + LIC_APP + ':' + ph;
     const {data, error} = await sb.from('khata2').select('data').eq('id', id).maybeSingle(); if (error) throw error;
-    let activated;
-    if (data) { if (data.data.device !== dev) { toast('یہ کی کسی اور موبائل پر لگ چکی ہے'); return; } activated = data.data.activated; }
-    else { activated = nowSafe(); const {error: e2} = await sb.from('khata2').insert({id, account: ph, kind: 'k3lic', data: {device: dev, phone: ph, days: p.days, activated, app: LIC_APP, ua: navigator.userAgent.slice(0, 120)}}); if (e2) throw e2; }
-    lsSet('k3_license', {phone: ph, key: p.key, device: dev, activated});
-    const i = licInfo(); if (!i || i.left <= 0) { toast('اس کی کا وقت ختم ہو چکا ہے'); show(); return; }
-    $('msg').style.display = 'none'; show();
-  } catch (e) { toast('انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں'); console.warn(e); }
-  finally { $('act').disabled = false; $('act').textContent = 'Activate'; }
+    let acct;
+    if (data) {
+      acct = data.data;
+      if (acct.pw !== pwh) { toast('غلط پاس ورڈ', true); return; }
+      if (p && p.serial !== acct.serial) {
+        if ((acct.serials || []).includes(p.serial)) { toast('یہ کی پہلے استعمال ہو چکی ہے', true); return; }
+        acct = {...acct, key: p.key, serial: p.serial, days: p.days, activated: nowSafe(), serials: [...(acct.serials || []), p.serial]};
+        const {error: e2} = await sb.from('khata2').update({data: acct, updated_at: new Date().toISOString()}).eq('id', id); if (e2) throw e2;
+      }
+    } else {
+      if (!p) { toast('پہلی دفعہ کی بھی ڈالیں', true); return; }
+      let activated = nowSafe();
+      try { const {data: old} = await sb.from('khata2').select('data').eq('id', 'k3lic:' + ph + ':' + p.serial).maybeSingle(); if (old && old.data && old.data.activated) activated = old.data.activated; } catch (e) {}
+      acct = {pw: pwh, key: p.key, serial: p.serial, days: p.days, activated, serials: [p.serial], created: new Date().toISOString()};
+      const {error: e3} = await sb.from('khata2').insert({id, account: ph, kind: 'k3acct', data: acct, updated_at: new Date().toISOString()}); if (e3) throw e3;
+    }
+    lsSet('k3_license', {phone: ph, key: acct.key, activated: acct.activated, pwh});
+    const i = licInfo();
+    if (!i || i.left <= 0) { show(); toast('اس کی کا وقت ختم ہو چکا ہے، نئی کی ڈالیں', true); return; }
+    $('msg').style.display = 'none'; $('pw').value = ''; $('key').value = ''; show(); toast('لاگ ان ہو گیا • باقی ' + i.left + ' دن');
+  } catch (e) { console.warn(e); toast('سرور سے رابطہ نہیں ہوا: ' + ((e && (e.message || e.code)) || e), true); }
+  finally { $('act').disabled = false; $('act').textContent = 'Login'; }
 };
+function fmtT(t) { const d = new Date(t); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }
+function gErr(e) {
+  const m = (e && e.message) || String(e);
+  if (m === 'NOCLIENT') return toast('Gmail ابھی سیٹ نہیں ہوا', true);
+  if (m === 'LOADING') return toast('ایک سیکنڈ، دوبارہ دبائیں', true);
+  if (m === 'popup_closed' || m === 'popup_failed_to_open') return toast('Gmail والی کھڑکی بند ہو گئی، دوبارہ دبائیں', true);
+  toast('Gmail مسئلہ: ' + m, true);
+}
+function renderGmail() {
+  if (!window.GS) return;
+  const g = GS.info();
+  if (!GS.enabled) { $('gmInfo').textContent = 'Gmail ابھی سیٹ نہیں ہوا۔ بیک اپ ہر کھاتے کی سیٹنگ میں ڈاؤن لوڈ ہو سکتا ہے۔'; $('gmBtns').innerHTML = ''; return; }
+  if (!g || !g.email) {
+    $('gmInfo').textContent = 'Gmail جوڑیں تو سارا ڈیٹا خود آپ کی Google Drive میں محفوظ ہوتا رہے گا۔ نئے موبائل پر اسی Gmail سے واپس آ جائے گا۔';
+    $('gmBtns').innerHTML = '<button class="btn sm gr" id="gmConnect">📧 Gmail جوڑیں</button>';
+  } else {
+    const dirty = GS.isDirty();
+    $('gmInfo').innerHTML = '✅ <span dir="ltr">' + g.email + '</span><br>آخری محفوظ: ' + (g.last ? '<span dir="ltr">' + fmtT(g.last) + '</span>' : 'ابھی نہیں') + (dirty ? '<br><b style="color:#ea580c">نیا ڈیٹا محفوظ ہونا باقی ہے</b>' : '');
+    $('gmBtns').innerHTML = '<div class="row2"><button class="btn sm ' + (dirty ? 'or' : 'gr') + '" id="gmSync">☁ ابھی محفوظ کریں</button><button class="btn sm" id="gmRestore">⬇ ڈیٹا واپس لائیں</button></div><button class="btn sm lt" id="gmOff">Gmail ہٹائیں</button>';
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !window.GS) return;
+  if (b.id === 'gmConnect') {
+    GS.connect().then(async r => {
+      if (r.hasFile && confirm('اس Gmail میں پہلے سے آپ کا ڈیٹا ہے۔ کیا وہ ڈیٹا اس موبائل میں لائیں؟\n(OK = واپس لائیں، Cancel = اس موبائل کا ڈیٹا Gmail پر محفوظ کریں)')) { const at = await GS.restoreNow(r.tok); toast('ڈیٹا واپس آ گیا' + (at ? ' (' + fmtT(at) + ')' : '')); }
+      else { await GS.upload(r.tok); toast('Gmail جڑ گیا، ڈیٹا محفوظ ہو گیا'); }
+      renderGmail();
+    }).catch(gErr);
+  }
+  if (b.id === 'gmSync') { b.textContent = '...'; GS.syncNow().then(() => { toast('Gmail پر محفوظ ہو گیا'); renderGmail(); }).catch(e => { gErr(e); renderGmail(); }); }
+  if (b.id === 'gmRestore') {
+    if (!confirm('Gmail والا ڈیٹا اس موبائل کے ڈیٹا کی جگہ لگ جائے گا۔ ٹھیک ہے؟')) return;
+    GS.restoreNow().then(at => { toast(at ? 'ڈیٹا واپس آ گیا (' + fmtT(at) + ')' : 'Gmail میں اس نمبر کا ڈیٹا نہیں ملا', !at); renderGmail(); }).catch(gErr);
+  }
+  if (b.id === 'gmOff') { if (confirm('Gmail ہٹائیں؟ (Drive والا ڈیٹا وہیں رہے گا)')) { GS.disconnect(); renderGmail(); } }
+});
+if (window.GS) { GS.preload(); if (licInfo() && licInfo().left > 0) GS.autoSync().then(() => renderGmail()).catch(() => {}); }
+
 show();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+/* jab internet ho: doosre mobile par lagi nayi key yahan bhi khud aa jaye */
+(async () => {
+  const L = lsGet('k3_license'); if (!L || !L.pwh) return;
+  try {
+    await loadSupa(); const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY);
+    const {data} = await sb.from('khata2').select('data').eq('id', 'k3acct:' + LIC_APP + ':' + L.phone).maybeSingle();
+    if (data && data.data.pw === L.pwh && (data.data.key !== L.key || data.data.activated !== L.activated)) { lsSet('k3_license', {...L, key: data.data.key, activated: data.data.activated}); show(); }
+  } catch (e) {}
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

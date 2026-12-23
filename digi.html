@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1e3a8a">
 <title>Digi Khata 5.0</title>
@@ -228,6 +228,7 @@ pre.sql{background:#1d1a16;color:#ffd77a;padding:10px;border-radius:10px;overflo
 #pdfArea th{background:#fff1d6}
 @media print{body *{visibility:hidden}#pdfArea,#pdfArea *{visibility:visible}#pdfArea{position:absolute;left:0;width:100%}}
 </style>
+<script src="gsync.js"></script>
 </head>
 <body>
 
@@ -521,9 +522,9 @@ async function getSB() {
   await loadScript('lib/supabase.min.js');
   SB = supabase.createClient(c.url, c.key); return SB;
 }
-const saveLocal = async () => { try { await IDB.set('state:' + ACC, S); await IDB.set('pending:' + ACC, pending); } catch (e) { toast('Save error: ' + e.message, true); } };
+const saveLocal = async () => { try { await IDB.set('state:' + ACC, S); await IDB.set('pending:' + ACC, pending); if (window.GS) GS.dirty(); } catch (e) { toast('Save error: ' + e.message, true); } };
 async function flush() {
-  if (!SB || !pending.length || !navigator.onLine) { updPill(); return; }
+  if (!SB || !pending.length) { updPill(); return; }
   const ops = pending.slice();
   try {
     const ups = ops.filter(o => o.op === 'up').map(o => o.row);
@@ -601,7 +602,7 @@ function deviceId() {
 function nowSafe() { const seen = Number(lsGet('k3_seen')) || 0, n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
 function licInfo() {
   const L = lsGet('k3_license'); if (!L) return null;
-  const p = parseKey(L.phone, L.key); if (!p || L.device !== deviceId()) return null;
+  const p = parseKey(L.phone, L.key); if (!p) return null;
   const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
   return {...L, days: p.days, exp, left};
 }
