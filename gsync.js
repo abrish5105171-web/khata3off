@@ -1,6 +1,6 @@
 /* New Khata - Gmail (Google Drive) sync */
 (function () {
-  var CLIENT_ID = '__CLIENT_ID__';
+  var CLIENT_ID = '851252338326-83evg9372dcaf17bk0f2v9r6r2rhai6l.apps.googleusercontent.com';
   var SCOPE = 'https://www.googleapis.com/auth/drive.file';
   var FOLDER = 'New Khata Data';
   var API = 'https://www.googleapis.com/drive/v3/', UP = 'https://www.googleapis.com/upload/drive/v3/files';
