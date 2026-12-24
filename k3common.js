@@ -19,6 +19,61 @@
   K3.applyOrient();
   // kuch mobile pehli tap ke baad hi ghumane dete hain
   document.addEventListener('click', function once() { K3.applyOrient(); document.removeEventListener('click', once, true); }, true);
+
+  /* ===== Back: oopar wala, neeche wala aur mobile wala, teeno ek jaise ===== */
+  var BL = {ur: '→ واپس', ps: '→ شاته', ru: '← Wapas', en: '← Back'};
+  K3.backLabel = function () { return BL[K3.lang()] || BL.ur; };
+  K3.bar = function (fn) {
+    if (document.getElementById('k3bar')) return;
+    var st = document.createElement('style');
+    st.textContent = '#k3bar{position:fixed;left:0;right:0;bottom:0;height:42px;display:flex;align-items:center;justify-content:center;background:#0f172a;z-index:15}' +
+      '#k3bar button{background:#facc15;color:#000;border:0;border-radius:16px;padding:5px 26px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}' +
+      'body.k3b{padding-bottom:46px}';
+    document.head.appendChild(st);
+    var d = document.createElement('div'); d.id = 'k3bar';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = K3.backLabel();
+    b.onclick = function () { (fn || K3.back)(); };
+    d.appendChild(b); document.body.appendChild(d); document.body.classList.add('k3b');
+  };
+  K3.showBar = function (on) { var d = document.getElementById('k3bar'); if (d) d.style.display = on ? 'flex' : 'none'; document.body.classList.toggle('k3b', !!on); };
+  K3.backFn = null; K3._leaving = false;
+  K3.navInit = function (fn) {
+    K3.backFn = fn;
+    try { history.replaceState({k3base: 1}, ''); history.pushState({k3top: 1}, ''); } catch (e) {}
+    window.addEventListener('popstate', function () {
+      if (K3._leaving) return;
+      if (K3.backFn && K3.backFn()) { try { history.pushState({k3top: 1}, ''); } catch (e) {} }
+      else K3.home(true);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) K3._leaving = false; });
+    K3.bar();
+  };
+  K3.back = function () { if (K3.backFn && K3.backFn()) return; K3.home(false); };
+  K3.home = function (popped) {
+    K3._leaving = true;
+    var fromHome = false; try { fromHome = sessionStorage.getItem('k3_home') === '1'; } catch (e) {}
+    if (fromHome) {
+      var t = setTimeout(function () { location.replace('index.html'); }, 900);
+      window.addEventListener('pagehide', function () { clearTimeout(t); });
+      history.go(popped ? -1 : -2);
+    } else location.replace('index.html');
+  };
+  /* Dabaa kar rakhne par wahi menu (⋮) khule jis mein Delete hai */
+  (function () {
+    var tm = null, sx = 0, sy = 0, fired = false;
+    document.addEventListener('touchstart', function (e) {
+      fired = false; clearTimeout(tm);
+      var it = e.target.closest && e.target.closest('.it'); if (!it) return;
+      var d = it.querySelector('.dots'); if (!d || e.target.closest('.dots')) return;
+      var p = e.touches[0]; sx = p.clientX; sy = p.clientY;
+      tm = setTimeout(function () { try { if (navigator.vibrate) navigator.vibrate(30); } catch (x) {} d.click(); fired = true; }, 550);
+    }, {passive: true});
+    document.addEventListener('touchmove', function (e) { var p = e.touches[0]; if (Math.abs(p.clientX - sx) > 10 || Math.abs(p.clientY - sy) > 10) clearTimeout(tm); }, {passive: true});
+    document.addEventListener('touchend', function () { clearTimeout(tm); if (fired) setTimeout(function () { fired = false; }, 700); }, true);
+    document.addEventListener('touchcancel', function () { clearTimeout(tm); }, true);
+    document.addEventListener('click', function (e) { if (fired) { fired = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.it')) e.preventDefault(); });
+  })();
   /* Karigar page ke liye: Urdu likhai ko chuni hui zaban mein badalna */
   K3.translator = function (MAP) {
     var l = K3.lang(); if (l === 'ur') return { t: function (s) { return s; }, run: function () {} };

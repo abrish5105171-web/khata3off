@@ -139,7 +139,7 @@
     dirty: function () {
       ls('k3_dirty', Date.now());
       if (!lg('k3_gmail') || !tokenValid()) return;
-      clearTimeout(timer); timer = setTimeout(function () { var t = tokenValid(); if (t) upload(t).catch(function () {}); }, 15000);
+      clearTimeout(timer); timer = setTimeout(function () { var t = tokenValid(); if (t) upload(t).catch(function () {}); }, 4000);
     },
     // app khulte waqt aur net aate hi: naya data Gmail se lao, ya apna bhejo
     autoPull: function () {
@@ -155,4 +155,31 @@
     },
     autoSync: function () { var t = tokenValid(); if (t && lg('k3_gmail') && lg('k3_dirty')) return upload(t); return Promise.resolve(); }
   };
+
+  /* ===== Auto update: net chalte waqt har 30 second baad Gmail se mila lo ===== */
+  function calm() {
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) return false;
+    return !document.querySelector('.modal.on');
+  }
+  var busy = false;
+  function tick() {
+    if (busy || document.visibilityState !== 'visible' || !navigator.onLine || !calm()) return;
+    if (!tokenValid() || !lg('k3_gmail')) return;
+    busy = true;
+    window.GS.autoPull().then(function (r) { if (r && calm()) location.reload(); }).catch(function () {}).then(function () { busy = false; });
+  }
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(tick, 800); });
+  window.addEventListener('online', function () { setTimeout(tick, 1500); });
+  /* Google ki ijazat ghante baad khatam hoti hai: agli tap par chupke se nayi le lo */
+  var lastAsk = 0;
+  document.addEventListener('click', function () {
+    var g = lg('k3_gmail');
+    if (!window.GS.enabled || !g || !g.email || tokenValid() || !navigator.onLine || Date.now() - lastAsk < 300000) return;
+    if (!(window.google && google.accounts && google.accounts.oauth2)) { loadGIS().catch(function () {}); return; }
+    lastAsk = Date.now();
+    requestToken(false).then(function () { setTimeout(tick, 500); }).catch(function () {});
+  }, true);
+  if (window.GS.enabled && lg('k3_gmail')) loadGIS().catch(function () {});
 })();

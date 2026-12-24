@@ -103,7 +103,7 @@ const IX = {"ur": {"mobile": "موبائل نمبر", "password": "پاس ورڈ
 const LANGS = [['ru', 'Roman Urdu'], ['en', 'English'], ['ur', 'اردو'], ['ps', 'پښتو']];
 const x = k => (IX[K3.lang()] || IX.ur)[k] || IX.en[k] || k;
 function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 4000); }
-function go(u) { location.href = u; }
+function go(u) { try { sessionStorage.setItem('k3_home', '1'); } catch (e) {} location.href = u; }
 const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
 let supaP = null;
 function loadSupa() { if (window.supabase) return Promise.resolve(); if (!supaP) supaP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/supabase.min.js'; s.onload = res; s.onerror = () => { supaP = null; rej(new Error('lib')); }; document.head.appendChild(s); }); return supaP; }
@@ -156,6 +156,7 @@ let CUR = '';
 function screenTo(s, push) {
   CUR = s; document.querySelectorAll('.screen').forEach(e => e.classList.toggle('on', e.id === 's-' + s));
   $('hBack').style.display = s === 'set' ? '' : 'none'; $('hSet').style.display = s === 'home' ? '' : 'none';
+  K3.bar(() => history.back()); K3.showBar(s === 'set');
   if (push) try { history.pushState({s}, ''); } catch (e) {}
   if (s === 'set') renderSet(); if (s === 'home' || s === 'set') renderChip(); window.scrollTo(0, 0);
 }

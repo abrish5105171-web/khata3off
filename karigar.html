@@ -93,6 +93,7 @@ table.kt tfoot td.dc{font-size:12px}
 .rt input{width:54px;font-size:14px;padding:5px 2px}.rt select{font-size:12px;padding:5px 1px}
 .bar .btn{font-size:11.5px;padding:7px 1px}
 }
+.mbtns{display:flex;gap:8px;margin-top:16px}.mbtns .btn{flex:1 1 0;min-width:0;color:#000!important;font-weight:800;font-size:16px;padding:13px 4px;border-radius:14px;border:0;text-align:center;font-family:inherit;cursor:pointer}.mbtns .btn.mcan{background:#ffd60a!important}.mbtns .btn.mdel{background:#ff3b30!important}.mbtns .btn.msave{background:#ff9500!important}body.k3b .fab{bottom:58px}body.k3b .bar{bottom:42px}body.k3b #toast{bottom:110px}
 </style>
 <script src="gsync.js"></script>
 </head>
@@ -115,7 +116,7 @@ table.kt tfoot td.dc{font-size:12px}
 
 <!-- MONTHS -->
 <section class="screen" id="s-months">
- <div class="hdr"><h1>📅 مہینے <small id="daysLeft" style="font-size:12px;background:#16a34a;border-radius:8px;padding:2px 7px;margin-right:6px"></small></h1><button class="ib" onclick="location.href='index.html'" title="Home">🏠</button><button class="ib" id="mBin">🗑</button><button class="ib" id="mSet">⚙</button></div>
+ <div class="hdr"><h1>📅 مہینے <small id="daysLeft" style="font-size:12px;background:#16a34a;border-radius:8px;padding:2px 7px;margin-right:6px"></small></h1><button class="ib back" onclick="K3.back()">← Back</button><button class="ib" onclick="K3.home()" title="Home">🏠</button><button class="ib" id="mBin">🗑</button><button class="ib" id="mSet">⚙</button></div>
  <div class="wrap"><div class="list" id="monthList"></div><div style="height:70px"></div></div>
  <div class="fab"><button class="btn or" id="addMonth">＋ نیا مہینہ</button></div>
 </section>
@@ -178,7 +179,7 @@ table.kt tfoot td.dc{font-size:12px}
 <div class="modal" id="mName"><div class="sheet">
  <h3 id="mnTitle"></h3>
  <input id="mnInput">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="mnCancel">منسوخ</button><button class="btn rd" id="mnDel" style="display:none">حذف</button><button class="btn" style="flex:1" id="mnSave">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="mnCancel">Cancel</button><button class="btn mdel" id="mnDel" style="display:none">Delete</button><button class="btn msave" id="mnSave">Save</button></div>
 </div></div>
 
 <!-- ITEM PICKER -->
@@ -186,13 +187,13 @@ table.kt tfoot td.dc{font-size:12px}
  <h3>آئٹم منتخب کریں</h3>
  <div class="pick" id="pick"></div>
  <label class="l">تعداد</label><input id="piQty" inputmode="numeric" dir="ltr" placeholder="0">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="piCancel">منسوخ</button><button class="btn gr" style="flex:1" id="piOk">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="piCancel">Cancel</button><button class="btn msave" id="piOk">Save</button></div>
 </div></div>
 
 <!-- DATE -->
 <div class="modal" id="mDate"><div class="sheet">
  <h3>تاریخ</h3><input type="date" id="mdDate" dir="ltr">
- <div style="display:flex;gap:8px;margin-top:14px"><button class="btn lt" id="mdCancel">منسوخ</button><button class="btn gr" style="flex:1" id="mdOk">OK</button></div>
+ <div class="mbtns"><button class="btn mcan" id="mdCancel">Cancel</button><button class="btn msave" id="mdOk">Save</button></div>
 </div></div>
 
 <div id="pdfArea"></div>
@@ -347,15 +348,15 @@ function go(s) {
   if (s === 'set' && CUR !== 'set') setFrom = CUR;
   CUR = s; document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-' + s));
   ({months: renderMonths, kars: renderKars, sheet: renderSheet, rates: renderRates, bin: renderBin, set: renderSet}[s] || (() => {}))();
-  try { if (s !== 'login' && s !== 'months') history.pushState({s}, ''); } catch (e) {}
+  
   window.scrollTo(0, 0);
 }
 function goBack() {
-  const m = document.querySelector('.modal.on'); if (m) { m.classList.remove('on'); return; }
-  const p = {kars: 'months', sheet: 'kars', rates: 'sheet', bin: binFrom, set: setFrom}[CUR]; if (p) go(p);
+  const m = document.querySelector('.modal.on'); if (m) { m.classList.remove('on'); return true; }
+  const p = {kars: 'months', sheet: 'kars', rates: 'sheet', bin: binFrom, set: setFrom}[CUR]; if (p) { go(p); return true; } return false;
 }
-window.addEventListener('popstate', goBack);
-['karBack', 'shBack', 'rtBack', 'binBack', 'setBack'].forEach(id => $(id).onclick = goBack);
+K3.navInit(goBack);
+['karBack', 'shBack', 'rtBack', 'binBack', 'setBack'].forEach(id => $(id).onclick = () => K3.back());
 
 /* ===== name modal ===== */
 let nameCtx = null;
@@ -616,7 +617,6 @@ $('bkShare').onclick = shareBackup;
   setInterval(() => { if (CUR !== 'login' && !licOk()) go(CUR); }, 600000);
 })();
 </script>
-<script>window.addEventListener('online', () => { if (window.GS && GS.autoPull) GS.autoPull().then(r => { if (r) location.reload(); }).catch(() => {}); });</script>
 <script>K3.tr = K3.translator({"دن": ["days", "din", "ورځې"], "چین": ["Chain", "Chain", "زنځیر"], "مئی": ["May", "May", "می"], "ختم": ["Ends", "Khatam", "ختم"], "حذف": ["Delete", "Hazf", "ړنګول"], "کڑا": ["Kara", "Kara", "کړا"], "سیٹ": ["Set", "Set", "سیټ"], "جون": ["June", "June", "جون"], "مارچ": ["March", "March", "مارچ"], "باقی": ["Left:", "Baqi", "پاتې"], "چوڑی": ["Churi", "Churi", "بنګړي"], "لاکٹ": ["Locket", "Locket", "لاکټ"], "ویسٹ": ["Waste", "Waste", "ویسټ"], "اگست": ["August", "August", "اګست"], "اترا": ["Utra", "Utra", "کم شوی"], "آئٹم": ["Item", "Item", "توکی"], "لائن": ["Line", "Line", "کرښه"], "گرام": ["gram", "gram", "ګرام"], "منسوخ": ["Cancel", "Mansookh", "لغوه"], "ستمبر": ["September", "September", "سپتمبر"], "مہینے": ["Months", "Mahine", "میاشتې"], "فروری": ["February", "February", "فبروري"], "جنوری": ["January", "January", "جنوري"], "مہینہ": ["Month", "Mahina", "میاشت"], "بقایا": ["Balance", "Baqaya", "پاتې"], "نومبر": ["November", "November", "نومبر"], "دسمبر": ["December", "December", "دسمبر"], "تعداد": ["Qty", "Tadaad", "شمېر"], "فی نگ": ["per piece", "fi nag", "فی دانه"], "تاریخ": ["Date", "Tareekh", "نېټه"], "اپریل": ["April", "April", "اپرېل"], "لائسنس": ["License", "License", "لایسنس"], "جولائی": ["July", "July", "جولای"], "بیک اپ": ["Backup", "Backup", "بیک اپ"], "سیٹنگز": ["Settings", "Settings", "تنظیمات"], "فی وزن": ["per weight", "fi wazan", "فی وزن"], "کاریگر": ["Karigar", "Karigar", "کاریګر"], "لائنیں": ["lines", "lines", "کرښې"], "مزدوری": ["Labour", "Mazdoori", "مزدوري"], "دبائیں": ["tap", "dabayein", "کېکاږئ"], "اکاؤنٹ": ["Account", "Account", "حساب"], "اکتوبر": ["October", "October", "اکتوبر"], "انگوٹھی": ["Ring", "Angoothi", "ګوتمه"], "باقی دن": ["Days left", "Baqi din", "پاتې ورځې"], "گیا وزن": ["Weight Out", "Gaya Wazan", "تللی وزن"], "لاگ آؤٹ": ["Logout", "Logout", "وتل"], "کل ٹوٹل": ["Grand Total", "Kul Total", "ټول ټوټل"], "کل اترا": ["Total Utra", "Kul Utra", "ټول کم شوی"], "آیا وزن": ["Weight In", "Aya Wazan", "راغلی وزن"], "کل ویسٹ": ["Total Waste", "Kul Waste", "ټول ویسټ"], "ویسٹ ریٹ": ["Waste Rate", "Waste Rate", "د ویسټ نرخ"], "آئٹم چنیں": ["Choose item", "Item chunein", "توکی وټاکئ"], "کل مزدوری": ["Total Labour", "Kul Mazdoori", "ټوله مزدوري"], "بحال کریں": ["Restore", "Bahaal karein", "بحال کړئ"], "نیا مہینہ": ["New Month", "Naya Mahina", "نوې میاشت"], "لائسنس کی": ["License Key", "License Key", "لایسنس کیلي"], "بقایا دینا": ["Balance Due", "Baqaya Dena", "پاتې ورکول"], "نیا کاریگر": ["New Karigar", "Naya Karigar", "نوی کاریګر"], "اور مزدوری": ["and Labour", "aur Mazdoori", "او مزدوري"], "محفوظ کریں": ["Save", "Mehfooz karein", "خوندي کړئ"], "بیک اپ شیئر": ["Share Backup", "Backup Share", "بیک اپ شریکول"], "انتظار کریں": ["Please wait", "Intezar karein", "انتظار وکړئ"], "موبائل نمبر": ["Mobile Number", "Mobile Number", "موبایل نمبر"], "بحال ہو گیا": ["Restored", "Bahaal ho gaya", "بحال شو"], "ری سائیکل بن": ["Recycle Bin", "Recycle Bin", "ریسایکل بن"], "مزدوری (روپے": ["Labour (Rs", "Mazdoori (Rs", "مزدوري (روپۍ"], "انٹرنیٹ نہیں": ["No internet", "Internet nahi", "انټرنېټ نشته"], "مہینے کا نام": ["Month name", "Mahine ka naam", "د میاشتې نوم"], "محفوظ ہو گیا": ["Saved", "Mehfooz ho gaya", "خوندي شو"], "کل بقایا دینا": ["Total Balance Due", "Kul Baqaya Dena", "ټول پاتې ورکول"], "کاریگر کا نام": ["Karigar name", "Karigar ka naam", "د کاریګر نوم"], "بیک اپ لگ گیا": ["Backup restored", "Backup lag gaya", "بیک اپ ولګېد"], "بیک اپ لگائیں؟": ["Restore backup?", "Backup lagayein?", "بیک اپ ولګوو؟"], "آئٹم منتخب کریں": ["Select item", "Item muntakhib karein", "توکی وټاکئ"], "بیک اپ ڈاؤن لوڈ": ["Download Backup", "Backup Download", "بیک اپ ډاونلوډ"], "ویسٹ کس حساب سے": ["Waste by", "Waste kis hisaab se", "ویسټ په کوم حساب"], "ایپ چالو ہو گئی": ["App activated", "App chaalu ho gayi", "اپ فعال شو"], "ریٹ محفوظ ہو گئے": ["Rates saved", "Rate mehfooz ho gaye", "نرخونه خوندي شول"], "موبائل نمبر لکھیں": ["Enter mobile number", "Mobile number likhein", "موبایل نمبر ولیکئ"], "مزدوری کس حساب سے": ["Labour by", "Mazdoori kis hisaab se", "مزدوري په کوم حساب"], "بیک اپ واپس لگائیں": ["Restore Backup", "Backup wapas lagayein", "بیک اپ بېرته ولګوئ"], "یہ بیک اپ فائل نہیں": ["This is not a backup file", "Ye backup file nahi", "دا د بیک اپ فایل نه دی"], "ری سائیکل بن خالی ہے": ["Recycle Bin is empty", "Recycle Bin khaali hai", "ریسایکل بن خالي دی"], "لائن منتخب ہو گئی، اب": ["Line selected, now", "Line select ho gayi, ab", "کرښه وټاکل شوه، اوس"], "ہمیشہ کے لیے حذف کریں؟": ["Delete forever?", "Hamesha ke liye hazf karein?", "د تل لپاره ړنګ کړو؟"], "ری سائیکل بن میں چلا گیا": ["Moved to Recycle Bin", "Recycle Bin mein chala gaya", "ریسایکل بن ته لاړ"], "سب ہمیشہ کے لیے حذف کریں": ["Delete all forever", "Sab hamesha ke liye hazf karein", "ټول د تل لپاره ړنګ کړئ"], "ری سائیکل بن میں چلی گئی": ["Moved to Recycle Bin", "Recycle Bin mein chali gayi", "ریسایکل بن ته لاړه"], "ری سائیکل بن میں بھیجیں؟": ["Move to Recycle Bin?", "Recycle Bin mein bhejein?", "ریسایکل بن ته یې ولېږو؟"], "سب ہمیشہ کے لیے حذف کریں؟": ["Delete all forever?", "Sab hamesha ke liye hazf karein?", "ټول د تل لپاره ړنګ کړو؟"], "کی لگانے کے لیے انٹرنیٹ آن کریں": ["Turn on internet to add the key", "Key lagane ke liye internet on karein", "د کیلي لپاره انټرنېټ روښانه کړئ"], "غلط کی، یا یہ کی اس نمبر کی نہیں": ["Wrong key, or not for this number", "Ghalat key, ya ye key is number ki nahi", "غلطه کیلي، یا د دې نمبر نه ده"], "یہ کی کسی اور موبائل پر لگ چکی ہے": ["This key is used on another mobile", "Ye key kisi aur mobile par lag chuki hai", "دا کیلي په بل موبایل لګېدلې ده"], "اس کی کا وقت ختم ہو چکا ہے، نئی کی لیں": ["This key has expired, get a new key", "Is key ka waqt khatam ho chuka hai, nayi key lein", "د دې کیلي وخت تېر شو، نوې کیلي واخلئ"], "آپ کا وقت ختم ہو گیا ہے، نئی کی لگائیں": ["Your time has ended, add a new key", "Aap ka waqt khatam ho gaya hai, nayi key lagayein", "ستاسو وخت پای ته ورسېد، نوې کیلي ولګوئ"], "شیئر یہاں نہیں چلا، فائل ڈاؤن لوڈ ہو گئی": ["Share not available, file downloaded", "Share yahan nahi chala, file download ho gayi", "شریکول ونه چلېدل، فایل ډاونلوډ شو"], "انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں": ["Internet or server problem, try again", "Internet ya server ka masla, dobara koshish karein", "د انټرنېټ یا سرور ستونزه، بیا هڅه وکړئ"], "ابھی کوئی مہینہ نہیں۔ نیچے \"نیا مہینہ\" دبائیں۔": ["No month yet. Tap \"New Month\" below.", "Abhi koi mahina nahi. Neeche \"Naya Mahina\" dabayein.", "تر اوسه میاشت نشته. لاندې \"نوې میاشت\" کېکاږئ."], "پہلے لائن کو دبا کر رکھیں تاکہ وہ نیلی ہو جائے": ["First long-press a line so it turns blue", "Pehle line ko daba kar rakhein taake wo neeli ho jaye", "لومړی کرښه ټینګه کېکاږئ چې شنه شي"], "ابھی کوئی کاریگر نہیں۔ نیچے \"نیا کاریگر\" دبائیں۔": ["No karigar yet. Tap \"New Karigar\" below.", "Abhi koi karigar nahi. Neeche \"Naya Karigar\" dabayein.", "تر اوسه کاریګر نشته. لاندې \"نوی کاریګر\" کېکاږئ."], "سارا ڈیٹا صرف اسی موبائل میں ہے۔ بیک اپ ڈاؤن لوڈ کرتے رہیں۔": ["All data is on this mobile only. Keep downloading backups.", "Saara data sirf isi mobile mein hai. Backup download karte rahein.", "ټول معلومات یوازې په دې موبایل کې دي. بیک اپ اخلئ."], "☁ ڈیٹا کلاؤڈ پر بھی محفوظ ہوتا ہے": ["☁ Data is also saved on the cloud", "☁ Data cloud par bhi mehfooz hota hai", "☁ معلومات په کلاوډ کې هم خوندي کېږي"], "کی لگاتے وقت صرف ایک دفعہ انٹرنیٹ چاہیے، پھر ایپ بغیر انٹرنیٹ کے چلے گی": ["Internet needed once to add the key", "Key lagate waqt ek dafa internet chahiye", "د کیلي لپاره یو ځل انټرنېټ پکار دی"], "\"فی وزن\" میں گرام خود لکھیں (جیسے 1، 5 یا 10)۔ مزدوری 0 رکھیں تو مزدوری کا خانہ نہیں آئے گا۔": ["In \"per weight\" write the grams yourself (e.g. 1, 5 or 10). Keep labour 0 to hide the labour column.", "\"Fi wazan\" mein gram khud likhein (jaise 1, 5 ya 10). Mazdoori 0 rakhein to mazdoori ka khana nahi aayega.", "په \"فی وزن\" کې ګرام پخپله ولیکئ (لکه ۱، ۵ یا ۱۰). مزدوري ۰ وساتئ نو د مزدورۍ خانه به نه راځي."], "ٹیپ کریں": ["tap", "tap karein", "کېکاږئ"]});</script>
 </body>
 </html>
